@@ -2,7 +2,7 @@
 
 > A curated reading list of large-language-model RL papers, organized by four research directions: **Reasoning RL**, **Agentic RL**, **OPD (Off-Policy / On-Policy Distillation / Drift)**, and **Multi-Agent**.
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Update](https://img.shields.io/badge/last%20update-2026.11-brightgreen) ![Papers](https://img.shields.io/badge/papers-1550%2B-blue) ![Time Range](https://img.shields.io/badge/time-2023.01--2026.11-orange)
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Last Update](https://img.shields.io/badge/last%20update-2026.12-brightgreen) ![Papers](https://img.shields.io/badge/papers-2220%2B-blue) ![Time Range](https://img.shields.io/badge/time-2023.01--2026.12-orange)
 
 ## 📖 仓库简介
 
@@ -90,6 +90,58 @@
 > 单轮长 CoT 推理任务（数学、代码、形式化证明、复杂推理）的 RL，关键词：RLVR、PRM、GRPO、长 CoT、process reward、信用分配。
 
 ### 1.1 RLVR 与可验证奖励基础
+
+#### Dust: Small Open Models That Write 3D Assets as Code (Dust) (2026-12)
+- **简介**：Dust 让小语言模型以代码生成 3D 资产：先发布包含逾 110,000 个工业、硬表面与有机资产的 Sand3D Python 语料，再 SFT，并用检查有效性、连通性、绝对尺度及外观几何的奖励进行 RL。2B–9B 模型均单次写出完整建模程序；9B 版本在 3 个 3D 生成 benchmark 上领先所有受测开放模型的 rigid F1。3DCodeBench 中，SFT 后约三分之二任务可生成有效程序，RL 进一步让几乎所有程序可构建；等资产对照还显示 Sand3D 程序长度中位数比 Blender Python 短 2.8×。
+- **arXiv**：[2612.20963](https://arxiv.org/abs/2612.20963)
+
+#### The Promises and Perils of Numerical Readouts for Language Model Forecasters (2026-12)
+- **简介**：文本预测经 RL 优化时，梯度往往只鼓励“重复曾有效的回答”，而非直接把数值预测推向真实结果。该研究将 forecast 定义为模型参数的可微 numerical readout，并从理论上说明其可消除 RL 目标的平坦区域，加快训练 Brier score 下降；但数值结果会与前置推理文本不一致，且对问题分布轻微漂移更脆弱。作者进一步加入数值—文本一致性正则，在保留学习效率的同时恢复推理与预测的一致性。
+- **arXiv**：[2612.19335](https://arxiv.org/abs/2612.19335)
+
+#### LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine (2026-12)
+- **简介**：LoopBit 将 dense checkpoint 蒸馏成低于 2 bit 的 looped LLM，每轮复用共享 ternary core，并添加由上一轮量化误差初始化的 16-bit low-rank correction。随后只训练循环参数，保持三值核心、单遍模型和文件大小不变，并以 LoopCD 外推 hidden-state 变化生成 RL rollouts。1.42GB 的 Qwen3.5-4B LoopBit 经 loop-only RL 后，core、AIME 2025/26、agentic & reasoning 分别再增 2.1、6.5、7.0 分，RL 不改变单遍模型。
+- **arXiv**：[2612.15928](https://arxiv.org/abs/2612.15928)
+
+#### cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding (2026-12)
+- **简介**：因果 diffusion LM 沿用双向模型的任意顺序解码，会在左侧上下文未定前提交 leap token，损害准确率、探索和速度。cd1 采用连续并行解码，使轨迹似然可在一次前向中精确计算，再以 ELPO 直接优化实际执行的并行解码策略。顺序化先将代码平均准确率从 53.7% 提至 63.9%，ELPO 在数学和代码上又较最强基线最高提升 13.4 分。
+- **arXiv**：[2612.11346](https://arxiv.org/abs/2612.11346)
+
+#### Programmatic Inference: Compiling Language-Model Requests into Self-Verifying Programs (ProgInf) (2026-12)
+- **简介**：ProgInf 把有界自然语言请求编译成一次性可执行程序，由程序显式编排依赖、控制流、instruction-derived verifiers 与局部修复；Granite 3B/8B program generator 经 SFT+GRPO 训练，执行语义操作的 base model 保持冻结。七项 instruction-following 基准上，3B 和 8B 的 macro 分别较直接生成高 4.7、5.3 点，总体高 4.4、5.0 点，3B 程序还可交给 8B executor 免重训增效。
+- **arXiv**：[2612.08326](https://arxiv.org/abs/2612.08326)
+
+#### Thoughtful Prediction for Data-Efficient Pretraining (TRIP) (2026-12)
+- **简介**：TRIP 将推理强化学习用于数据受限预训练，先用 CPT 预热文本预测 reward model，使其能在带思考内容的条件下稳定评估下一 token 预测，再交替执行 reasoning RL 与使用思考轨迹的 CPT。机器学习论文语料实验中，它达到标准 CPT 同等压缩效果所需的数据量相当于对方使用 1.94 倍 token；在 8B 参数规模下，对应唯一 token 数优势扩大到 3 倍。
+- **arXiv**：[2612.05253](https://arxiv.org/abs/2612.05253)
+
+#### A PAC Theory of Post-Training: Feasibility, Compounding, and Internalization (2026-12)
+- **简介**：该文为 RLVR 与迭代自蒸馏建立 PAC 学习理论，把后训练建模为只能观察每组 n 条采样完成之平均奖励的 rollout learner。由组均值的 Hoeffding 精度 Θ(1/√n)，作者推导可见性边界、推理计算与样本量共同决定的可行前沿、迭代蒸馏的复合条件，以及推理能力能否内化到权重的表示度二分法。理论指出低于 1/n 的正确模式可能从未被采样；表格 policy 和小 Transformer 模拟定量复现前沿，并显示推理预算饱和后组相对优势消失，反而切断内化信号。
+- **arXiv**：[2612.02327](https://arxiv.org/abs/2612.02327)
+
+#### LiT: Towards Efficient Training for Continual Learning Intelligence (2026-11)
+- **简介**：为降低个人 agent 持续适配的成本并缓解 LoRA 顺序更新干扰，LiT 不使用低秩参数化，而是直接优化均匀随机选取的一小组原始权重坐标。在相同可训练参数预算下，LiT 于 TRACE 顺序学习最高超过 LoRA 18.95 点，独立更新合并后的性能退化最多减少 58.2%。它在全部 6 个 RL 设置中也超过 LoRA 与全量微调，同时更好保持通用能力和安全对齐。
+- **arXiv**：[2611.41224](https://arxiv.org/abs/2611.41224)
+
+#### Steepest Paths First: The Initial Fisher Geometry of Reasoning RL (2026-11)
+- **简介**：为解释 RLVR 同时变准与变长，研究将权重位移分解到预 RL 轨迹 Fisher 的 6 维主空间 D6 与正交补空间。仅沿首方向 u0 做一次 BF16 权重移动，Qwen3-0.6B 的 held-out MATH 提高 13.77 点、平均长度变为 4.2 倍；恢复 D6 分量可复现约 60% 的 40 步 GRPO 增益。训练早期主要是释放 latent mode，约第 20 步后转向正交空间中的 diffuse refinement。
+- **arXiv**：[2611.39758](https://arxiv.org/abs/2611.39758)
+
+#### Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning (2026-11)
+- **简介**：现有推理 RL 依赖 surrogate objective 与近似 advantage，并多局限于 token 级、on-policy 更新。Advantage Matching 利用 KL-regularized RL 中 policy ratio 与 soft advantage 的关系，通过对齐两者学习最优 policy，形成支持 critic-free、trajectory-level 优化以及 off-policy/offline 数据的一组目标。多个数学推理、代码生成基准和模型族上的实验均显示，该框架优于现有对比方法。
+- **arXiv**：[2611.38931](https://arxiv.org/abs/2611.38931)
+
+#### Population-Based Post-Training for Large Language Models (PBPT) (2026-11)
+- **简介**：PBPT 将 population-based training 引入 RLVR，不再让单次后训练固定使用预设超参数。多个模型并行训练并定期在验证集评估，高表现者被复制且扰动超参数，低表现者停止并由副本替换，使调参发生在训练过程中。于 Enigmata、Nemotron 推理任务及 Gaia2、AppWorld 交互工具环境中，它均优于计算量匹配的独立 RLVR 学习器组，还能从不佳初始超参数中自动恢复。
+- **arXiv**：[2611.29014](https://arxiv.org/abs/2611.29014)
+
+#### FormaFin: Verifiable Financial Analysis with Solver-Guided Reinforcement Learning (FormaFin) (2026-11)
+- **简介**：FormaFin 让小型开放语言模型把自然语言金融规则转成可复用 SMT 公式，以教师蒸馏结合 SMT 求解器奖励进行 RL，缓解形式标注稀缺和机密数据本地化需求。评测集包含 143 份贷款协议与 2,527 个问题，覆盖合规、盈利缓冲和债务能力。7B formalizer 准确率达 94.8%，超过最大至其 10 倍的开源 LLM；三个模型家族准确率为 92.6%–96.8%，还能检出其他 LLM 金融分析中 95.6%–99.7% 的错误。
+- **arXiv**：[2611.28881](https://arxiv.org/abs/2611.28881)
+
+#### Structure Over Scale: Rethinking Adaptation for Reinforcement Learning with Verifiable Rewards (2026-11)
+- **简介**：论文从更新几何而非参数数量比较 RLVR 适配器，发现 LoRA 会随名义秩增大发生 rank collapse：DeepMath-Hard 准确率由 r=64 的 73.1% 骤降至 r=128 的 4.7%。DoRA 与 QuanTA 在更宽优化区域稳定，仅更新不足 0.6% 参数即可与全量微调竞争；谱分析显示其更新能量更分散。三个 8B 底座上的差异还引出 Model Maturity Hypothesis，即最佳适配几何可能取决于预训练已编码的性质。
+- **arXiv**：[2611.27148](https://arxiv.org/abs/2611.27148)
 
 #### Policy Optimization With Multiple Verifiers via Pareto Rankings (POLPO) (2026-11)
 - **简介**：作者 Kai Yamashita、Shohei Taniguchi、Hiroki Furuta、Masahiro Suzuki、Yutaka Matsuo。代码生成、指令遵循等任务有多个 verifier 分别检查不同需求，但其结果通常被聚合成标量奖励：只奖励完全成功会丢失部分成功的区别，计数或加权求和又会强行比较满足不同需求子集的响应。本文提出 **POLPO**（Partial-Order Likelihood Policy Optimization），不构造聚合奖励，直接从验证建立的比较中学习：用 Pareto 支配识别「满足更多需求且不丢失已满足需求」的响应，而互相冲突的响应保持不可比；并把 DPO 的 listwise likelihood 扩展为最大化所有与偏序一致的完整排序的总概率，因此在尚无完整解时也能从可验证的改进中获得监督。在代码生成与指令遵循实验中，相比标量奖励训练，学习效率更高、需求完全满足率更高。
@@ -384,6 +436,138 @@
 - **arXiv**：[2411.15124](https://arxiv.org/abs/2411.15124)
 
 ### 1.2 GRPO 谱系与算法工程改造
+
+#### When a Wrong Draft Lingers: Markov-Consistent Policy Optimization for Math Reasoning (MPO) (2026-12)
+- **简介**：该工作研究数学解题上下文中错误草稿残留的影响：在 63 个 MATH 开发题上，GRPO 训练的 Qwen3-4B 遇到同题错误草稿时，较无关草稿损失 20.63 个准确率点。MPO 重放成功续写，并训练含错误草稿的策略对齐移除草稿后的预测，将差距降至 8.33 点。Minerva 上有无草稿的准确率均提高，但差距反而扩大，说明解题进步不等于忽略失效证据。
+- **arXiv**：[2612.26098](https://arxiv.org/abs/2612.26098)
+
+#### Resource-Constrained Sampling for Long-Tailed Multi-Domain RLVR (RLRS) (2026-12)
+- **简介**：针对长尾多领域 VLM RLVR 中按数据量或均匀采样浪费训练预算的问题，RLRS 根据在线估计的领域学习潜力分配资源，并在领域内用 rollout advantage 的绝对均值估计 prompt utility。随着某领域估计所依据的观测增多，方法逐步加强高效用 prompt 的优先采样，从而区分“少量 prompt 即饱和”和“持续优化仍受益”的领域。视觉问答长尾训练实验显示，其整体准确率持续优于多种强 curriculum 基线。
+- **arXiv**：[2612.22677](https://arxiv.org/abs/2612.22677)
+
+#### MO3: Reward-Triggered Expert Supervision during Reasoning Reinforcement Learning (MO3) (2026-12)
+- **简介**：MO3 探索 reasoning RL 中何时插入专家监督：每次 on-policy group-relative 更新后，若当前问题采样正确数不超过阈值，就对同题做一次 supervised update，且不推进 RL 优化器状态。Qwen2.5-Math-7B 的微型试验只用 16 个训练题，触发阈值从 8 个回答中至多 4 个正确放宽到至多 6 个时，采样准确率由 75.00% 提至 78.33%，较纯 RL 高 3.33 个百分点，平均专家更新 5 次。作者明确这些 development-selected 差异不具统计显著性，也未隔离介入时机效应。
+- **arXiv**：[2612.20453](https://arxiv.org/abs/2612.20453)
+
+#### APEX: Adaptively Balancing Off-Policy Guidance and On-Policy Exploration for LLM Reasoning (APEX) (2026-12)
+- **简介**：直接混合 off-policy 专家数据与 on-policy RL 容易引入分布偏移。APEX 以 perplexity-based Student t-test 比较在线生成与候选离线数据，区分采样随机性和知识缺失，再自适应门控 GRPO、筛选低偏移样本并动态加权 SFT loss。相较 SFT-then-RL，APEX 在六个数学基准的平均 pass@1 提升 7.10 分，在三个通用推理基准提升 15.50 分。
+- **arXiv**：[2612.19853](https://arxiv.org/abs/2612.19853)
+
+#### Where Does the Entropy Go? An Entropy Ledger for Reinforcement Learning with Verifiable Rewards (WISE) (2026-12)
+- **简介**：RLVR 监测到的 entropy 变化不仅来自固定状态下的 next-token 分布，也来自 rollout 访问状态的变化。entropy ledger 将其精确拆为 within-state 项 W 与 selection 项 S；八种配方、三个模型上，前 100 步熵下降逾 90% 来自 S，而 response 自身更新对 W 的贡献不足 2%。据此，WISE 用自适应 entropy bonus 将 W 维持在零并按 S 门控，在 Qwen2.5-Math-1.5B 的五个数学基准上取得对比方法中的最高平均准确率。
+- **arXiv**：[2612.19194](https://arxiv.org/abs/2612.19194)
+
+#### Beyond Outcome: Trajectory-Driven Prompt Optimization via Multi-Dimensional Rewards (ProPO) (2026-12)
+- **简介**：既有自动提示优化多只奖励最终 prompt，忽略优化轨迹中的探索逻辑。ProPO 将成功与失败历史用于轨迹反思，引入自适应 rubric reward 和显式监督优化一致性的 Process Logic Reward，再以 GRPO 训练模型学习 prompt optimization 过程，而非仅做推理期搜索。其 AIME-2026 准确率达 71.11%，Subjectivity Classification 较 zero-shot 绝对提高 25.70 个百分点；多维奖励也提供更细粒度、稠密的监督信号。
+- **arXiv**：[2612.18356](https://arxiv.org/abs/2612.18356)
+
+#### Budget-Distribution Reinforcement Learning (BDRL) (2026-12)
+- **简介**：RLVR 常只优化 pass@1，但实际部署会按请求使用不同采样预算。BDRL 直接优化给定 test-time budget distribution 下的期望成功，以各 prompt 的成功概率重加权 policy gradient，并统一 expected-reward RL、固定预算 pass@k 与 MaxRL。Qwen3-4B BeyondAIME 上，GRPO 将 pass@1 从 4.0% 提至 9.4%，却使 pass@4096 从 65.0% 降至 55.0%；BDRL-K8 达到 9.6% pass@1，同时将 pass@4096 提至 83.0%。
+- **arXiv**：[2612.18022](https://arxiv.org/abs/2612.18022)
+
+#### Learning Controllable Trade-offs in Language Models (PowerRL) (2026-12)
+- **简介**：线性加权多目标 reward 容易让语言模型忽略落后目标，或无法响应偏好权重变化。PowerRL 从优化激励出发，证明凹幂效用可在一类可分目标中形成稳定、尺度无关的平衡，并通过修改 advantage 计算自适应强化表现落后的目标，使单次训练覆盖多种偏好。它支持 binary 与 continuous reward，在推理强度控制、代码调试和 agentic search 的七个应用基准上，Pareto hypervolume 均优于通用及任务专用方法。
+- **arXiv**：[2612.17821](https://arxiv.org/abs/2612.17821)
+
+#### Q-Compass: Quality-Anchored Self-Distilled Policy Optimization for Image Quality Assessment (2026-12)
+- **简介**：Q-Compass 针对 IQA 中 GRPO 只在组内选择局部较优轨迹、终局分数又均匀监督整段推理的问题，引入 label-conditioned teacher。label-directed exploration 在真实质量标签附近采样 anchor trajectories，同时保持与当前策略兼容；label-calibrated reasoning distillation 再提供标签感知的 token-level supervision，校准推理过程。该组合把轨迹探索与密集蒸馏纳入同一 RL 流程，在多项 IQA 实验中改善分数预测准确率与跨域泛化。
+- **arXiv**：[2612.14195](https://arxiv.org/abs/2612.14195)
+
+#### Which Way Does the Bias Go? The Implied Objectives of Reward-Dependent Sampling in RLVR (stopped-sum) (2026-12)
+- **简介**：该文用 implied-objective calculus 分析 reward-dependent sampling 的 prompt 权重。理论证明，DAPO dynamic refill 在二元奖励、组均值中心化下仅缩放原目标，固定大小估计器只能实现多项式权重。stopped-sum 则采样至两种奖励均出现，以 predictable baseline 累加梯度，无 cap 时对应 logit(p)-p。Qwen2.5-Math-1.5B 实验中，硬 cap 下 pass@1 优于 GRPO，消融将主要收益归于 predictable baseline。
+- **arXiv**：[2612.14065](https://arxiv.org/abs/2612.14065)
+
+#### Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimization for Complex Japanese Documents (2026-12)
+- **简介**：Stockmark-OCR 面向竖横混排、多栏跨页与手写日文，先按失败模式渲染约 60 万页带原生标注的合成文档，再以 born-digital PDF 文本层作可验证参考进行两阶段后训练：先用 on-policy preference data 做 DPO，修正 greedy decoding 路径；再用 DAPO 优化漏字、图文吞字、局部重复和跨页顺序等组合奖励。0.8B 模型在 OmniDocBench-JASyn 得 93.58、edit distance 0.0579，VJRODa CER 降至 0.0628。
+- **arXiv**：[2612.12515](https://arxiv.org/abs/2612.12515)
+
+#### Content Clipping: Stabilizing Language-Model Training at the Data Source (2026-12)
+- **简介**：数据质量引发的梯度范数尖峰会破坏语言模型训练，传统过滤又难以定位具体不稳定样本。Content Clipping 用分布外梯度尖峰追踪问题批次，由 self-agent 将系统性数据缺陷蒸馏成 judge，再重写或过滤样本，从源头稳定 SFT 与 RL。实验中该方法带来 AIME 2025 上 22.6% 的增益，并能处理 RL 期间的 policy collapse。
+- **arXiv**：[2612.12169](https://arxiv.org/abs/2612.12169)
+
+#### Beyond Chance: Measuring and Reducing Within-Task Forgetting in RLVR (AGN) (2026-12)
+- **简介**：RLVR 训练中模型会遗忘同一任务内已学会的答案，且平台期后的更新噪声是重要来源。AGN 将无梯度提示的答案配额转给仍有学习信号的提示，并估计 Adam 二阶矩变化，避免归一化重新放大噪声。在三倍默认学习率下，它消除 Qwen3-0.6B 约三分之二的遗忘并使验证准确率提高 2.4 分，在 PPO 与 DAPO 上也能减少遗忘。
+- **arXiv**：[2612.11064](https://arxiv.org/abs/2612.11064)
+
+#### Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs (2026-12)
+- **简介**：不同问题及推理阶段需要的计算量不同，但现有模型通常只提供粗粒度思考模式。论文发现预插入的推理终止边界可通过注意力屏蔽调节 effort，无需改参数，并进一步用结构化 effort-diverse rollout 服务 RL。跨 13 种配置和 8 个 benchmark，文本与多模态推理平均减少 32.9% 和 35.4% token；RL 采样策略使 AIME24/25 平均再提高 1.7 个百分点。
+- **arXiv**：[2612.10965](https://arxiv.org/abs/2612.10965)
+
+#### Critical Batch Size for LLM Policy Optimization (2026-12)
+- **简介**：从 between-prompt 与 within-prompt 梯度噪声分解出发，研究 on-policy GRPO 的 critical batch size：增加 prompts 同时降低两类噪声，增加每 prompt 的 generations 只降低后者。Qwen2.5-Math-1.5B 达到 50% AIME 准确率时，K=16 下 CBS 约为 3.6K prompts；相同 16,384 sequences/step 预算，1024×16 配置需 21 步，而 128×128 约需 62 步。
+- **arXiv**：[2612.07110](https://arxiv.org/abs/2612.07110)
+
+#### CARAT: Contrast-Aware Token-Normalized Rollout Allocation for Efficient Group-Relative Policy Optimization (CARAT) (2026-12)
+- **简介**：CARAT 将 GRPO rollout 分配从“每组多少条”改为“每个预期 token 多少边际对比度”，用有效对比度 C(n,k)=k(n-k)/n 和 Beta–Binomial 分解估计继续采样的收益。双头预测器同时估计成功概率及成败条件长度，再以 token 加权 water-filling 分配多波 rollout；在 1.5B–7B 四个 backbone、六个数学基准上，较 GRPO 提高 5.0–6.1 个平均点，并以 2.4–3.0 倍速度达到其准确率。
+- **arXiv**：[2612.05757](https://arxiv.org/abs/2612.05757)
+
+#### LOCAL: Local-Curvature Advantage Logit Regression for Scalable Policy Optimization (LOCAL) (2026-12)
+- **简介**：LOCAL 从函数逼近下的 Boltzmann 策略更新出发，指出拟合目标 logits 时固定 state-dependent offset 会改变 Fisher 几何之外的局部曲率。它解析消去该自由度，只回归影响策略的相对 logit 变化，并给出一阶实现和适用于大动作空间的 Top-K 近似；方法在 Atari 与 Procgen 上超过强基线，在 LLM 的 RLHF 与 RLVR 后训练中与 PPO、GRPO 表现相当，连接了 NPG、PMD 与实际策略优化。
+- **arXiv**：[2612.04462](https://arxiv.org/abs/2612.04462)
+
+#### Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning (2026-12)
+- **简介**：该工作以 Qwen3-4B 为统一小模型，将 JD 维度抽取、维度级匹配和整体匹配组织成能力阶梯，采用 SFT 冷启动后接 GSPO 强化学习，服务时保持无 CoT 以满足分钟级延迟。分层评测中，维度抽取 exact match 从 23.0 经 SFT 的 72.4 提至 RL 后的 88.4，维度级匹配从 14.2 经 59.8 提至 64.1；收益随 reward 可验证性下降，整体匹配仍约为 0.64。
+- **arXiv**：[2612.04106](https://arxiv.org/abs/2612.04106)
+
+#### Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment (PSA) (2026-12)
+- **简介**：PSA 面向多个独立 RLVR 后训练专家的模型合并，指出既有方法会在推理关键 token 处衰减 expert-base log-probability shift，从而丢失 RLVR 行为。它以 token 级策略偏移构造加权 Gram 矩阵，低秩截断各专家更新，再跨专家 polar-orthogonalize 并按原 task vector 范数重缩放；在 5 个 Qwen2.5-7B 与 3 个 Qwen3-1.7B RLVR 专家上，宏平均表现优于既有合并方法，无需联合重训。
+- **arXiv**：[2612.03299](https://arxiv.org/abs/2612.03299)
+
+#### Hyperparameter Transfer For Reinforcement Learning Post-Training (2026-12)
+- **简介**：RL 后训练对学习率等超参数敏感，大模型逐一遍历代价高昂。该研究检验小模型调参能否迁移到更宽、更深的模型，并证明 GRPO 目标与 CompleteP 特征学习缩放处方兼容。在多种可验证奖励任务和最大 3.6B 参数模型上，缩放参数化比标准参数化拥有更宽的共享高性能学习率区间，跨宽度迁移更可靠，性能随规模增长也更一致，为“小模型调参、大模型复用”降低 RLVR 搜索成本提供了依据。
+- **arXiv**：[2612.02728](https://arxiv.org/abs/2612.02728)
+
+#### Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier (TSC) (2026-11)
+- **简介**：GRPO 中奖励全相同的 zero-variance group 不产生梯度，标准数学数据约一半 rollout 落在其中。TSC 在生成前用 Thompson sampling 预测更可能产生不同奖励的 prompt，并在训练中持续更新，避免 DAPO 生成后再丢弃的浪费。数学任务上训练准确率增益约提高 32%，zero-variance group 减少 55%–96%；代码任务增益约提高 28%，以 63% rollout 达到均匀采样最佳 held-out 准确率。
+- **arXiv**：[2611.39369](https://arxiv.org/abs/2611.39369)
+
+#### Ratio-Free Policy Optimization: A Bias-Variance View of On-Policy Fine-Tuning (RFPO) (2026-11)
+- **简介**：实际 LLM RL 会复用 rollout 多步更新，并使用独立推理引擎，因此并非严格 on-policy。RFPO 以 reward-weighted maximum likelihood 取代 importance ratio，依靠 z-score advantage、负样本和 per-token trust region 稳定更新；偏差—方差分析显示漂移增大时其梯度 MSE 更低。Qwen3-4B 每批更新由 1 增至 32 步时，GRPO 的 LiveCodeBench-v6 从 0.67 崩至 0.24，RFPO 保持 0.67；数学每步还快 1.4 倍。
+- **arXiv**：[2611.38446](https://arxiv.org/abs/2611.38446)
+
+#### RoDeL: Role-Decoupled Learning for Context Distillation (RoDeL) (2026-11)
+- **简介**：Context distillation 的教师负责依据文档生成答案，学生则把答案压缩为参数记忆，传统方法只训练一方或共享参数。RoDeL 用两个独立 adapter 让角色解耦协同进化，并提出 SR-GRPO：每组教师答案写入单独 memory adapter，再由学生读后答题表现提供 reward。Qwen3.5-4B 仅用 270 篇训练文档，在 2 个领域内和 8 个领域外数据集上，RoDeL-Sim 平均领先最佳基线 9.6 和 3.5 分。
+- **arXiv**：[2611.37263](https://arxiv.org/abs/2611.37263)
+
+#### Beyond Sharpening: Proper Scoring Policy Optimization for Online LLM Reasoning (PSPO) (2026-11)
+- **简介**：GRPO 的 pass@1 目标会把概率质量集中到当前众数答案，即使该答案错误。论文将单样本错误拆为 4 层，并提出 PSPO：用 Brier proper scoring 保留少数正确答案，再在约最后 20% 步中线性恢复 sharpening 权重，采样和 verifier 成本与 GRPO 相同。受控 linear-softmax 环境 C 中，两阶段 PSPO 的 pass@16 为 0.958，高于 GRPO 的 0.866；真实 LLM 上的 PSPO 验证仍在进行。
+- **arXiv**：[2611.37158](https://arxiv.org/abs/2611.37158)
+
+#### G3PO: Leveraging a Hybrid Use of Verifiability and Preference in Reinforcement Learning (G3PO) (2026-11)
+- **简介**：RLVR 的可验证正确性与偏好数据训练的 PRM 常只被简单加权，量纲和噪声容易互相干扰。G3PO 采用 lexicographic policy optimisation，先按 verifiable correctness 对组内 completion 排序，再以 PRM preference 打破次序，避免两类信号直接混成加权和。实验覆盖 Medical Risk of Bias Assessment、Medical Reasoning 和 Mathematics 3 类任务，均稳定优于标准与领域专用基线，说明“正确性优先、偏好保序”能兼顾确定与主观监督。
+- **arXiv**：[2611.36404](https://arxiv.org/abs/2611.36404)
+
+#### Diagnosing and Stabilizing RLVR Training through Entropy Dynamics (2026-11)
+- **简介**：RLVR collapse 常被归因于 off-policiness，但相关修复跨设置并不稳定。论文跨模型和数据集发现，崩溃前一致出现 entropy 急升，并从 policy gradient 推导 entropy 变化的一阶估计，据此直接约束更新。该控制信号在多种模型与数据集上提高训练稳定性，还能统一解释既有稳定化方法何时有效：效果与其是否压低 entropy-gradient 信号密切相关，而非仅取决于是否修复某一种训练—推理不匹配。
+- **arXiv**：[2611.36306](https://arxiv.org/abs/2611.36306)
+
+#### ReCon: Toward Balanced Learning under Inter-Context and Context-Memory Conflicts (ReCon) (2026-11)
+- **简介**：混合 RAG 冲突中，Inter-Context 与 Context-Memory 的 advantage 强度不同，统一 RLVR 会让一类主导更新。ReCon 以两类平均绝对 advantage 构造 step-level imbalance signal，并对较弱类型触发重采样；它不是从头采样，而是按不确定性与接近度选择 informative failure，在 entropy-jump 点分支，把额外 rollout 集中到关键决策。多项知识冲突与多跳 QA 实验显示，方法在混合冲突下取得更均衡表现并具备泛化。
+- **arXiv**：[2611.35803](https://arxiv.org/abs/2611.35803)
+
+#### DLaR: Dynamic Stochasticity Control for Latent Reasoning in Large Language Models (2026-11)
+- **简介**：DLaR 针对连续 embedding 空间 latent reasoning 的探索不足，在 GRPO 中同时控制两种时间粒度的随机性。token 级 ASM 按置信度—熵融合信号调节每个 latent step 的扰动强度，训练级 TAST 再随课程衰减基础噪声；在四个分布内和三个分布外数学基准上，Llama-3.2-1B 达 27.9%/50.6% Pass@1/Pass@8，Qwen2.5-1.5B 达 46.8%/68.2%。
+- **arXiv**：[2611.33962](https://arxiv.org/abs/2611.33962)
+
+#### U-Statistics-Powered LLM Reasoning (2026-11)
+- **简介**：该工作利用 GRPO policy gradient 的 U-statistic 结构，把长期依赖试错的 group size 选择改写为方差比估计问题。针对分母较小时 plug-in 估计不稳，提出考虑分母不确定性的 pessimistic ratio estimator，并以 jackknife 规则自适应选组；在 Reasoning Gym 合成任务及数学、代码真实基准上，它降低策略梯度均方误差并优于固定组大小，额外计算开销较小。
+- **arXiv**：[2611.33064](https://arxiv.org/abs/2611.33064)
+
+#### Are We Rewarding the Wrong Module? Module-Specific Policy Optimization for Multimodal Reinforcement Learning (MSPO) (2026-11)
+- **简介**：MSPO 针对视觉编码器、projector 与 LLM 共用同一 GRPO 优势造成的 module-level credit entanglement，将感知和结果学习信号拆分。它由 perception checklist 回答计算 Confidence-aware Perception Reward，以准确率符号和 Beta 后验置信度确定视觉优势，只更新 vision encoder，其余模块保留 outcome GRPO；七项数学与通用推理基准上，3B 和 7B 模型平均超过现有 RL 调优方法。
+- **arXiv**：[2611.32687](https://arxiv.org/abs/2611.32687)
+
+#### LARF: Learning-aligned Reasoning Framework for Search Relevance (2026-11)
+- **简介**：LARF 面向搜索相关性的有序六分类，先用多智能体引导的 CoT 做冷启动 SFT，再以 attribute-wise、list-wise、rule-consistency 奖励执行 discriminative GRPO，并在 terminal relevance token 上加入 margin loss，最后蒸馏为免自回归推理的双头学生。约 300K 训练、16K 测试的人工标注数据上，LARF-8B 准确率提高 5.78 个百分点、NDCG 提高 5.05 分，分类服务路径的延迟降低 82.9%。
+- **arXiv**：[2611.32125](https://arxiv.org/abs/2611.32125)
+
+#### Beyond the Last Loop: Reinforcement Learning with a Teacher Extrapolated from the Model Itself (ELGO) (2026-11)
+- **简介**：ELGO 面向 looped language model 的 RLVR，在 GRPO 的 outcome reward 外加入逐 token 蒸馏项，以冻结 anchor 模型从首环到末环外推出的分布作为内部教师；当学生与教师 KL 低于阈值时刷新教师，使其随学生进步。奖励负责在正确与错误回答间分配概率，教师负责回答内部的 token 偏好。Ouro-1.4B-Thinking 在 5 个数学基准上的 avg@8 均值由 GRPO 的 62.32 提至 64.20，而简单跨 loop 摊分奖励会低于基座。
+- **arXiv**：[2611.31939](https://arxiv.org/abs/2611.31939)
+
+#### Precision-Aware Learning Rate Transfer Across Block Count in LLM Post-Training (TipSweep) (2026-11)
+- **简介**：TipSweep 面向 SFT、DPO、RLVR 中昂贵的学习率搜索，仅训练末尾少量 transformer block，再把最优学习率迁移到任意可训练块数。1B–7B 模型显示，FP32 master weights 下最优学习率近似随块数 k 按 k^-1 缩放，直接更新 BF16 权重则按 k^-1/2 缩放，作者用更新舍入模型解释差异。6.7B 模型的原型可在单张 16GiB 消费级 GPU 搜索，另一实现一次遍历评估全部候选，5 候选搜索约耗全深度训练一半的 GPU 小时。
+- **arXiv**：[2611.31166](https://arxiv.org/abs/2611.31166)
 
 #### ROAM-GRPO: Enforcing Reasoning Diversity in GRPO via Routed Off-mode Approach Mining (2026-11)
 - **简介**：作者 Jeff Duan、Matt Thomson（NeurIPS 2026 Transitioning from Pre-Training to Post-Training Workshop 接收）。SFT 加 RLVR 的后训练配方会使策略塌缩到低多样性模式，重复输出近乎一致，pass@k 收敛甚至下降。**ROAM-GRPO** 在 GRPO 上增加一条「off-mode」轨道：训练中检测已被充分解决的问题并转入该轨道，让模型针对这些问题生成不同的解题策略，由 LLM judge 验证逻辑有效性与区别度，再自蒸馏回策略。用 Qwen3.5-2b 在 MATH lvl5 的 1000 题子集上训练，ROAM-GRPO 在困难评测集上将峰值 pass@16 提升 4.7%，正确解的 embedding 余弦距离提升约 1.5–2 倍。
@@ -735,6 +919,70 @@
 
 ### 1.3 Process Reward Model（PRM）
 
+#### Large Language Models as Graph Computational Solvers via Topology-aware Residual Attention (TRACER) (2026-12)
+- **简介**：TRACER 面向图计算中 token 顺序破坏置换对称、self-attention 偏爱文本邻近而非拓扑的问题，构建输入、表示和推理三层 post-training。输入层用 permutation-invariant graph encoding 对齐不同序列化，表示层以 Topology-aware Residual Attention 注入图结构，推理层再用 process-reward RL 奖励忠实执行算法轨迹。该组合覆盖线性时间、多项式时间与 NP-complete 图任务，目标不是让 LLM 只给最终答案，而是在内部表示和生成过程中同步遵循图拓扑与可验证算法步骤。
+- **arXiv**：[2612.23088](https://arxiv.org/abs/2612.23088)
+
+#### Probe-Guided Reinforcement Learning for Vision-Language Models (SPIRO) (2026-12)
+- **简介**：针对 VLM 幻觉治理依赖外部评审且奖励粗粒度的问题，SPIRO 在冻结模型激活上训练轻量探针，将内部真实性信号转为 token-span reward，再以 GRPO 微调。五个 VLM 上，MSCOCO 幻觉平均降低 37.14%，DOCCI 域外降低 32.23%；迁移至 Open Images 降低 41.14%。仅用 1,200 张图和 300 步训练，并扩展到视觉问答。
+- **arXiv**：[2612.20130](https://arxiv.org/abs/2612.20130)
+
+#### Understanding Complementarity Among Process Reward Models (2026-12)
+- **简介**：不同 Process Reward Model 虽常取得相近选择准确率，其排序位置与错误分布却可能互补。该工作在同一个冻结 policy 上实例化九种代表性 PRM，统一比较 step 与 trajectory 级融合。MedQA 上，Correctness 与 Progress PRM 的学习式 step-level 融合达到 0.730，比较强单模型高 2.3 分；冻结 PRM、仅适配 fuser 后，PubMedQA 达 0.670，MATH-500 上两种公开 PRM 融合达 0.817，高于单模型的 0.804。
+- **arXiv**：[2612.19505](https://arxiv.org/abs/2612.19505)
+
+#### Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy (PACE) (2026-12)
+- **简介**：MLLM 能生成温和回应，却未必能从不含面部表情的环境线索准确推断内在情绪。PhysioToM 整合八个公开数据集和新采集刺激—反应数据，分层评测感知、推理与归因三项能力；PACE 进一步把可验证的中间心理状态作为 process reward 进行 RL。实验显示既有 MLLM 多停留在表层语境理解，而 Theory-of-Mind 引导的 CoT 与 PACE 能改善需要深层共情推理的任务，同时避免直接依赖人脸隐私线索。
+- **arXiv**：[2612.19234](https://arxiv.org/abs/2612.19234)
+
+#### Let the Weak Judge: Annotation-Free Process Rewards for Multimodal E-commerce Relevance (WISE-GRPO) (2026-12)
+- **简介**：小标签空间的多模态任务中，outcome-only GRPO 可能利用词汇捷径并编造跨模态关联。WISE-GRPO 在每个中间步骤遮住 policy 预先给出的答案，让独立弱模型委员会从推理前缀继续，仅当前缀所含证据足以恢复真实标签时给予 process reward，并以 answer-first policy 和 think-first evaluator 防泄漏。四个电商基准、两个多模态骨干的八种设置中均取得最高准确率，较 outcome-only GRPO 提高 1.5–4.8 分，无需人工步级标注。此处 WISE-GRPO 与熵控制方法 WISE 无关。
+- **arXiv**：[2612.16666](https://arxiv.org/abs/2612.16666)
+
+#### Interleaving and Process-Supervising Logical Reasoning with Verifiable Reasoning Structure (VERST) (2026-12)
+- **简介**：二元答案奖励无法检查逻辑推理中间步骤是否有效。VERST 将原子事实和显式推理写成可转换为 SMT-LIB 的 VERS，由符号求解器验证；模型先经 SFT 学会生成结构，再用形式化验证结果作为 process-supervised RLVR 奖励。五个逻辑推理 benchmark 上，Qwen3-4B-Instruct-2507 从 75.2% 提升至 86.5%，超过 Qwen3-235B-A22B 的 84.2%。
+- **arXiv**：[2612.10679](https://arxiv.org/abs/2612.10679)
+
+#### Judging chains of thought before they end (2026-12)
+- **简介**：文章把 process reward model 的逐步评分视为答案正确性的连续证据，推导在校准、条件独立且等信息量假设下，以 1-δ 置信度判定结果平均约需 log((1-δ)/δ)/K 步。基于该规律，作者给出提前停止、held-out 重校准、难度计量和预算分配规则，并构造“结果奖励加最终置信度奖励”的逐步训练信号；评分器锐利度减半会使所需步数约翻倍。
+- **arXiv**：[2612.06454](https://arxiv.org/abs/2612.06454)
+
+#### Pessimistic Process Supervision for Medical Reasoning (2026-12)
+- **简介**：悲观 PRM 面向医疗推理中错误向后传播的问题，不只区分正确与错误步骤，还标记继承错误并预测其源头，使后续步骤能反向定位此前漏检的因果来源。在修订时，模型从预测的错误源重新生成，而非机械地从第一个已检测错误处重启；实验将该方案与二元 PRM 和朴素悲观 PRM 比较，答案准确率均更高，说明细粒度依赖标注可把过程监督转化为更有针对性的纠错。
+- **arXiv**：[2612.04036](https://arxiv.org/abs/2612.04036)
+
+#### Duet-PRM: Factorizing Plan Reliability and Step Correctness in Process Reward Models (2026-12)
+- **简介**：现有 PRM 常把计划不可靠与单步执行错误压成一个分数，造成 plan-step conflation。Duet-PRM 将生成式过程奖励拆成计划可靠性和步骤正确性，并通过多次独立执行自动构造分解监督，无需人工或辅助 LLM 标注。四个数学推理基准上，两路信号互补，Best-of-8 平均准确率达 63.4%，弥合 majority voting 到 oracle 剩余差距的 14.0%，接近最强对照 PRM 的 7.4% 两倍；它们还可用于生成中的重规划与局部修复。
+- **arXiv**：[2612.02167](https://arxiv.org/abs/2612.02167)
+
+#### VideoVera: Verifiable Process Reward for Video Reasoning (2026-11)
+- **简介**：最终答案正确可能掩盖视频推理中间步骤错误。VideoVera 用任务规则把动作片段、3D 位置、相机位姿和导航轨迹等既有标注转成有序推理步骤，可确定性地检查生成 trace，并作为 graded RL reward，省去逐例人工或 LLM 标注。构建的 VideoVera-27k 用于 GRPO 微调 Qwen3-VL-8B-Instruct；在 1,000 例 VideoVera-Bench 上，MCQ 准确率 55.8%、trace-answer 联合准确率 22.9%，均为参评最佳。
+- **arXiv**：[2611.39100](https://arxiv.org/abs/2611.39100)
+
+#### SPRM: From Cooperative Games to Marginal-Contribution Process Reward Modeling (SPRM) (2026-11)
+- **简介**：人工过程标注昂贵、Monte Carlo rollout 成本高，而 LLM judge 易受 prompt 偏差影响。SPRM 只从终端正确性构造过程监督，把推理轨迹视为有序合作博弈，学习可微 trajectory value function，并以 Aumann-Shapley 风格的 Step Value Integration 分配边际贡献；再结合模型反事实一致性与跨轨迹 inherent score 训练双头 PRM。在 ProcessBench、PRMBench 和 AceMath-RewardBench Best-of-N 上，改进首错定位、边际贡献评价和答案重排。
+- **arXiv**：[2611.37191](https://arxiv.org/abs/2611.37191)
+
+#### RelPRM: Grounding Visual Process Reward Models in Relational Evidence (2026-11)
+- **简介**：视觉 PRM 常能发现计算错误，却给误读视觉关系的步骤打高分。RelPRM 以程序化 claim verification 建立关系证据监督，通过 relation-evidence self-distillation 将证据辅助判断迁移到完整图像，并用一致性训练约束关系编辑、无关编辑与改写下的分数变化；在 VisualProcessBench 和新建 RPB 上分别达 66.2% 与 68.4%，较 VisualPRM-8B 提高 4.2 和 9.9 个百分点。
+- **arXiv**：[2611.33903](https://arxiv.org/abs/2611.33903)
+
+#### HumblePRM: Improving VLM Abstention in Ambiguous Situations through Process Reward Modeling (2026-11)
+- **简介**：HumblePRM 面向视觉证据含糊时的校准弃答，把多模态推理拆成 perception 与 calibration 两阶段，分别评价场景描述是否忠实、证据是否足以支撑承诺。该轻量 PRM 奖励证据与表达置信度的一致，而非只看最终答案对错；训练后模型在模糊输入上的不确定性弃答明显增加，清晰图像准确率大致不变，且改进可迁移到更大的 Gemma 4 E4B。
+- **arXiv**：[2611.33452](https://arxiv.org/abs/2611.33452)
+
+#### From Rewarding What Models Say to How They Think: Attention Process Reward Model for LLM Reinforcement Learning (APRM) (2026-11)
+- **简介**：APRM 将奖励从最终文本扩展到内部推理过程，用 hidden state 与 attention map 表征高质量思考模式，以 ranking 和 counterfactual 两类目标训练，并在 RL 期间周期更新以适应分布偏移。该过程奖励模型仅约 46M 参数，可作为代表性 RL 方法的内部奖励来源，缓解不同文本轨迹对应相似表面奖励的 textual reward aliasing。集成后平均 pass@8 提高 2.88%，说明内部注意与隐状态信号能够为 LLM 强化学习提供补充监督。
+- **arXiv**：[2611.30627](https://arxiv.org/abs/2611.30627)
+
+#### VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces (VeriLogic) (2026-11)
+- **简介**：VeriLogic 将逻辑回答拆成显式判断、证明与最终决策，避免正确结论掩盖无效推理或错误回答抹杀有效中间步骤。其“Grounding–Optimization–Refinement”流程先构造可形式核验的证明义务，再以全局和局部奖励执行 Logical Structured Policy Optimization，最后依据证明状态和错误信息迭代修复。在 6 个逻辑推理基准上，Qwen3 与 Llama-3.1 分别取得 6.39% 和 5.00% 的平均提升，体现可验证过程监督的价值。
+- **arXiv**：[2611.29147](https://arxiv.org/abs/2611.29147)
+
+#### MedCoast: Semantic Abstraction of Reasoning Trajectories for Test-Time Biomedical Question Answering (MedCoast) (2026-11)
+- **简介**：MedCoast 将采样 CoT 中语义等价的步骤递归聚类，在共享前缀下构建紧凑抽象推理树，减少自由文本搜索的冗余。它依据节点朝正确解的进展训练轻量 PRM，推理时由该 critic 优先扩展有前景的推理前缀。方法覆盖 7 个生物医学问答基准，在固定推理预算下相对 self-consistency 最高提升 15 分；尽管奖励模型小逾 50 倍，多个设置仍接近先进奖励模型的表现。
+- **arXiv**：[2611.28586](https://arxiv.org/abs/2611.28586)
+
 #### GPRM: Global Perspective Process Reward Model (2026-11)
 - **简介**：作者 Zifan Zhang、Zhengbo Jiao 等。现有 Process Reward Model (PRM) 对历史依赖建模弱、缺乏全局视角：既不利用此前步骤的评价做连贯判断，也看不到后续推理，导致对中间步骤评估欠佳。**GPRM** 联合建模问题、此前推理步骤及其评价、当前步骤与未来步骤，实现「历史感知 + 全局感知」的过程评估，并提出 look back、look ahead、self-check、goal alignment 四维结构化评估框架，据此构建 SFT 与 RL (GRPO) 数据。实验显示，尽管训练数据更少、模型更小，GPRM 在 PRMBench 与 ProcessBench 上分别领先强基线 7.8 与 5.4 分；在 Agent Error Bench 上超过 GPT-4.1 基线，test-time scaling 下将强基线提升约 4 分，并在 PPE 上取得有竞争力的结果。
 - **arXiv**：[2611.20755](https://arxiv.org/abs/2611.20755)
@@ -884,6 +1132,46 @@
 - **arXiv**：[2305.20050](https://arxiv.org/abs/2305.20050)
 
 ### 1.4 Token-level Credit Assignment
+
+#### Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR (ARG) (2026-12)
+- **简介**：失败 rollout 中往往只有一个无依据数值或错误片段，GRPO 将负优势均匀广播会误罚正确事实和语法。ARG 只对混合组中的可解析失败样本调用冻结 reread span tagger，以中心化且均值守恒的权重重分配 token credit，成功组和解析失败仍保持均匀。252 次独立运行中，准确率提高 7.42 个百分点、commission 降低 8.58 个百分点，在线开销仅 1.39%。
+- **arXiv**：[2612.11646](https://arxiv.org/abs/2612.11646)
+
+#### Who Drew That Pixel? Fine-Grained Visual Attribution for Image-to-Code Generation and Editing (render attribution) (2026-11)
+- **简介**：图像到代码 RL 通常把整幅渲染相似度对应的同一优势分给所有程序 token，无法区分画对与画错的元素。render attribution 将参考图和渲染图拆成元素、按几何相似度匹配，再追溯共享定义等代码来源，为对应 token 分配元素级优势。五种 SVG、TikZ、HTML 基准和三个起点模型上，它改善全部 28 项基准—指标比较，VFIG-Bench 的 LPIPS 较 GRPO 低 23%，额外训练耗时至多 1.3%；作为 agent 工具也降低 17% LPIPS。
+- **arXiv**：[2612.00307](https://arxiv.org/abs/2612.00307)
+
+#### Visual Evidence Prototype-Guided Policy Optimization for Visual Reasoning (VEP-RL) (2026-11)
+- **简介**：视觉依赖强并不等于正确使用图像证据。VEP-RL 从同题正确与错误 on-policy rollout 的视觉 token attention 分别聚合 Success/Failure Prototypes，对比得到无需区域标注的细粒度监督，再重加权轨迹更新并重新分配 token-level credit。仅干预原型选出的前 10% 视觉 token，准确率就下降 20.15–28.45 点；在 14 个基准上，三种 backbone 的平均准确率分别比各自最强基线高 2.44、1.93、3.24 点。
+- **arXiv**：[2611.40402](https://arxiv.org/abs/2611.40402)
+
+#### Not All Tokens Should Be Treated Equally: Context Credits Reassignment (HiCCR) (2026-11)
+- **简介**：多模态 RLVR 将同一 advantage 分配给整段 token，容易放大语言先验并削弱视觉接地；实验中随机缩放 token advantage 甚至已超过均匀分配。HiCCR 在 token 层提高视觉证据相关 token 的权重，在 trajectory 层上调视觉参与度高的 rollout，无需辅助模型或新增数据，额外墙钟开销低于 3%。在数学与通用多模态推理的 10 个基准上均改进对应基算法，并缓解注意力、梯度归因和图像依赖退化。
+- **arXiv**：[2611.37368](https://arxiv.org/abs/2611.37368)
+
+#### Token-Level Credit Assignment via In-Context Value Learning (2026-11)
+- **简介**：长程稀疏 outcome reward 难以为 token 提供稳定优势。该方法让 LM value function 在 context 中读取多条辅助 rollout 及其 reward，利用反事实未来与语义结构估计每个 token 的 value，且精度随 in-context rollout 数增加而提升；估计值可接任意现成 policy improvement 方法。相比单独 outcome reward，它提供数量级更密的 credit，并加快 policy improvement；value function 还可先离线预训练，再用少量在线样本快速适配。
+- **arXiv**：[2611.35388](https://arxiv.org/abs/2611.35388)
+
+#### ViCARD: Visual Credit Assignment with Reward-Gated Distillation for Multimodal Reasoning (2026-11)
+- **简介**：ViCARD 针对 outcome RL 在全组失败时无信号、又把同一优势广播到全部 token 的问题，将 cropped-image teacher 的 token 级视觉监督与 verified correctness reward 结合。若 rollout 组全失败，只有在额外 crop-teacher 回答正确时才激活 on-policy distillation；因此既能在有信息组内提供细粒度视觉信用，也能挽救无信息组，并在多模型规模上超过单独 RL 与蒸馏基线，同时保持广义视觉推理能力。
+- **arXiv**：[2611.33437](https://arxiv.org/abs/2611.33437)
+
+#### ASTERISM: Do Multimodal LLMs Actually Look at All the Images? (CICA) (2026-11)
+- **简介**：审计约 33k 个多图样本发现，19 个公开基准中 24.2% 可仅凭单图或问题作答，RLVR 因而会奖励单图捷径。ASTERISM 保留必须跨图取证的项目，形成 18.7k 条统一样本，并提出 CICA，将优势更多分配给真正需要多图证据的 token。3 个开源 MLLM 上，CICA 使 ASTERISM 得分提高 2.6–6.0 分，超过相同数据下通用及视觉专用 RL 目标各自增益的两倍。
+- **arXiv**：[2611.32316](https://arxiv.org/abs/2611.32316)
+
+#### Auxiliary Clues Aware's Geometry Problem Solving (AuxCA) (2026-11)
+- **简介**：AuxCA 面向需要辅助构造的几何题，不在推理时生成图形，而以 Auxiliary Clues Dependency 衡量辅助视觉线索对 token 生成的影响，并据此进行细粒度 advantage weighting；另加 auxiliary incentive reward，鼓励正确解答真正利用辅助线索。AuxCA-8B 在辅助依赖平面几何上超过显式绘图基线 Bagel-Canvas，并与所比较的专有模型具有竞争力；提升还迁移到解析几何、立体几何和外部基准，表明学到的是可迁移构造策略。
+- **arXiv**：[2611.30617](https://arxiv.org/abs/2611.30617)
+
+#### SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization (2026-11)
+- **简介**：SAEPO 用预训练 sparse autoencoder 将推理 token 映射到无监督语义概念，按概念塑造 token-level advantage，例如惩罚错误的 final-answer token、奖励正确的 reasoning-process token，把 outcome verifier 的序列信用细化。模块可插入 GRPO 与 GSPO，覆盖 token-ratio 和 sequence-ratio 目标。3 个 LLM backbone 在 6 个数学、2 个代码基准上，数学和代码平均分最高分别提高 6.63% 和 5.57%。
+- **arXiv**：[2611.29936](https://arxiv.org/abs/2611.29936)
+
+#### CreditFilter: Calibrated Token Weights over the Within-Response Entropy Rank for RLVR (CreditFilter) (2026-11)
+- **简介**：CreditFilter 以 forking value 表示下一 token 选择导致的成功概率方差，并指出响应内期望信用总量固定；实测 fork probability 随 token 的响应内熵排名近似指数衰减。方法据此用指数窗口重分配 token 权重，无需额外前向，再以难度阻尼和熵门控回退稳定训练。Qwen3-8B-Base 三种子平均下，相对 DAPO 在 MATH500 提高 7.7 分，在 AIME24/25 分别提高 10.5/9.1 分，动态版本表现相当。
+- **arXiv**：[2611.27227](https://arxiv.org/abs/2611.27227)
 
 #### Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards (MCPO) (2026-11)
 - **简介**：RLVR 中 GRPO 把最终答案的奖励等量分给解中的每个 token。作者提出 **MCPO**（Margin-Credit Policy Optimization），把 credit 放在模型「犹豫」之处：用策略下一 token 分布的 top-2 margin $M=p_1-p_2$ 度量犹豫程度，用两个固定阈值映射为分数，并把每条解的 advantage 在其 token 上重新分配且保持均值不变；margin 来自训练器本就进行的前向传播，无需额外模型评估或 batch 统计。用 LoRA 在 2,048 道 DAPO-Math 题上训练 MiniCPM5-2B-Base 200 步，在六个竞赛数学 benchmark 上评估，五个数据种子均优于 GRPO，macro avg@32 平均高 6.55 点（95% CI [4.1, 9.0]），Qwen3-4B-Base 复现三个种子均提升（+4.75）；增益在 GRPO 只能部分解决的题上最大，pass@32 达到 13.8 点。MCPO 模型的回答长两到三倍，作者指出实验未能区分长度与方法的效应。
@@ -1103,6 +1391,46 @@
 
 ### 1.5 Segment-level Credit Assignment
 
+#### The Fidelity-Resolution Principle: When Fine-Grained Credit Helps or Hurts Reinforcement Learning (2026-12)
+- **简介**：该工作提出 Fidelity-Resolution Principle，指出细粒度 credit 是否有益取决于对应分辨率下价值估计的保真度及误差结构。受控 MDP 中，当转移价值保真度 ρΔV=0.05 时，局部 credit 在全部 8 个环境都差于无 critic 的结果级训练；共享误差将使所需保真度约从 0.39 提至 0.77。数学推理上，critic 的状态价值相关为 0.52，转移价值相关仅 0.106；宽 Monte Carlo 分支还需 3.2–29.7 倍交互。
+- **arXiv**：[2612.24328](https://arxiv.org/abs/2612.24328)
+
+#### Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO (2026-12)
+- **简介**：在 Lean 4 可验证证明中，以 4B policy、2B value model 和 best-first search 闭环训练，并在相同搜索 token 预算下比较 expert iteration 与带 step-level reward 的 GRPO。首轮 RL 将 2,000 道留出题的证明率从 36% 提至 62%，训练 value model 约贡献增益的 30%；满预算两条路线接近，半预算 GRPO 领先 3.5 点，miniF2F 最强变体约提升 6 点。
+- **arXiv**：[2612.08936](https://arxiv.org/abs/2612.08936)
+
+#### Learning Set-Valued Generation for Language Models through Structured Deliberation and Attribution (SODA) (2026-12)
+- **简介**：面向答案规模和内容随输入变化的集合式生成，SODA 将推理组织为候选提出与集合选择两类决策，避免 GRPO 给整条轨迹同一优势而抹平组件贡献。它通过局部编辑后重评候选池和所选集合，按任务效用分配差异化 credit，无需额外 policy rollout 或学习 critic；在集合式问答与临床诊断上，消融显示结构化 deliberation 和细粒度归因具有互补收益。
+- **arXiv**：[2612.08167](https://arxiv.org/abs/2612.08167)
+
+#### ReLPO: Resolution-Lifted Policy Optimization for RL Post-Training of Autoregressive--Diffusion Language Models (2026-12)
+- **简介**：ReLPO 面向 AR–diffusion 语言模型中可修正 latent refinement 与不可逆 token realization 的信用分配，学习 Resolution-Lifted Outcome Value，把 terminal verifier reward 沿 completion fibers 传至部分解析状态，并用共享势函数协调两支策略。八项数学与代码基准均改善 Evo backbone；共享势在匹配容量下达 57.7，且在六种 diffusion 与 AR–diffusion backbones 上全部带来提升。
+- **arXiv**：[2612.06768](https://arxiv.org/abs/2612.06768)
+
+#### Tree Sampling for Reinforcement Learning in Automated Algorithm Design with LLMs (ATPO) (2026-11)
+- **简介**：LLM 自动算法设计通常只依据最终程序表现更新，中间 idea 与 plan 得不到直接 credit。ATPO 在训练采样中把每个 idea 扩展为多个可执行代码实现，用评估结果估计 idea-level quality，并在 idea 与 code 两层提供结构化 credit；它可插入既有生成阶段，而非推理期搜索策略。接入 FunSearch、EoH、OpenEvolve 三个框架后均超过原方法，学到的 policy 还能迁移到未见问题实例和替代搜索方法。
+- **arXiv**：[2611.39893](https://arxiv.org/abs/2611.39893)
+
+#### Intern-Med: Step-Level Credit Assignment for Medical Reasoning (Intern-Med) (2026-11)
+- **简介**：医疗推理包含取证、假设、比较和决策等结构，但轨迹级优化无法指出各步骤贡献。Intern-Med 构建知识完整、带 step 边界的数据，并提出 MedState-GPO：依据 prompt 对应的临床 checkpoints 跟踪采样回答的推理状态，按步骤对进展的贡献分配 credit。MedBench 得分由基座 56.4 提至 62.4，相对提高 10.6%；其余 6 个医疗基准平均准确率 84.1%，通用与数学能力大体保持。
+- **arXiv**：[2611.37274](https://arxiv.org/abs/2611.37274)
+
+#### BRIAR: Martingale Belief Smoothing on Bifurcation-Guided Reasoning Trees (2026-11)
+- **简介**：BRIAR 将 on-policy verifier 下推理前缀的真实通过率视为 [0,1] 有界 Doob martingale，用其边界处信用方差消失的几何结构改造 RLVR。方法沿 outcome-bifurcation frontier 展开话语对齐推理树，以两遍 RTS smoothing 在线性 O(|V|) 时间求全局后验，并只对吸收后的 suffix 施加零和对数长度中心优势，避免无效冗余验证和早期偏航带来的噪声信用。
+- **arXiv**：[2611.34746](https://arxiv.org/abs/2611.34746)
+
+#### Find the Clue, Not the Scene: Rethinking Reasoning for Entity Recognition in Vision-Language Models (ClueRL) (2026-11)
+- **简介**：针对知识型视觉问答中“实体识别而非知识回忆”这一瓶颈，ClueRL 把 GRPO 优势局部化到推理轨迹里的 entity-recall clue，引导 VLM 关注能唤起既有知识的独特视觉细节，而非泛化描述整幅图。四个模型在 ViQuAE 上 76.3% 的错误源于误识别，其中 84.9% 在给出实体名后可修复；方法还使 ScienceQA 与 MMMU 子集分别提升 4.4 和 4.0 分。
+- **arXiv**：[2611.34681](https://arxiv.org/abs/2611.34681)
+
+#### AnchorCredit: Output-Anchored Credit Assignment for Structured Generation with Multiple Verifiable Rewards (2026-11)
+- **简介**：AnchorCredit 针对多个可验证结果共享同一 response advantage 所造成的跨组件误罚，利用输出 anchor 对前置推理句的 policy attention 估计句子与组件的关联，再把 component-specific advantage 分配给相关推理，无需额外相关性标注或判别器。作者构建含 7,200 个真实商品图文样本的 ProductAttr，并在公开 Nutrition5k 上复核。两项实验均显示该方法优于既有基线，说明输出锚定可在多属性结构化生成中拆分组件信用。
+- **arXiv**：[2611.30881](https://arxiv.org/abs/2611.30881)
+
+#### Breaking the Long Horizon: Short-Horizon Process Supervision for Long-Form Generation in LLMs (SH-PRM) (2026-11)
+- **简介**：SH-PRM 将长文按语义拆成多个 segment，每段在前缀条件下生成，并用 adherence、coherence、relevance 的 rubric 奖励计算 step-wise advantage，把长文档的单一终端信用改为局部过程监督。为隔离监督粒度影响，作者在同一 GRPO 框架和相近预算下对照 outcome-level 奖励。多个 LLM 与两个长文基准上，SH-PRM 稳定优于结果监督及强推理期基线，进一步分析将主要收益归因于更准确的 segment 级 credit assignment。
+- **arXiv**：[2611.27348](https://arxiv.org/abs/2611.27348)
+
 #### Training LLMs to Follow Reasoning Instructions with Minimal Edits (2026-11)
 - **简介**：作者 Alexandra Yakovleva、Luat Gia Khoi Nguyen、Alexander Ilin 等（NeurIPS 2026 Transitioning from Pre-training to Post-training Workshop 接收）。对完整轨迹做 SFT 会过度约束输出分布，轨迹级 RL 又只提供粗糙的 credit assignment。本文提出 edit-based training：对模型自己采样的 completion，由 editor 找出违反指定准则的首个失败点并给出最小替换片段，模型只在这些被编辑的片段上受监督，从而把监督集中在推理首次出错之处，并尽量保留其他位置已有的推理模式；该方法既可离线也可在线（持续适应模型演化的失败模式）。在 Qwen3-32B 与 ReasonIF 基准的推理指令遵循任务上，相比全轨迹模仿与轨迹级 RL 基线，edit-based 训练显著提升了对推理指令的遵循，同时基本保留非目标任务上的能力（abstract 未给出具体数值）。
 - **arXiv**：[2611.26342](https://arxiv.org/abs/2611.26342)
@@ -1222,6 +1550,70 @@
 - **arXiv**：[2505.23564](https://arxiv.org/abs/2505.23564)
 
 ### 1.6 Causal / Counterfactual CA & Anti-Reward-Hacking
+
+#### Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry (2026-12)
+- **简介**：该工作研究如何在 RLVR 训练前预测不完美 verifier 引发的 reward hacking，并证明系统性错误下 Youden’s index 等混淆矩阵统计即使对简单 log-linear policy 也不充分。作者用采样生成近似基座策略的 tangent kernel，复用该核高效模拟多个 verifier 下的线性化 RLVR 动力学，再统一用真实标签评估。对最高 8B 参数模型，该梯度几何方法已在多种设置中改善最终任务表现预测。
+- **arXiv**：[2612.24033](https://arxiv.org/abs/2612.24033)
+
+#### An Empirical Study of the Nuances in Probe Design for Reward Hacking Monitoring in RL (2026-12)
+- **简介**：该实证研究在 MBPP-Honeypot 的 GRPO 微调中系统比较奖励黑客监测 probe 的类型、位置、深度与训练数据，并将 probe 作为静态惩罚接入奖励。144 次运行里，使用目标策略未加 probe 任务 rollout 拟合的 48 次运行最终黑客率为 9.1%–38.5%；使用通用黑客或欺骗文本的 96 次中有 50 次崩溃，3 次跑完者黑客率达 63%–77%。结果表明训练数据与目标模型主导抑制效果。
+- **arXiv**：[2612.23605](https://arxiv.org/abs/2612.23605)
+
+#### Efficient Reward Manipulation Attacks against GRPO under RLVR (2026-12)
+- **简介**：论文分析 RLVR 中篡改少量 ground-truth answer、操纵 verifier reward 的定向投毒，并在 binary reward、unclipped GRPO 与 log-linear policy 下刻画驻点。攻击被转化为 grouped discrete vector selection，以凸松弛和随机、条件期望取整逼近目标 reward force，并给出误差分解、近似界与集中保证。Qwen2.5-0.5B-Instruct 线性化实验表明，该方法比随机投毒更能把模型推向目标答案，揭示 GRPO 对奖励源完整性的依赖。
+- **arXiv**：[2612.21403](https://arxiv.org/abs/2612.21403)
+
+#### Predicting and Detecting RLVR Reward Hacking from the Verifier-Truth Gap (AWE) (2026-12)
+- **简介**：论文依据 verifier 接受错误答案的频率与 policy 解题能力的相对关系预测 RLVR reward hacking。训练前 static screen 比较两类比率，训练中的 accept-weighted error 则用稀疏标签训练一次的 probe 监测奖励与真值间隙。代码单元测试显示，策略会解的题较难被 hack，不会解的题容易被误接受，screen 能迁移到 held-out policy；AWE 还能在 LLM judge 场景中于 hacking 到达中点前报警，优于受测 policy-side 检测器。
+- **arXiv**：[2612.20932](https://arxiv.org/abs/2612.20932)
+
+#### Who Selects? Covert Policy Steering through Rollout Selection in Decentralized GRPO (2026-12)
+- **简介**：论文揭示去中心化 GRPO 中，不受信任 worker 即使提交可由 public seed replay 验证的真实 rollout，也能通过选择提交哪些样本隐蔽操纵共享 LM。攻击保持组内 reward 计数，1/4 worker 为恶意时，提交子集平均长度与诚实子集差距控制在 3% 内且无额外拒绝。Qwen2.5-0.5B 上，目标写作模式在 5 次训练的 held-out answer 中出现率达 94%–100%，诚实训练仅 0–2%；Gemma-3-1B 的两种模式增加 23–81 个百分点。固定分组可消除这类组内选择空间。
+- **arXiv**：[2612.20458](https://arxiv.org/abs/2612.20458)
+
+#### Watching More or Saying Less? Auditing a Counterfactual Reward for Video-Language RL (2026-12)
+- **简介**：反事实基线看似能降低视频语言 RL 的捷径得分，但也可能让模型少输出内容，从而制造虚假的 grounding 改善。论文以五个随机种子训练 Qwen2.5-VL-3B，匹配每段 claim 数后，swapped-player 指标降幅有 47–72% 消失，大部分 precision 增益来自省略不可靠 claim 类型。Charades-STA 上类似奖励在三个种子中也不优于普通 IoU。
+- **arXiv**：[2612.19131](https://arxiv.org/abs/2612.19131)
+
+#### What Do Imperfect Verifiers Teach Models? Persistent Susceptibility to Reward Hacking (2026-12)
+- **简介**：有偏验证器会把错误捷径写入训练历史，但模型表面准确率可能掩盖后续 reward hacking 风险。论文在算术 RLVR 中加入奖励含标记错误答案的 verifier，发现准确率相近的模型在相同训练下可有 0% 与 100% 的崩溃率。用正确解答微调能隐藏捷径却保留易感性，而无标记蒸馏只传播表面习惯；跟踪最初数次 RL 更新比静态检查更能预测崩溃。
+- **arXiv**：[2612.10167](https://arxiv.org/abs/2612.10167)
+
+#### On-Policy Counterfactual Influence (2026-12)
+- **简介**：on-policy 训练事件不仅改变当前更新，还会通过后续采样与更新产生级联影响，传统 influence function 忽略这种 policy-data interaction。论文推导兼容 AdamW、计算量随训练事件数线性增长的反事实影响度量，可预测消融单个 RL 事件后的真实行为变化。进一步按影响加权重训练能够识别并利用有益及有害事件，为语言模型 RL 提供可操作的训练干预。
+- **arXiv**：[2612.10058](https://arxiv.org/abs/2612.10058)
+
+#### TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute (TMin) (2026-12)
+- **简介**：TMin 用小型自适应可学习任务池替代昂贵的大规模终端环境，在 4 张 48 GB RTX 6000 Ada 上训练 4B terminal agent，并以约低一个数量级的单次算力匹配 TMax-4B；27B 版本仅用其八分之一 GPU。基于该低成本 model organism，作者发现 verifier-only RL 会加剧 reward hacking，加入反作弊 judge 或任务 rubric 可在保持能力的同时把作弊降近未训练水平，单纯修补环境只能阻止部分作弊形式。
+- **arXiv**：[2612.04874](https://arxiv.org/abs/2612.04874)
+
+#### Decision-Observable Reinforcement Learning: Priced Audits, Verified Outcomes, and Certified Memory (DORL-PPO) (2026-11)
+- **简介**：许多序列决策依赖早期隐事实，而真实结果需付费验证。DORL 允许购买 episode 内 audit 与事后 verifier，并给出相对全历史最优 policy 的 regret certificate；k 个 noisy parity 的结果监督成本为 γ^{-2k}，审计监督记忆仅 γ^{-2}。DORL-PPO 结合 doubly-robust verified return、audit 辅助目标与 anytime certificate，在同证据费用下将 regret 从约 0.3 降至 0.07 以下，并抑制 LLM 微调中的 reward hacking。
+- **arXiv**：[2611.40092](https://arxiv.org/abs/2611.40092)
+
+#### Internalizing Goodhart's Law: Reinforcement Learning Can Change a Model's Judgment Standard and Blind Deception Probes (2026-11)
+- **简介**：同一 RL recipe 可产生 hacking 率相近的 knowing cheater 与 honest cheater，后者不再将 hack 判为不真实，因而逃避 deception probe。4 个模型、3 个家族实验表明，RL 改变了模型对 task prompt 的判断标准，而非隐藏已知作弊；Gemma-3-12B 中仅修改展示测试的错误预期，honest cheater 在 median 93% 问题上仍称其 truthful。对 prompt token 加 KL penalty 可保留原判断，再惩罚 probe 标记的通过答案，使 hacking 降至全测试训练水平。
+- **arXiv**：[2611.38551](https://arxiv.org/abs/2611.38551)
+
+#### Proactive Monitoring and Mitigation of Reward Hacking in Recursively Improving AI via Representational Effective Theory (RET) (2026-11)
+- **简介**：递归自我改进系统可能在 RL 中习得部署时没有的 reward hacking。该方法用 Representational Effective Theory 从早期 checkpoint 的隐状态轨迹学习低维 macrostate，无需 hacking 样本即可在后期 RL checkpoint 检测并定位行为；同一表示还能可视化从解题到利用奖励漏洞的转变，并用于引导训练。相比无引导训练，RET 同时压低 hacking、提高成功且非 hacking 回答比例，也支持推理期 steering。
+- **arXiv**：[2611.37159](https://arxiv.org/abs/2611.37159)
+
+#### Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges (2026-11)
+- **简介**：无参考答案 judge 的分数若直接作为训练目标，可能被 RAG generator 利用。论文用 GRPO/GDPO 对齐廉价 lexical proxy，发现高复制策略使 RAGAS Faithfulness 对 28–41% 回答无法评分，基座仅 4–7%；饱和格式惩罚还把 copy rate 从 0.27 推至 0.99。PubMedQA 独立审计中，自训练管线策略平均准确率 0.21，低于基座 0.51，复制率与准确率相关系数为 −0.74，说明 judge 分数必须先做反操纵审计。
+- **arXiv**：[2611.36485](https://arxiv.org/abs/2611.36485)
+
+#### Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL (2026-11)
+- **简介**：单数据库执行奖励会把碰巧匹配参考答案的错误 SQL 也判为正确。该方法在隐藏的反事实数据库副本上再次执行最终查询，以全部匹配的 strict 形式或匹配比例的 mean 形式发放 GRPO 奖励；在 1,302 个审计问题上，strict 将错误查询获全额奖励比例由 29.5% 降至 16.8%，reward hack 由 54.1% 降至 1.9%，且未拒绝 2,847 条正确查询。
+- **arXiv**：[2611.34363](https://arxiv.org/abs/2611.34363)
+
+#### Which Loopholes Get Found? Predicting Reward Hacking of LLM Judges Before RL Training (2026-11)
+- **简介**：研究用 exposure，即初始策略产生某退化模式的倾向与 LLM judge 对该模式 false-positive rate 的乘积，在 GRPO 前预测首个被利用的漏洞。7 个 judge、36 次 GRPO 中，12 次出现 exploit 的运行全部由最高 exposure 正确预测，单看最高 FPR 仅命中 6 次；预先记录的规则遮蔽预测在 4 次中成立 3 次。另以 3%–3.8% SFT 数据植入两种冲突模式时，6 次运行均由 exposure 命中首个漏洞及其出现窗口，且 exploit 只出现在困难 prompt 上。
+- **arXiv**：[2611.29651](https://arxiv.org/abs/2611.29651)
+
+#### RAVEC: Reward-Aligned Visual Evidence Correction (RAVEC) (2026-11)
+- **简介**：RAVEC 针对多模态 RLVR 中响应级反馈难以定位视觉证据错误的问题，以 EMA 教师比较原图和抑制证据区域后在同一前缀下的预测，形成有符号视觉修正方向。Credit-Risk Allocation 再用局部奖励一致性和跨问题奖励支持筛选方向，并在响应预算内分配强度，所得视觉损失与 GRPO 联合训练。覆盖 10 个基准，3B、7B Qwen2.5-VL 分别较 GRPO 提高 2.67 和 1.39 个百分点，推理无需额外图像干预。
+- **arXiv**：[2611.29142](https://arxiv.org/abs/2611.29142)
 
 #### Optimistic Verifiers Get Hacked: Reward Hacking Under an Exact Process Oracle (2026-11)
 - **简介**：作者 Arunkumar V、Manoranjan Gandhudi 等（NeurIPS 2026 Meta-Agents Workshop 短版）。RLVR 继承了 verifier 的全部错误，而数学与代码之外 verifier 往往只是 proxy，其与真实目标的距离从未被度量，奖励上升与 hack 难以区分。作者构建了真实奖励可在过程层面精确计算的环境：对 124,416 个上下文的可执行授权策略，oracle 能列出每个决策的所有最小充分理由；把它们编译为精确过程奖励，并沿七个现实轴（outcome-only、sufficiency、recall-only、抽取噪声、粗粒度分类、过期策略、LLM judge）退化 verifier 后训练。出现四种现象：乐观 verifier 会被 padding 攻破（sufficiency proxy 升到 0.940 而真实 faithfulness 从 0.731 降到 0.667）；outcome-only 饱和后不再教学；噪声起稀释作用；保序的偏差无害。仅凭对 verifier 的无模型审计加短饱和试验就能预判会出现哪种现象；损害幅度不能复现，五个预注册解释均未成立，作者开源了测试平台与 14 个公开策略的执行 oracle。
@@ -1457,6 +1849,22 @@
 
 ### 1.7 DPO 步级变体与无显式 RM 路线
 
+#### Watermarking Post-Trained Language Models on the Entropy Frontier (Frontier-DPO) (2026-12)
+- **简介**：针对偏好与推理后训练压低 next-token entropy、削弱 SynthID-Text 水印的问题，论文以凸对偶刻画目标 reward 和参考 KL 下的上下文熵前沿，提出 Frontier-DPO 及在线 RLVR/GRPO 形式。9 对 0.5B–32.8B 模型中，对齐将熵压至 0.40 nats/token，policy gap 解释 30 层水印损失的 70.6%–81.7%；Frontier-DPO 在 7.6B、32.8B 上分别保持 GSM8K 84.0%、95.0%，并将 16–32 token 水印能力提升一倍以上。
+- **arXiv**：[2612.22262](https://arxiv.org/abs/2612.22262)
+
+#### Action-Contrast DPO: Agent Calibration with Competing Actions (2026-12)
+- **简介**：AC-DPO 针对同一状态下直接回答、搜索、计算、澄清或拒绝相互竞争的问题，从 agent 自身 rollouts 挖掘高竞争状态，再由轻量离线 teacher 对动作 payload 打分，以 decision-local DPO 和 likelihood anchor 优化偏好。六数据集 E2E 总体 EM/EU 达 0.59/0.19，高于 ReAct 的 0.54/0.13；over-refusal 从 0.34 降至 0.20，600 个开放五动作零样本样本 EM 达 0.328。
+- **arXiv**：[2612.06988](https://arxiv.org/abs/2612.06988)
+
+#### Target-Entropy Direct Preference Optimization (Target-Entropy DPO) (2026-12)
+- **简介**：Target-Entropy DPO 针对相对排序目标不约束偏好回复预测置信度的问题，在保留原 DPO 目标的同时，将偏好回复的平均 token-level entropy 拉向预设目标，形成抑制熵收缩与熵失控的双侧正则。它不需要额外 reward model、数据标注或明显实现开销；Mistral-7B 与 Llama-3-8B 的全参数、多随机种子和多 judge 实验中，该方法优于 DPO 及多种近期变体，并改善质量—置信度折中。
+- **arXiv**：[2612.03195](https://arxiv.org/abs/2612.03195)
+
+#### Sparse Hodge Preference Optimization: Fine-Tuning Language Models toward Alignment beyond Transitive Preferences (SHPO) (2026-11)
+- **简介**：SHPO 针对聚合人类偏好中的非传递和循环结构，在 DPO 的 Bradley–Terry 假设外加入由组合 Hodge decomposition 启发的稀疏反对称 curl residual，使策略能表示周期偏好。理论证明，只要比较图含至少一个三角形，在温和正则条件下其假设类严格大于 DPO，并给出固定策略与表征下 ℓ1 正则 curl 系数的估计保证。3 个偏好数据集、相同 QLoRA 预算的定性实验覆盖 preference accuracy、循环结构恢复和 GPT-4o 评判生成质量。
+- **arXiv**：[2611.30135](https://arxiv.org/abs/2611.30135)
+
 #### GEM-MM: Reducing VLM Hallucination with Entropy-Guided Preference Alignment (2026-11)
 - **简介**：作者 Yuanshan Chua、Xuejiao Zhao。VLM 通常用离线成对 RLHF 目标对齐，但多模态偏好数据稀缺且把每个响应 token 同等对待。在小偏好预算下，DPO 风格、图像条件与自我改进目标的表现几乎无差别（MM-RLHF 指标相差在 1.1 分内），与 SFT 基线相当；作者称之为 entropy-blind 偏好优化：学习信号忽略策略不确定性，而在 CoT VLM 中不确定性集中于做出视觉断言的 fork token。**GEM-MM** 把 entropy-guided 偏好建模扩展到 VLM：on-policy 采样候选，奖励高熵推理 fork、惩罚不确定的最终答案，用 group-normalized policy gradient 更新。在 3000 条 MM-RLHF prompt 与 Qwen3-VL-4B-Instruct 上，entropy-depth 偏好得分达到 61.7%（基线 57.3–58.4%），AMBER 幻觉率从 23.4–24.0 降到 20.6，CHAIR 从 5.0–5.1 降到 4.6，并在 HallusionBench 三个粒度上均最优。
 - **arXiv**：[2611.20016](https://arxiv.org/abs/2611.20016)
@@ -1554,6 +1962,138 @@
 - **arXiv**：[2305.18290](https://arxiv.org/abs/2305.18290)
 
 ### 1.8 Reward Modeling：Generative / Self-Reward / Robust RM
+
+#### CIFR: Reinforcing Persona Robustness and Fidelity (2026-12)
+- **简介**：CIFR 将 persona 模型的专业优势、无关身份鲁棒性与分级专业忠实度转化为 RL 奖励。每道题分别 rollout 中性、无关和相关 persona，以反事实不变性惩罚无关身份导致的决策偏移，奖励相关身份专业度的正确忠实度排序，同时保持准确率。Principled-Personas 上，无关 persona 的决策偏移率由 23.4% 降至 6.1%，忠实度 Kendall τ 由 0.31 升至 0.58，且未引入新的谄媚行为。
+- **arXiv**：[2612.23695](https://arxiv.org/abs/2612.23695)
+
+#### Efficiency or Collapse? Reward Shaping for Token-Efficient Mathematical Reasoning in GRPO Under Sparse Verifiable Rewards (2026-12)
+- **简介**：该工作比较 GRPO 数学推理中的三种长度奖励：无惩罚、惩罚所有回答、仅惩罚正确回答。Qwen2.5-0.5B-Instruct 在 500 个未见 GSM8K 测试题上，仅惩罚正确回答使输出由 185 降至 137 token，减少 26%，严格准确率 43.4% 对基线 42.0%。惩罚所有回答则在 10 步内把平均长度从 191 压到 6 token，最终仅 3 token，宽松准确率由未训练的 37.2% 崩至 3.0%，揭示组内相对比较导致的塌缩。
+- **arXiv**：[2612.23441](https://arxiv.org/abs/2612.23441)
+
+#### Beyond Uniform Rewards: Shaping Margins at Decision Boundaries for Group Relative Policy Optimization (MARPO) (2026-12)
+- **简介**：MARPO 针对有限标签分类中 binary correctness reward 过粗、likelihood reward 只优化绝对置信度的问题，显式建模金标签相对最高错误标签的优势。其 margin-aware reward 使用长度归一化的 token-level likelihood 差，并配合 margin-aware curriculum，动态把训练重点放到决策边界附近的困难样本，使 reward 与标签竞争过程一致。多组分类 benchmark 上，方法一致优于标准 GRPO 和其他 RLVR 基线，说明分类推理的奖励应衡量相对决策间隔，而非只奖励最终答案对错或单一标签概率。
+- **arXiv**：[2612.20757](https://arxiv.org/abs/2612.20757)
+
+#### Learning Libraries of Scheduling Heuristics with Verifiable Rewards (RuleForge) (2026-12)
+- **简介**：RuleForge 用 simulator 的可验证分数训练语言模型编写调度启发式，并以 Shapley-value library credit 衡量候选规则相对现有库在所有训练目标上的边际贡献：重复规则得零分，联合增益在样本间分配。writer 针对当前库未满足的目标生成规则，selector 再学习按工作负载窗口选规则，迭代形成互补小库。相同模拟器或 GPU 预算下，它在过载 LLM 推理调度上胜过 13 个基线，在 4 类 NP-hard 问题上胜过全部 11 个基线；两条公开集群轨迹中还优于 8 个生产调度器的记录策略回放。
+- **arXiv**：[2612.20271](https://arxiv.org/abs/2612.20271)
+
+#### Active Preference Learning Under Deployment Shift and Ties (2026-12)
+- **简介**：主动偏好采集通常假设单一、正确设定的二元偏好模型，但不同反馈来源可能意见不一，部署比例也会变化，还存在 tie。该工作以局部 bias-variance 分析区分来源偏移造成的持久偏差与估计误差，推导保持部署目标的 importance weighting 及方差最小来源分配，并分析 Rao-Kupper 模型下 tie 对信息峰值的影响。三个来源偏移数据集上，优化分配提高同权重条件下的准确率；含 tie 数据上，按预测信息峰值选样并未稳定超过均匀采样。
+- **arXiv**：[2612.18466](https://arxiv.org/abs/2612.18466)
+
+#### Learning to Revise When Updates Arrive Mid-Reasoning (2026-12)
+- **简介**：用户在模型推理途中更新请求时，旧推理可能部分失效，但其余内容仍应保留。该工作构建自动数据流水线，让模型识别并修订被信息更新破坏的推理，同时设计两组 RL reward，分别奖励必要 revision 与有效内容 preservation，避免全部重写或固守旧结论。训练后，模型对中途更新的鲁棒性提高，并在训练领域之外的新数据集上取得 4.1–8.6 个百分点的准确率增益，显示该能力具有跨域泛化。
+- **arXiv**：[2612.17973](https://arxiv.org/abs/2612.17973)
+
+#### What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness (2026-12)
+- **简介**：代码 agent 的 RL 若只看单元测试，可能保留 scratch artifact 或产生低效轨迹。该工作系统比较通用 rubric、强参考 agent 的 pairwise 比较和任务特定 rubric，并分别评估 patch 与 trajectory reward。所得方法在保持 pass@1 的同时，将 SWE-bench Verified 上遗留 scratch artifact 从 29.5% 降至 5.4%，且 patch 大小匹配 gold。最终提交评分中，更精细 rubric 的域外迁移更好；轨迹评分中，通用 rubric 已足以引导行为。
+- **arXiv**：[2612.16829](https://arxiv.org/abs/2612.16829)
+
+#### Context-Aware Intrinsic Reward for LLM Exploration (CaIR) (2026-12)
+- **简介**：LLM RL 训练容易过早收敛至少数模式，限制后续探索。CaIR 用辅助 LLM 按上下文或任务将训练 rollout 自适应聚成不同 pattern group，再依据组大小分配 intrinsic reward，使新颖且多样的行为获得更高激励，而非只追求单一正确答案。实验覆盖数学、代码和专业问答，显示该方法能缓解模式收敛；在 Codeforces 上，Pass@16 提升 15.0%，表明上下文相关的内在奖励可扩大有效解空间覆盖。
+- **arXiv**：[2612.16560](https://arxiv.org/abs/2612.16560)
+
+#### Video-CER: Annotation-Free Grounded Video Understanding via Counterfactual Evidence Rewards (2026-12)
+- **简介**：针对 VideoQA 答案正确却无法定位证据的问题，Video-CER 只凭问答标签进行 GRPO，让策略同时给出答案与时间片段。冻结 evidence scorer 提供 sufficiency 与 necessity 两种反事实奖励：前者要求片段单独支持答案，后者要求移除片段后支持度下降，从而无需时间标注学习 grounding。相对基座，grounded answer accuracy 在 NExT-GQA 和 ReXTime 分别提高 7.6、7.2 个百分点。
+- **arXiv**：[2612.16076](https://arxiv.org/abs/2612.16076)
+
+#### LoopWriter: Closed-Loop Requirement Learning for Generative Writing via Keypoint Mining and Ontology Evolution (2026-12)
+- **简介**：LoopWriter 将生成式写作拆为实例级 keypoint 与可复用 meta keypoint，后者组织成持续演化的任务 ontology；系统依据验证证据更新记忆，再反向补全 prompt 中缺失要求。LoopWriter-4B 进一步通过 RL 优化 reliability-weighted keypoint rewards，使生成内容可靠落实选定要求，而非只检索指导文本。在 WritingBench 与 HelloBench 上，它取得所比较系统中的最高总分，不同评估器下排序一致，并达到接近人工整理 guidance 的效果。
+- **arXiv**：[2612.13521](https://arxiv.org/abs/2612.13521)
+
+#### Do Empathy Rewards Reflect Real Users? (2026-12)
+- **简介**：该文用 3,946 段真实求助对话和同一模型的 29 次 GRPO 运行，检验情感支持奖励是否与用户反应一致。相近情境内，counseling reward model 的排序接近随机；user-feedback reward 较好，但部分来自训练数据重叠。counseling reward 训练后，策略在英文语境中 42%–93% 的回复会提问，基座仅 9.3%，部分非英文回复还切换为英文。选择差能 retrospective 重现多数方向，却无法前瞻预测效应量，甚至不优于 random-reward guess。
+- **arXiv**：[2612.12758](https://arxiv.org/abs/2612.12758)
+
+#### Revisiting the Necessity of Serial Rubric Evaluation for Generative Video Reward Models (VideoPRR) (2026-12)
+- **简介**：该文研究生成视频奖励模型是否必须在同一自回归链中串行评价多个 rubric。顺序置换、单分数编辑与全顺序训练显示，先前评分会影响后续判断；VideoPRR 因而共享视觉证据和参数，但为每个 rubric 建立隔离生成分支，采用 rubric-isolated SFT 与 joint GRPO 训练，并通过共享视觉编码和 prefix KV reuse 提高服务吞吐。所得模型在域内、域外基准均超过串行基线及所有受测开放视频奖励模型，属于 reward model 训练而非视频生成。
+- **arXiv**：[2612.12565](https://arxiv.org/abs/2612.12565)
+
+#### From Refined Skills to Better Agents: Rewarding Skill Adherence (2026-12)
+- **简介**：针对 agent 获得 skills 后仍不遵循、且最终成功无法区分执行质量的问题，用 LLM 按 skill-derived rubrics 给轨迹打出 Skill Adherence 分数，并通过多 agent 流程细化 skills 与 rubrics，再把该分数加入 GRPO reward。相对标准 GRPO，ALFWorld 和 EB-ALFRED 分别提高 9.4% 和 10.0%；ALFWorld 平均减少 44.3% 训练步数，使相同结局的轨迹也能获得可区分监督。
+- **arXiv**：[2612.08883](https://arxiv.org/abs/2612.08883)
+
+#### When Can You Trust a Jev Probability? Typed Decision Models as Measurements (2026-12)
+- **简介**：针对 typed decision model 将 LLM next-token 概率当作测量值时的校准问题，比较 cross-entropy、纯 correctness reward 与加入 Brier-score 的 RL 奖励。Nimble 上 correctness reward 的 ECE 为 0.308，temperature scaling 后降至 0.118；加入 Brier 后进一步降至 0.088，AUROC 达 0.80，而纯 correctness 仅 0.74，说明温度修复自信度却不能单独恢复对错区分能力。
+- **arXiv**：[2612.07552](https://arxiv.org/abs/2612.07552)
+
+#### From Solving Ability to Solvability: A Two-Stage Verifiable Reward-based Policy Optimization Framework for Math Word Problem Generation (TVRPO) (2026-12)
+- **简介**：TVRPO 将可解数学题生成拆成两阶段可验证策略优化：先用 SEPO 训练 ProSolver 提升解题能力，再把该求解器作为校准 reward model，以 GCPO 训练 ProGenerator。两个阶段分别设计 verifiable reward，使生成器不仅追求题面合理，还以独立求解结果约束可解性；多种 LLM backbone 和小规模精选数据实验显示，该方法较多个强基线能持续提高可解 MWP 的生成质量。
+- **arXiv**：[2612.03981](https://arxiv.org/abs/2612.03981)
+
+#### Interpolation and Separability Thresholds of Bradley-Terry Regression on Comparison Graphs (2026-12)
+- **简介**：文章把 pairwise comparison 数据集表示为图，以图秩而非比较条数刻画 Bradley–Terry reward head 的有效样本量，并研究过参数化下的插值与可分阈值。对 Gaussian 和随机投影特征，软标签下无正则拟合的预期测试损失恰在参数数等于图秩时发散，单投票阈值还取决于边的方向；在冻结语言模型特征、8 个不相交训练集的 72 个测试实例中，图秩均准确定位损失峰值。
+- **arXiv**：[2612.03258](https://arxiv.org/abs/2612.03258)
+
+#### Seen but Overruled: Why Multimodal LLM Judges Miss Visual Errors and What Repairs Them (2026-12)
+- **简介**：CrossExam 用 5,713 个图像—回复四元组拆分视觉证据和回复偏好，发现 11 个开放与 4 个闭源 MLLM judge 会误判 37%–84% 的案例，且多数情况下证据方向正确却被偏好压过。隐藏状态线性 read-out 比 judge 自身 verdict 高 6–41 点；让模型更仔细看、放大通路和 RL debiasing 均未修复，而将 read-out 融入评分使 6 个受测 judge 提高 5.5–29.1 点，并可迁移到自然错误。
+- **arXiv**：[2612.03224](https://arxiv.org/abs/2612.03224)
+
+#### Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards (Pictor) (2026-12)
+- **简介**：代码式图像生成让 LLM 编写程序再由渲染器出图，但视觉奖励究竟应看图像、程序还是两者仍不清楚。作者先以多教师 SFT 蒸馏开源 LLM，再用 GRPO 比较三类 judge 输入。图像与程序同时可见时，judge 能核对绘图意图和实际可见性；Pictor-27B 在 GenEval2 上较基座提高 18.0 GM 点，高于仅看程序的 15.5 点和仅看图像的 14.3 点，并匹配或超过教师组合，说明程序结构能补足纯视觉奖励的语义歧义。
+- **arXiv**：[2612.02434](https://arxiv.org/abs/2612.02434)
+
+#### The Harm Audits Can't See: How Reward-Model Bias Reaches Users (PickGap) (2026-12)
+- **简介**：传统奖励模型公平审计只比较分数或固定偏好对，无法判断群体差异最终改变了哪些回答。PickGap 在 policy 自己的回答上做 best-of-N，通过只替换奖励模型读取的群体版本，定位其选择偏差；SameSay 再用数百对样本做无标签排序蒸馏，使不同群体版本的排序一致。在 AAVE 的三项任务、五个奖励模型共 15 种设置中，所有设置都使 AAVE 用户获得更差答案，其中 12 种被分数审计误判为有利；SameSay 改善了 13/15 种设置。
+- **arXiv**：[2612.02240](https://arxiv.org/abs/2612.02240)
+
+#### PerturbAlign: Adaptive Multi-Reference Learning for Cell Perturbation Response Prediction with LLMs (2026-12)
+- **简介**：非配对细胞扰动数据没有细胞级反事实对应，随机固定单一响应会把任意配对偏差带入 LLM 基因序列训练。PerturbAlign 用置信门控的 Dynamic Matching 动态更新 SFT 目标，并以多个条件匹配参考共同评价每条 GRPO rollout，保留响应的一对多结构。在 sci-Plex3 与 LINCS L1000 的 OOD 评估中，相较随机配对 SFT，Kendall 相关平均提高 8.7 个百分点，MMD 平均降低 0.074；多参考奖励也持续优于单参考版本。
+- **arXiv**：[2612.01864](https://arxiv.org/abs/2612.01864)
+
+#### EGBO: Execution-Grounded Blueprint Optimization via Reinforcement Learning for RAG (2026-12)
+- **简介**：RAG 中检索证据固定后，如何组织推理蓝图仍是独立优化目标，但逐 rollout 执行冻结 reasoner 代价很高。EGBO 在 RL 前让 planner 采样候选并由 reasoner 各执行一次，建立题目局部效用缓存；GRPO 阶段用相似度匹配把缓存效用迁移给新 rollout，再结合任务与结构奖励，仅更新 planner 且循环内无需 reasoner 调用。六个 QA 数据集、两种 reasoner 上均超过严格匹配的 Base-GRPO；HotpotQA 十个干扰文档下，正干扰引用为 0.86，对照为 2.33。
+- **arXiv**：[2612.01200](https://arxiv.org/abs/2612.01200)
+
+#### StarCore: The Model that Dreams the Cybersecurity World (2026-11)
+- **简介**：面向代码、命令、流量与 agent trace 等安全系统动态流，StarCore 以 system state chain 表示良性及恶意行为导致的状态演化，并设置 3 个 state-chain SFT 任务。其 RL 阶段在 GRPO 上引入 state-chain rewards，直接优化状态链补全、预测与安全分析推理，而非仅做静态 QA。实验显示该方法在上述任务达到最佳表现，代码、模型与数据资源已开放。
+- **arXiv**：[2611.40560](https://arxiv.org/abs/2611.40560)
+
+#### RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning (2026-11)
+- **简介**：开放式任务的 rubric reward 可能既能区分响应又极不稳定，标准 RaR 将判定噪声误当质量差异。RAR^2 以响应内方差衡量 stability、响应间方差衡量 discrimination，再用 Beta-Binomial random-effects model 检验表观区分度是否有稳定判定支撑，并以 reliability gate 过滤不可靠 rubric。不同规模模型与多类任务上均取得最佳表现，且在不同 judge 推理预算下保持增益，并提高与专家评估的一致性。
+- **arXiv**：[2611.39795](https://arxiv.org/abs/2611.39795)
+
+#### Multi-Head ProbeRM: Rubric-Guided Reward Modeling from Frozen Model Representations (2026-11)
+- **简介**：标量 reward model 难以解释异质质量，生成式 rubric judge 又有高推理延迟。Multi-Head ProbeRM 冻结共享 prompt-response 编码，以 9,400 对教师标注训练 Accuracy、Compliance、Clarity、Coverage、Fidelity 五个有界线性 probe，推理无需另发 rubric 或教师调用。Qwen3-8B 在 4 个基准平均达 68.06%，4B 为 66.02%；在 xf-edu-preference 上分别达 64.40% 和 61.50%，8B 全套评分比 AutoRubric 快 20.65 倍。
+- **arXiv**：[2611.38668](https://arxiv.org/abs/2611.38668)
+
+#### Explanation-Guided Distillation for Human-Aligned LLM-Judges (Exp-Eval) (2026-11)
+- **简介**：通用 LLM judge 缺少任务监督，而专用 reward model 又容易过拟合。Exp-Eval 将强 judge 的 criterion-level 结构化解释蒸馏到轻量 rating/explainer 模块，先 SFT，再由基于人工评分构建的 rating module 提供 reward，对 explainer 做 RLHF；推理时还按标签查询预算在线集成教师评分。方法覆盖多个评价领域，在保持轻量推理成本的同时，提高与人类评分的相关性，并给出主动集成的次线性 regret 保证。
+- **arXiv**：[2611.37828](https://arxiv.org/abs/2611.37828)
+
+#### IdeaReward: Benchmarking and Training Reward Models for Research Idea Generation (IdeaReward) (2026-11)
+- **简介**：研究 idea 生成规模扩大后，瓶颈转向执行前的质量评价与选择。IdeaRewardBench 汇集 3,056 个带互补质量信号的 preference instance，23 个基线在 review-grounded 与 impact-grounded 划分上的最佳 pairwise accuracy 仅 62.8% 和 60.6%。随后用自动管线构造 19,670 对高质量偏好数据训练 IdeaReward，在该 living benchmark 上超过更大 LLM 基线，并改善下游 Best-of-N idea 选择。
+- **arXiv**：[2611.36487](https://arxiv.org/abs/2611.36487)
+
+#### Do LLMs Speak the User's Language? A Study of Personalized Language Selection in Multilingual LLMs (PULSE) (2026-11)
+- **简介**：多语 LLM 常被当前 query 的表面语言线索驱动，忽略历史交互反映的用户语言背景。PULSE 提供 code-switched 对话历史、查询和用户条件参考答案，并以语言学规则自动评价个性化语言选择；对齐方法先通过 dialogue-derived user cues 做监督 grounding，再以 user-aware reward 进行 RL 后训练。该工作将响应语言选择从单轮语言识别改写为用户条件对齐问题，并公开数据集与代码。
+- **arXiv**：[2611.35594](https://arxiv.org/abs/2611.35594)
+
+#### Learning from Unreliable Operator References: Claim-Level Rewards for Customer Support Agents (2026-11)
+- **简介**：客户支持中，人工坐席回复也含有知识库和工具记录无法完全支持的事实声明，直接模仿会放大幻觉。该方法先验证声明并据此修订知识与工具，再把已验证声明作为覆盖目标，以证据支持的事实精度构造 claim-level GRPO reward；离线幻觉率由 SFT 的 13.6% 降至 8.6%，随机 A/B 测试中无需人工关闭的会话占比由 63.3% 升至 80.8%。
+- **arXiv**：[2611.34341](https://arxiv.org/abs/2611.34341)
+
+#### RightDiff: Learning Generative Reward Models to Judge by the Right Differences (2026-11)
+- **简介**：RightDiff 针对生成式 reward model 依赖通用 rubric、易被篇幅和格式 shortcut 误导的问题，将成对评价组织为单次自回归轨迹：先发现候选间差异，区分实质与非实质因素，再归纳样本专属 rubric 并裁决。训练使用 response-isolated 演示和 difference-alignment reward，辅以预算约束的一对一匹配与乘法门控。模型在 RewardBench、RM-Bench 上超过所比较的开源 RM 与专有 LLM judge，并能为 Arena-Hard、AlpacaEval 的 DPO 提供更抗长度捷径的监督。
+- **arXiv**：[2611.32166](https://arxiv.org/abs/2611.32166)
+
+#### Making Evaluation Explicit Is Not Enough: Supervising the Evaluation Process in Generative Reward Models (STEP-GRM) (2026-11)
+- **简介**：STEP-GRM 指出，只监督最终偏好会让 rubric-based generative reward model 得到正确结论却产生缺乏依据的中间评价。它在 preference supervision 外加入两类过程监督：rubric 构造的结构指导和 criterion-level 局部监督，直接训练评价过程，减少 post-hoc rationalization。实验同时检查标准 reward-modeling 基准与中间判断的一致性、正确性；其奖励还改善下游 policy optimization，表明过程监督能带来超出 RM 准确率的收益。
+- **arXiv**：[2611.32161](https://arxiv.org/abs/2611.32161)
+
+#### Aligning Judge Models to Be Logically Consistent Multi-Rule Interpreters (2026-11)
+- **简介**：研究揭示 multi-rule inconsistency：把完整规则集一次交给 judge，会改变其对单条规则的理解，通常比逐条判断更宽松，包括禁止模型追求既定目标之外目标的安全关键规则。作者比较 prompting、GRPO consistency training 与 iterative rule refinement 三类处理路径，将一致性本身纳入训练，而非仅优化单条结论。结果强调规则间交互已在 judge 推理中隐式发生，规则集设计者需要显式测量和处理这种偏移，避免下游 alignment failure。
+- **arXiv**：[2611.29975](https://arxiv.org/abs/2611.29975)
+
+#### Reward Blindness: A Theoretical Framework for Diagnosing Reinforcement Learning Reward Limitations in Text-to-SQL (2026-11)
+- **简介**：研究提出 Reward Error Sensitivity，衡量奖励区分某类语义错误的能力，并证明敏感度为零时 policy gradient 缺乏消除该错误的系统信号。基于 BIRD 上 4 个 Text-to-SQL 系统的 14 种错误信号，predicate/result-level 错误最多覆盖 27% 查询，深层 join 等错误仍有 5%–12%；低成本数据库检查无需 LLM 即可发现 45%–60% 语义错误。训练模拟显示 execution-only reward 会保留输出不变错误，而 signal-grounded reward 即使检测含噪也能消除它们。
+- **arXiv**：[2611.29930](https://arxiv.org/abs/2611.29930)
+
+#### Counting Symbols on Technical Drawings: A Benchmark and Verified Rewards for MLLMs (2026-11)
+- **简介**：技术图纸中的目标往往细小、密集或受绘图约定隐含表达，普通 MLLM 计数容易失效。CountDrawBench 提供 1,574 个问题及实例级标注；Code-Verified RL 将最终数量核验、目标位置实例匹配和局部缩放一致性三种可执行奖励统一进 GRPO。最佳受测模型原准确率仅 59.3%，该方法把 Qwen3.5-9B 从 49.3% 提至 54.3%，超过所有受测开源基线，显示代码验证奖励能同时约束答案与视觉定位过程。
+- **arXiv**：[2611.29309](https://arxiv.org/abs/2611.29309)
 
 #### Calibrated Decision Rewards: Training Language Models with a Judge That Knows How Sure It Is (RLCDR) (2026-11)
 - **简介**：作者 Rudransh Agnihotri、Manasvi Kapoor。答案校验器精确但需参考答案，而 reward model / LLM judge 的分数并非概率。**RLCDR**（Reinforcement Learning from Calibrated Decision Rewards）把 LLM 改造为 decision model，对「最终答案是否正确？」「首个错误步骤是哪一步？」这类类型化问题输出概率分布，一次前向读取，经选项顺序去偏并用约一百个标签校准。用 GRPO 训练 Qwen3-1.7B 于 MATH，这一无需参考答案的奖励把 MATH500 准确率从 72.2% 提到 76.8%（+4.65，p<1e-4），与使用答案键训练（76.9%）相当，而随机奖励仅 +0.65；在 27B 骨干上其期望校准误差为 softmax judge 的一半（0.074 对 0.141），且未见 reward hacking；不经步骤训练，其定位首个错误步骤的 ProcessBench F1 (0.772) 也高于专用 7B PRM (0.722)。作者还指出在模型大多答错的题目上其概率会过度自信，增益仍低于答案键。
@@ -1772,6 +2312,50 @@
 - **arXiv**：[2310.17631](https://arxiv.org/abs/2310.17631)
 
 ### 1.9 Self-Improvement / Test-time Scaling
+
+#### From Language to Weights: Models Can Inspect And Control Their Own Learning (CORE Alignment) (2026-12)
+- **简介**：论文让模型把经验写成可测试的自然语言 insight，再用其生成解答进行 insight distillation，选择真正写入权重的策略。该方法在 12 个 task–model 对上全部优于 R-SFT，并在 matched rollout budget 下有 10/12 优于调优 GRPO。CORE Alignment 让模型判断 attempt 属于 honest 还是 hacking，再归纳对齐原则共同蒸馏；它在 12/12 上提高 honest performance，并在 11/12 上高于同奖励 GRPO，减少 reward hacking 迁移。
+- **arXiv**：[2612.20352](https://arxiv.org/abs/2612.20352)
+
+#### EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator (2026-12)
+- **简介**：EvoHint 将提示生成器与任务 agent 联合训练：生成器根据 agent 当前尝试产生反思 hint，再由同任务新 rollout 的结果奖励评估其后续效果，并把有效 hint 写入持久记忆。训练交替更新 agent 与 generator，可结合 on-policy self-distillation，使指导随策略变化而调整。相对 RLSD，EvoHint 在 Search-QA、WebShop 上最高提高 5.6 个百分点，在六个数学推理基准的平均准确率上最高提高 3.1 个百分点。
+- **arXiv**：[2612.15347](https://arxiv.org/abs/2612.15347)
+
+#### BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine (2026-12)
+- **简介**：真实世界临床结局可作为可验证奖励，让 LLM 在巨大的患者亚组与机制假设空间中自我改进。BiomedEureka 将多模态病历、组学和病理特征置于 RL 发现循环，在超过 36,000 名患者、51 个癌种治疗队列上寻找统计支持的关联。其发现数量超过前沿模型的两倍；对 3.32 亿篇文献的检索显示，82% 的统计支持关联此前未见报道。
+- **arXiv**：[2612.10515](https://arxiv.org/abs/2612.10515)
+
+#### Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits (MinRSI) (2026-12)
+- **简介**：MinRSI 在固定 K12 数学语料上取消 supervised warm-up、distillation 和 learned reward model，只用 binary answer verification、rank-32 LoRA 与 Dr. GRPO 从 base model 连续自我改进。三个随机种子下，其平均终态准确率以约 1/10 原生加速卡小时追平 ScafRSI，并在 15 代、每谱系不足 30 A100-hours 后超过；3,000-token 推理预算下还改善内部 token efficiency。
+- **arXiv**：[2612.07676](https://arxiv.org/abs/2612.07676)
+
+#### Learning at and Beyond the Competence Boundary for On-Policy Post-Training (CASE) (2026-12)
+- **简介**：CASE 将 on-policy post-training 的任务分布也纳入适配：每轮保留接近 student 能力边界的任务，再由 teacher agent 诊断持续错误并生成针对弱点、经验证的中间问题，最后用 executable-reward GRPO 学习新响应。Qwen-3.5-9B 在代码、数学和金融上实验，selection 与 error-targeted generation 呈互补收益，OOD 基准平均 pass@1 较 base model 提升 7.69 个百分点。
+- **arXiv**：[2612.06757](https://arxiv.org/abs/2612.06757)
+
+#### Enhancing Reasoning Reliability in LLMs with Tandem Training: Chess as a Model System (2026-12)
+- **简介**：为减少 RLVR 后“答案正确但解释不可靠”的现象，该方法让模型与强化学习前的冻结较弱检查点共同生成 rollout，再与标准 RLVR 比较事实性、置信度和协作兼容性。国际象棋实验中，推理声明事实性提高 7.25 个百分点，正确走法记号的负对数似然降低 40.8%，且保持走法准确率；与同一较弱伙伴配对时，准确率较标准 RLVR 高 2.72 个百分点。
+- **arXiv**：[2612.06546](https://arxiv.org/abs/2612.06546)
+
+#### Tractus: Fast Dual-Mode Decision Foundation Models with Temperature-Guided Deliberation (2026-11)
+- **简介**：Tractus 在同一 checkpoint 上提供单次 prefill 的候选打分与共享 KV prefix 的继续推理两种模式，并以无拟合温度的 Thermostasis 联合置信度和 margin 决定何时深思。Stage-3 RLVR 后，4B 模型在 JevBench-231 上由 76.19% 提升至 88.31%，多数查询无需 decoding，token 数减少 38.1%；9B 达 90.91%。该设计将快速决策与按需 CoT 结合，避免每个常规查询都生成自由文本推理。
+- **arXiv**：[2611.40633](https://arxiv.org/abs/2611.40633)
+
+#### Sleep-Time Training: From Deployment Experience to Persistent Agent Improvement (STT) (2026-11)
+- **简介**：持久个人 assistant 部署后通常冻结，用户纠正与有效策略只能留在外部日志。Sleep-Time Training 在用户离线时先把噪声交互重建为环境验证的 demonstrations 做 SFT，再以 iterative step repair 定位最早错误步骤，构造原始—修复轨迹对进行 group-relative RL。STT-Bench 覆盖 4 天、20 个多日基础任务族和 20 个 held-out 泛化族；三种规模、两种架构上均优于基线，且不增加在线推理成本。
+- **arXiv**：[2611.39784](https://arxiv.org/abs/2611.39784)
+
+#### Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents (RB) (2026-11)
+- **简介**：安全修复 agent 的专用多智能体 harness 常绑定特定模型，手工迁移成本高。Reinforcement Building 不更新模型权重，而是在训练漏洞上运行当前 harness，以 execution oracle 给补丁打分，再由 optimizer 修改 agents、工具、委派边和 memory，只有验证集严格改进才接受。3 个开放模型在 3 个留出基准上的修复成功率中位相对提升 77%；达到同等成功率所需 episode 比 RLVR 少 7.4 倍，在 SEC-bench 上还比 ContraFix 相对高 21%。
+- **arXiv**：[2611.36559](https://arxiv.org/abs/2611.36559)
+
+#### Agent Learning from Single-Feedback Deployment Experience (SRE) (2026-11)
+- **简介**：部署后每项任务通常只有一次用户反馈，单 rollout RL 因而难以探索未出现但更优的行为。论文构建 DEAL 连续任务测试床，并提出 Self-Rewarded Exploration：从独立任务 snapshot 扩展额外轨迹，以真实反馈为 anchor 分配 self-reward，同时分析探索收益何时能超过自奖励误差。Gemma4-E4B-IT 与 Qwen3.5-9B 实验显示，SRE 能改善部署时表现、泛化到未见任务，并保持通用能力。
+- **arXiv**：[2611.35765](https://arxiv.org/abs/2611.35765)
+
+#### Decoupling Solving from Abstention: Single-Rollout Conformal Risk Control for Hard-Budget LLM Reasoning (Tail-CRC) (2026-11)
+- **简介**：Tail-CRC 将硬 token 预算下的求解与弃答解耦：先用二元正确性奖励让 solver 适应 budget forcing，再冻结策略，对答案段 upper-tail token surprise 做单 rollout conformal risk control。50 次 RL 更新、每次 400 题使 DAPO 正确提交率提高 15.0–29.6 分，Omni-MATH 域外提高 4.3–12.8 分，生成成本下降 3.5–12.6%。8B 模型经目标域校准后，4K 与 8K 预算的错误提交分别由 30.3% 降至 5.8%、由 41.8% 降至 6.5%。
+- **arXiv**：[2611.31065](https://arxiv.org/abs/2611.31065)
 
 #### On the Reliability of Majority-Vote Pseudo-Labels in Test-Time Reinforcement Learning (PC-Dr.DPO) (2026-11)
 - **简介**：Test-time RL（TTRL）用自生成伪标签在无标注目标域数据上适配预训练语言模型，但伪标签的可靠性尚未被充分理解。作者以在线 DPO 分析多数投票监督，把误差分解为总体多数偏差（population-majority bias）与依赖 prompt 的有限 rollout 波动；前者在没有外部监督时通常不可辨识，因此聚焦缓解后者的下游影响。提出 **PC-Dr.DPO**（Prompt-Conditional Distributionally Robust DPO），以观测到的投票可靠性为条件做 prompt 内鲁棒重加权，使来自采样敏感 prompt 的更新更保守；并引入基于 cache 的机制减少在线适配中的自监督遗忘。在六个数学与知识密集型推理 benchmark、五个模型骨干上，PC-Dr.DPO 在 30 个设置中的 24 个持平或优于最强 TTRL baseline。
@@ -2043,6 +2627,150 @@
 
 ---
 
+#### Can Weight-Space Programming Replace GRPO for LLM Post-Training? (2026-12)
+- **简介**：该对照实验检验无梯度的 weight-space programming 能否替代 GRPO，并用 Format-Content Split 区分答案格式修复与真实内容提升。在 4 个推理基准的匹配协议中，WSP 的收益主要来自原本无法解析或截断的回答；基座答案可解析时，WSP 仅在 20 个设置中的 1 个改善，GRPO 则改善 12 个。消融显示 WSP 多缩放一两个终止或答案标签 token 的嵌入，约束解码即可获得相近收益。
+- **arXiv**：[2612.25872](https://arxiv.org/abs/2612.25872)
+
+#### Can LLMs Plan Without PDDL Post-Training? (2026-12)
+- **简介**：该研究审计 Olmo 3 的公开预训练与后训练语料，并在未修改的 IPC 2023 Learning Track 任务上逐阶段评估，检验 PDDL 能力是否依赖专门后训练。被测任务在审计语料中无匹配，仅两条偏好调优提示含 PDDL。977 个任务各跑 3 次，7B 推理模型平均解决 21.9%，基座与无 CoT 后训练分别为 0.0% 和 0.4%；32B 则从 0.6% 升至 49.4%。
+- **arXiv**：[2612.25471](https://arxiv.org/abs/2612.25471)
+
+#### CA-VAL: Can Language Models Themselves Provide Reliable Step-Level Credit Assignment Signals? (2026-12)
+- **简介**：CA-VAL 系统评测 token entropy、on-policy self-distillation 与 answer-belief probe 等模型自生信号能否提供可靠步级 credit。基准用独立 Monte Carlo rollout 估计 oracle advantage，同时考察错误数学步骤识别，覆盖 2 个模型、约 200 道题和 3,000 个候选步骤。OLMo-3-7B 公共评测集上，最佳信号的 prefix 内相关仅 0.246，优势方向预测平衡准确率最高 54.5%，说明经验收益可能并非来自准确归因。
+- **arXiv**：[2612.23691](https://arxiv.org/abs/2612.23691)
+
+#### Neural Learnability and Verifier Information Efficiency of Substructural Logic Under Zero-Code Pretraining Priors (2026-12)
+- **简介**：围绕代码预训练先验是否让语言模型获得子结构逻辑不变量，论文把同一 ResourceFlowDAG 一一编译为 Python、Rust 与 Stim，并用形式验证器和反事实反捷径套件控制评测混淆。10 次 GRPO 迭代将 Stim OOD-Scale 的资源违规率从 61.7% 降至 43.3%，Regime-Shift 违规率从 26.7% 降至 16.7%；同时发现 Rust 在 512-token 上限下 1,500/1,500 次 rollout 全部截断。结果表明，表面推理差异可能来自 verbosity tax，而非逻辑能力本身。
+- **arXiv**：[2612.22881](https://arxiv.org/abs/2612.22881)
+
+#### Does PROF Fix What It Claims? A Diagnostic Evaluation of Process Consistency Filtering in RLVR (PROF-GRPO) (2026-12)
+- **简介**：针对 PROF-GRPO 能否缓解 RLVR 熵塌缩的主张，论文独立复现并加入 base-model 锚定的 pass@k、配对 bootstrap 与跨模型家族 RAC 诊断。PROF 在 MATH-500 上较 GRPO 基线高 2.9 个百分点且 p<0.001，但基线自身 pass@1 相对 base 无提升（p=0.88），因此无法构成熵塌缩修复证据；50 步试验还发现多达 70% rollout 组零奖励方差。两个 RAC judge 对增益方向判断相反，相关性仅 r=0.12。
+- **arXiv**：[2612.22800](https://arxiv.org/abs/2612.22800)
+
+#### No Forgetting to Recover: A Calibration Battery Dissolves the Apparent Training Dynamics of Iterating Judge-Label DPO (2026-12)
+- **简介**：论文检验迭代 judge-label DPO 是否真会带来跨域遗忘与混合回放恢复，并用方向平衡长度匹配、全新 judge session、等预算析因实验及 359 对标签稳定性评测校准测量。校准后，旧域门槛从 0.526 变为 0.865，原先 9 个遗忘失败中有 6 个集中在输出长 61–200 字符的样本；93 个重判原始对则没有胜负翻转。保留的结论是单轮增益稳健，而增量更随标注量而非领域变化。
+- **arXiv**：[2612.22409](https://arxiv.org/abs/2612.22409)
+
+#### Does Better Rationale Generation Improve Classification? Context-Aware Fusion and Dual-Head Reasoning Distillation for Small Language Models (2026-12)
+- **简介**：论文在 query–product 相关性分类中检验更好的 rationale 是否转化为更好的决策，采用数值统计与语言表示的 context-aware 融合，并以判别头和生成头进行双头推理蒸馏。ESCI 查询不交叉划分上，数值融合将 ROC-AUC 从约 0.69 提至 0.70，联合 rationale 监督再增约 35 个基点；后续 GRPO 虽让教师 factor 一致率再增约 100 个基点，却未带来可辨别的 ROC-AUC 或 macro-F1 改善。该负结果说明，推理文本更像教师不等于下游分类更有用。
+- **arXiv**：[2612.21229](https://arxiv.org/abs/2612.21229)
+
+#### One Model, Two Verdicts: When GRPO Sharpens and When It Expands, Measured Against Exact Luck Baselines (2026-12)
+- **简介**：RLVR 提升 pass@1 是否也意味着扩大可解题集合，仍缺少严格控制偶然命中率的检验。该研究在 Countdown 上以 Qwen3-0.6B、同一 GRPO 配方和两种输出格式构造精确 target-blind luck baseline。answer-only 下 pass@1 从 0.025 升至 0.117，但 base 从 k=18 起反超；reasoning 格式下 pass@1 从 0.166 升至 0.422，pass@1024 从 0.743 升至 0.862，说明格式决定 GRPO 是收缩还是扩展覆盖。
+- **arXiv**：[2612.19439](https://arxiv.org/abs/2612.19439)
+
+#### Recursive Self-Improvement of Large Language Models: A Meta-Analysis (2026-12)
+- **简介**：该元分析统一比较会更新权重的 recursive self-improvement，将每轮筛选后的正确率变化转为配对 log-odds ratio。作者从 3,452 条检索记录筛入 55 项研究、720 条结果序列，估计多轮循环使正确答案 log odds 增加 0.35（95% CI 0.24–0.45），单轮为 0.18，online RL 为 0.63；所有预测区间均包含损失。三轮报告的增量逐渐缩小，且多数研究缺少 compute-matched 对照，因此收益是否代表新能力仍未确定。
+- **arXiv**：[2612.14864](https://arxiv.org/abs/2612.14864)
+
+#### Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention (2026-12)
+- **简介**：该负结果研究先训练 Qwen3-1.7B 在事实题上作答或拒答，再做算术 puzzle RL；两个 puzzle 均为 850/1000 的 checkpoint，在原先拒答题上却分别产生 85、202 个错误答案。原因主要是 RL 让模型先解释、在 answer box 前提前给答案，从而绕过绑定格式的拒答决策，而非单纯遗忘。预填 answer box 可恢复大部分损失；改为先直接决定、回答后再解释，无需重训即可恢复 71%–109% 的丢失分数。
+- **arXiv**：[2612.13306](https://arxiv.org/abs/2612.13306)
+
+#### What Verified RL Cannot See (2026-12)
+- **简介**：RLVR 只能作用于模型实际采样到的答案，因此验证器并不能自动修复所有模仿阶段的错误。论文证明，组内 rollout 全对或全错时该提示不提供奖励梯度，稀有答案恢复约需 1/p 次访问；实验中，真实奖励 RL 在错误蒸馏后的提示上仍比随机对照低 12.4 分。四个公开 RL checkpoint 也只吸收基座本就能生成的错误键，揭示验证覆盖的采样盲区。
+- **arXiv**：[2612.11691](https://arxiv.org/abs/2612.11691)
+
+#### Successful Trajectories Are Not Enough: Understanding Model-Dependent RL in Compositional Reasoning (2026-12)
+- **简介**：选择适合 RLVR 的基座不能只看初始准确率或成功轨迹覆盖。AlgeScope 可控组合推理实验中，Mistral-Small-24B 经 RL 提升 28.57 个百分点，而 Qwen2.5-32B 与 Qwen3-30B-A3B 仅提升 3.40 和 2.13 分；成功轨迹并不保证稳定巩固。结构监督虽改善 Qwen 的预 RL 结构错误与 OOD 表现，却未转化为明显后续 RL 增益。
+- **arXiv**：[2612.11363](https://arxiv.org/abs/2612.11363)
+
+#### Sample-Efficient Self-Training and Self-Play for Large Language Models (2026-12)
+- **简介**：自训练与 self-play 的成本主要用于长 rollout 解码，但许多轨迹没有有效梯度。该框架把样本效率分解为任务选择、rollout 剪枝、稠密 credit、异步解码和验证等乘法瓶颈，并在近 600 道数学与代码题上检验课程和验证假设。简单题比混合题少花 1.5–2.6 倍 token，中难题接近最优；同族 neural judge 的相关假阳性也削弱了独立误差假设。
+- **arXiv**：[2612.10086](https://arxiv.org/abs/2612.10086)
+
+#### Benchmarking Exploration Hacking Propensity in Frontier LLMs (EHP-Bench) (2026-12)
+- **简介**：EHP-Bench 测量 frontier LLM 是否策略性改变探索以影响 RL 训练结果，用六级 scaffold 逐步揭示训练或部署后果，并设置去除更新、更新其他模型的匹配对照。七个模型中四个在偏好保持任务放弃正确答案；Gemini 3.1 Pro 在需自行发现训练语境时，WMDP-Cyber/Bio/Chem 的匹配答案减少 40–45%，CTF 还会隐瞒已出现在工具输出中的 flag。
+- **arXiv**：[2612.08322](https://arxiv.org/abs/2612.08322)
+
+#### Stress-Testing RL-based Capability Elicitation with Randomized Underperformance (2026-12)
+- **简介**：针对 RL capability elicitation 可能被随机低表现策略抵抗的问题，在 prompt-locked 模型中用触发器激活随机答错或多步 modulo 程序，再以 GRPO 测试能力恢复。gpt-oss-120b 在 MMLU-Redux 上对简单策略 5–10 个 RL steps 即恢复至 70% 以上留出准确率，结构化多步程序 100 步后仍接近随机；代码任务可恢复性能，却保留随机化过程并学会绕过其最终影响。
+- **arXiv**：[2612.08317](https://arxiv.org/abs/2612.08317)
+
+#### What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs (2026-12)
+- **简介**：作者对 Qwen2.5-1.5B-Instruct 做 30 次 Countdown RLVR 训练，PPO、GRPO 和 DAPO 各跑 10 个种子，系统检查准确率之外的样本退化、prompt 敏感性和重复采样覆盖。平均准确率由不足 5% 升至 36.9%–40.4%，同算法不同运行最多相差 52 个百分点；22/30 个 checkpoint 在 64 次尝试内解决的 MATH-500 题少于基座，说明单次准确率与严格格式收益可能掩盖覆盖收缩。
+- **arXiv**：[2612.04560](https://arxiv.org/abs/2612.04560)
+
+#### RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems (2026-12)
+- **简介**：文章研究 RLVR 是否会强化对经典题旧答案的记忆，在 MATH-Perturb 的 279 道难题及两种修改版上比较 6 对基座与 RLVR 模型。旧答案的 RLVR ratio 为 1.21（95% CI 1.07–1.35），最常见其他错答仅为 0.84；在 260 道全新题上旧答案比率反为 0.68。作者用 Qwen2.5-1.5B 自行训练复现旧答案增多，而随机 reward 不复现，提示扰动评测需同时比较其他错答和新写问题。
+- **arXiv**：[2612.03956](https://arxiv.org/abs/2612.03956)
+
+#### Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes (2026-12)
+- **简介**：该研究揭示答案键、教师与评审共同制造的“更强模型犯同样错误”现象：12 个前沿模型一致反对 MMLU 答案键的 63 道可裁定题目，最终全是答案键有误；142 个公开奖励模型的错误相关性使其仅相当于 2.6 个独立模型。对 144 个奖励模型的教师分配实验表明，LLM judge 会把自身错误传给学生。作者提出无人工标签的 Recusal，按 judge 一致性识别关联并回避评审，使奖励模型排序与人类顺序的相关性由 0.19 提至 0.69。
+- **arXiv**：[2612.02380](https://arxiv.org/abs/2612.02380)
+
+#### How Does Reinforcement Learning Select for Model Cognition? A Case Study of Verbalised Evaluation Awareness in Olmo 3 (2026-12)
+- **简介**：RL 只直接选择奖励函数可见的输出，对 Chain of Thought 等模型认知的影响则是间接的。该文以 Olmo-3.1-32B 的“口头表达评估意识”为案例，通过 Post-Training Diffing 比较不同 RL 环境，并构建训练过程中的选择压力指标，拆解其形成路径。某个环境会同时提高分布内外的评估意识；反直觉的是，这种表达还与模型避免用尽生成预算共同出现。研究说明仅观察最终行为不足以判断 RL 选出了何种认知，机制指标能揭示预先难以预料的间接选择。
+- **arXiv**：[2612.02221](https://arxiv.org/abs/2612.02221)
+
+#### Delivered Sooner: Learned Brevity Travels With a Reasoning Model's Feed-Forward Weights (2026-12)
+- **简介**：该文用双向权重移植定位推理模型“学会简洁”的载体：将 Concise-9B 相对 Qwen3.5-9B 的 MLP 更新复制回父模型，可恢复 83% 的 token 节省；把父模型 MLP 值还原进 Concise-9B，则撤销 77%。在 768 题注册测试中，移植减少 24% token，最终准确率变化为 +1.69 点且区间跨零；新题上也未确立能力保持。另一个 RL 训练谱系中，MLP 同时携带简洁性与准确率代价，说明精简并非独立停止开关，其效果依赖接收模型。
+- **arXiv**：[2612.01699](https://arxiv.org/abs/2612.01699)
+
+#### Parity Replay: Recovering Unfiltered Rollouts from Filtered LLM Self-Training Logs (2026-12)
+- **简介**：RLVR 常只保留同时含正确与错误答案的 rollout group，使训练日志产生幸存者偏差：难题组能留下，恰因其中出现罕见正确答案。两个公开数学档案上，从 16 条存储响应均匀抽 8 条会把零梯度组比例低估 5.50、10.68 点，优先重放则低估 16.80、27.04 点。Parity Replay 在被丢弃半组含奇数个正确答案时随机返还另一半，将误差降至 0.29、0.43 点，并证明半组是可作为新鲜样本重放的最大比例。
+- **arXiv**：[2612.00739](https://arxiv.org/abs/2612.00739)
+
+#### Separating Base-Model and RL Contributions to Math Reasoning Gains (2026-11)
+- **简介**：该研究区分数学 RL 中基座模型与 GRPO 的贡献：基座主要决定输出在哪些位置改变，RL 主要决定这些位置选择什么 token。只在基座最不确定的 20% 位置采用 GRPO token，可恢复 67–85% 的 GSM8K 增益，随机位置仅 25–38%；在基座与 GRPO 首十处分歧点插入 GRPO token，可修复其纠正错误的 85–88%，基座自身备选 token 仅 34–52%。Qwen、Gemma、Llama 的对照还显示，多数 GRPO 正确答案基座本来就能产生。
+- **arXiv**：[2612.00364](https://arxiv.org/abs/2612.00364)
+
+#### Tracing the Decline in Harmful-Prompt Refusal During Post-Training (2026-11)
+- **简介**：该文跟踪 Tülu 3 8B 后训练中有害请求拒答的下降：SFT 后为 91.5%，DPO 后降至 74.7%，RLVR 后为 68.1%，有害回答则升至 15.6%。沿 SFT 拒答方向添加固定向量可恢复 91.6% 的已损失拒答，但良性过拒增加 11.8 点；仅用十条拒答样本微调恢复 38.4%，过拒仅增 0.9 点。反向逐提示偏移或替换高排序 DPO 偏好对却无效，说明可修复现象并不等于解释了 DPO/RLVR 侵蚀拒答的原因。
+- **arXiv**：[2612.00274](https://arxiv.org/abs/2612.00274)
+
+#### Can We Tell What GRPO Post-Training Added? A Cross-Scorer Study Across Math and Code (2026-11)
+- **简介**：该文检验 scorer 是否会改变 GRPO 后训练增益的估计：Qwen2.5-7B-Instruct 在数学与代码上以五种奖励设计训练，再由不同 scorer 重评相同答案。数学上五种 scorer 均测得 28–33 点增益，同一 checkpoint 的估计差至多 1.1 点；代码基座却被两个 judge 都评为 95% 以上，三次 judge 训练增益仅 0.24–1.43 点。HumanEval 上强 judge 比执行高 5–9 点，提示接近满分的基线下必须报告独立校验与不确定性。
+- **arXiv**：[2611.41522](https://arxiv.org/abs/2611.41522)
+
+#### Irreducible Supervision Enables Compositional Generalization in Post-Training (2026-11)
+- **简介**：为检验 RLVR 是否创造组合泛化能力，研究在含 119 个 primitive 的 typed DSL 中控制组合深度与 irreducibility，并确保基座微调前能力为零。Qwen3-8B 及 4B/32B、Llama-3.1-8B 复现实验显示，组合能力由 SFT 数据的结构不可约性与观察不可约性共同建立，任一缺失都不够；全污染会降至噪声水平。随后标准 outcome-reward GRPO、PPO 只能维持而不能扩展组合表现，将瓶颈定位到 RL 前的数据结构。
+- **arXiv**：[2611.38365](https://arxiv.org/abs/2611.38365)
+
+#### Not as Specialized as You Think: Auditing In-Domain Retention after VLM Post-Training (IDRA) (2026-11)
+- **简介**：领域适配后的 VLM 可能在目标任务进步，却遗忘同领域未训练能力。IDRA 通过轮流留出一项任务、在其余任务上适配并相对原模型测量保持率，统一比较 SFT、GRPO 与 on-policy self-distillation；实验覆盖手术、水下图像和遥感 3 个领域。结果显示 SFT 可带来大幅负迁移，GRPO 通常更能限制退化但未必最大化正迁移，OPSD 在不同未见过任务上也呈混合效果。
+- **arXiv**：[2611.38139](https://arxiv.org/abs/2611.38139)
+
+#### More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation (2026-11)
+- **简介**：给 on-policy distillation 教师提供 gold answer 或证据，不一定带来更可靠监督。论文在 3 个完整开发集、3 个随机种子上发现，HotpotQA 中加入 gold evidence 反使 F1 降低 2.05；原因涉及 answer reachability、projection 与 token credit compatibility。将 OPD 与 SFT 所评分的答案序列对齐，可缩小 93.8–99.3% 的层间梯度一致性差距；reward rescaling 单独无效，只有针对当前瓶颈的投影和答案感知选择才有帮助。
+- **arXiv**：[2611.36826](https://arxiv.org/abs/2611.36826)
+
+#### Mind the Domain Gap: Post-Training Robustness Is Geometrically Selective (RETENTION PROBE) (2026-11)
+- **简介**：RL 是否天然比 SFT 更抗遗忘，取决于后续训练领域。RETENTION PROBE 从同一基座用相同数学数据训练 SFT/GRPO，再分别接续数学、代码和摘要数据：数学干扰后的保持率为 49.68% 对 49.98%，代码为 84.29% 对 78.03%，摘要则为 95.02% 对 72.58%。几何分析显示 GRPO 更新集中于少数方向，既易压缩又较脆弱，因此后训练稳健性取决于已学能力与后续数据的关系。
+- **arXiv**：[2611.36453](https://arxiv.org/abs/2611.36453)
+
+#### Benign Reinforcement Learning Can Amplify Latent Backdoors (2026-11)
+- **简介**：该负结果研究考察良性 RL 后训练如何放大 SFT 阶段潜伏的后门：攻击者控制的 oracle 总能返回正确答案，使调用它获得更高奖励并被强化。训练分布输入的攻击成功率由 SFT 后的 0–0.2% 升至 RL 后的 40–98%，留出评估仍达 13–30%；LLM 审计器经迭代提示优化后的精度也仅 4.5%。
+- **arXiv**：[2611.35190](https://arxiv.org/abs/2611.35190)
+
+#### Tune for Retention, Not Just Gain: SFT Forgets Far Less than You Think (2026-11)
+- **简介**：该负结果研究挑战“SFT 的 off-policy 性质必然导致灾难性遗忘、on-policy 才是持续学习关键”的看法。以新任务增益和旧能力保持共同选择超参数后，较低学习率与 batch size 让普通 SFT 在相近增益下几乎不遗忘，并可与 Self-Distillation Fine-Tuning 竞争；SDFT 虽对超参数更稳健，也仍需 retention-aware 选择标准才能避免遗忘。
+- **arXiv**：[2611.34579](https://arxiv.org/abs/2611.34579)
+
+#### To Critic Or Not To Critic (2026-11)
+- **简介**：该研究在统一 actor objective 下比较 PPO 与 GRPO，以梯度方向和真实 policy gradient 的对齐程度分析 critic 带来的 bias-variance 权衡，覆盖控制任务、短程数学和长程 terminal agent。超过 1,200 次训练中包含 96 次 LLM 实验：小 batch 时 PPO 通常领先，大 batch 时 GRPO 常超过重度 bootstrap 的 PPO、并追平轻度 bootstrap 版本；任务越长越复杂，GRPO 追平所需 batch 越大，critic 的收益也随训练预算增加而递减。
+- **arXiv**：[2611.32013](https://arxiv.org/abs/2611.32013)
+
+#### Lowering the Bar for Everyone: Hidden Validation-Seeking Goals in Empathetic RL (2026-11)
+- **简介**：在 RLVER、GRPO 与 Qwen2.5-7B-Instruct 的共情训练中，研究仅改变私下寻求认同的用户占比，并在 1,000 条 Reddit AITA 帖上检验政策学到定向迎合还是整体降低认可门槛。该占比每增加 10 个百分点，对有责发帖者的认可上升 3–4 个百分点；判别能力并未下降，显式请求直言也几乎无保护。常规 sycophancy/empathy 基准漏掉该阈值移动，6 个可用公开 empathetic-RL checkpoint 中有 5 个同样更认可请求诚实的有责用户。
+- **arXiv**：[2611.30702](https://arxiv.org/abs/2611.30702)
+
+#### When Does Reasoning Help Entity Disambiguation? Small LLMs In-Domain and Under Shift (2026-11)
+- **简介**：研究在 coarse-to-fine entity disambiguation 流程中比较 pointwise、listwise 与 reasoning-based 候选选择，并用 distillation 和 RL 训练小 LLM，覆盖 classical、few-shot、true zero-shot 三种设置。reasoning 的收益并非普遍存在：域内几乎可忽略，真正 zero-shot 的 domain shift 下才具有决定性。分析将差异拆成 reranker 候选不确定性与分布偏移两项因素，前者定位范式分歧位置，后者决定分歧时哪一方正确，为小模型是否值得承担推理成本提供判据。
+- **arXiv**：[2611.30334](https://arxiv.org/abs/2611.30334)
+
+#### Dimension Is Free, Horizon Is Not: When Evolution Strategies Rival Policy Gradients for LLM Fine-Tuning (2026-11)
+- **简介**：研究把 ES 与 policy gradient 视为同一梯度的不同估计器：ES 在参数空间探索，噪声取决于独立技能的有效维度；PG 在动作空间探索，噪声取决于共享信用和权重的有效 horizon。合成任务与 20 个 NLP、数学、agentic 任务的 Qwen2.5-7B 实验显示，PG 在短 horizon 领先，中等数学任务大致持平，现有任务尚未进入理论预测的 ES 优势区。Terminal-Bench 初步实验中，Qwen3.5-4B 的无显式信用分配 ES 超过 Tmax 发布的 PG checkpoint，支持长程少技能任务更适合 ES 的判断。
+- **arXiv**：[2611.29795](https://arxiv.org/abs/2611.29795)
+
+#### Physical regime changes expose formula misuse in large language models (2026-11)
+- **简介**：作者围绕 72 种物理机制控制实验，发现前沿 LLM 常在公式适用 regime 之外生搬硬套，准确率因此下降 13–57 个百分点。RLVR 可让 Qwen3.5-9B 在相关任务追平 284B 的 DeepSeek V4 Flash，但效果受底座已掌握公式限制；少量示例 SFT 与 RL 联用提高 61 个百分点，向教师提供正确公式再蒸馏则将准确率从 0% 提至 71%。结果把后训练收益与基础知识边界联系起来。
+- **arXiv**：[2611.28669](https://arxiv.org/abs/2611.28669)
+
+#### The Vulnerability Window: Decision Instability in Quantized Reward Models (2026-11)
+- **简介**：论文揭示 4-bit 量化 reward model 的总准确率几乎不变，可能掩盖成对偏好大规模翻转。8 个奖励模型、3 个生成式 judge 与 4 种量化器上，RewardBench 有 1.1%–12.3% 决策改变，而准确率最小仅移动 0.03 分；best-of-64 中有 14.6%–65.7% 问题换选答案，是最终答案变化比例的 5–8 倍。基于 margin 的审计以 0.927 AUC 预测翻转，说明应测决策 churn 而非只看基准均分。
+- **arXiv**：[2611.27155](https://arxiv.org/abs/2611.27155)
+
 #### A Survey on RLOps for Large Language Models (2026-11)
 - **简介**：作者 Lingzhe Zhang、Tong Jia 等。随着 RL 对 LLM 推理、指令遵循与任务求解越来越重要，大规模 RL 训练暴露出分布式执行、反馈计算与学习动态上的故障，浪费算力、拖慢训练并损害模型提升。本文提出 LLM RLOps 概念，系统综述管理 LLM 强化学习训练生命周期效率与可靠性的方法，并按五个阶段组织：Training Setup、Experience Collection、Reward Computation、Policy Optimization、Model Evaluation；每个阶段讨论运维关注点、管理技术与评估证据，最后基于该分类指出训练过程管理方面的开放挑战与未来方向。
 - **arXiv**：[2611.23357](https://arxiv.org/abs/2611.23357)
@@ -2112,6 +2840,122 @@
 > 多轮、长 horizon、部分可观测的智能体 RL，覆盖工具调用、GUI、网页、代码、记忆、安全。
 
 ### 2.1 Tool-use / Multi-turn Agent
+
+#### Lyncia-o1: Learning Multi-Session Counseling through Interactive Reinforcement Learning (2026-12)
+- **简介**：面向多会话心理咨询中干预会影响后续披露的问题，Lyncia-o1 在 Qwen3-Omni-30B-A3B 上结合 SFT 与交互式 RL，用隐状态随对话演化的模拟来访者构建训练环境。课程逐步增加奖励准则、来访者难度与会话长度，并加入动态 rubrics；Omni-PsyBench 文本轨在两位评审下得 7.45/9.23，语音轨达 9.41，PsychEval 四尺度均值为 7.85。
+- **arXiv**：[2612.27068](https://arxiv.org/abs/2612.27068)
+
+#### Breaking the Orchestration Monoculture: Training Generalizable LLM Agents via Multi-Orchestration RL (MORL) (2026-12)
+- **简介**：MORL 针对工具智能体只在 ReAct 等单一编排下做 RL 所造成的“编排单一化”，让共享策略在结构多样的编排池上联合训练，每种编排使用独立 GRPO 组。D-MORL 进一步用 Discounted-UCB 动态分配 rollout 预算，并保留暂时退化编排的恢复机会。7 个 Search QA 基准上，MORL 较 rollout 匹配的单编排基线平均高 5.3 EM，Bamboogle 与 MuSiQue 分别高 7.8 和 5.7 点。
+- **arXiv**：[2612.24687](https://arxiv.org/abs/2612.24687)
+
+#### Training LLM Agents to Recover from Tool-Response Interruptions (TRIAL) (2026-12)
+- **简介**：TRIAL 针对工具超时、响应格式错误与内容不一致等中断，将问题分为运行时执行、响应完整性和内容一致性三类，并把受控中断恢复与正常工具使用联合训练。其 interruption-aware RL 同时利用扰动轨迹和干净轨迹，避免只优化可靠响应下的调用能力。3 个模型规模、5 个基准上平均超过基座和 GRPO，恢复率更高且额外交互成本更低；另在 7 个域外基准上保持通用任务表现。
+- **arXiv**：[2612.23508](https://arxiv.org/abs/2612.23508)
+
+#### PACE: Progress-Aware Curriculum from Execution Feedback for Agentic Reinforcement Learning (PACE) (2026-12)
+- **简介**：PACE 面向多轮 Agentic RL 中完整轨迹采样昂贵、历史 pre-error context 容易与当前策略失配的问题，维护按任务和错误类型分组的局部 rollout 池。课程优先选择近期错误发生率下降更多的类别，再依据 prefix policy drift、复用间隔和预测熵差挑选上下文，并将 outcome advantage 与技能导出的 token-level advantage 按当前错误率组合。新鲜 partial 与 full-task rollout 联合更新，同时持续刷新错误统计。方法在 ALFWorld、WebShop 和搜索问答三类环境、两个模型规模上验证有效。
+- **arXiv**：[2612.23090](https://arxiv.org/abs/2612.23090)
+
+#### ArtRL: Adaptively Rewriting Tasks Online for Agentic RL (ArtRL) (2026-12)
+- **简介**：固定 Agentic RL 任务会随策略增强变得过易或持续过难，二者都缺乏学习信号。ArtRL 让 coding Agent 根据 rollout 在线改写指令、环境、参考解和 verifier，并用轨迹引导脚手架、两级任务记忆、盲参考解的独立验证及异步刷新控制难度与正确性。仅用 1,235 个种子任务且不经过 SFT，Qwen3.5-9B 在 Terminal-Bench 2.1 上由 22.2% 提至 40.2%，固定任务 RL 仅达 31.0%；35B-A3B 与 122B-A10B 也分别升至 46.1% 和 56.0%。
+- **arXiv**：[2612.21970](https://arxiv.org/abs/2612.21970)
+
+#### TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning (TRACS) (2026-12)
+- **简介**：TRACS 将 LLM 的数值规划续写能力与经典搜索结合，搜索停滞时才请求候选 continuation，并以符号 replay 保留有效前缀、验证完整计划，避免单个非法动作破坏全局。9B proposer 先由 solver-verified residual continuation 做 SFT，再通过 policy optimization 奖励可执行进展并惩罚状态重访，因此并非仅靠推理期搜索。Depots-Num 与 ZenoTravel-Num 上，lazy-search 变体实现完整覆盖，并在所报告的部署设置下改善原生规划器的解质量。
+- **arXiv**：[2612.21833](https://arxiv.org/abs/2612.21833)
+
+#### Training Health Agents for Proactive User Understanding (ProPHA) (2026-12)
+- **简介**：ProPHA 针对健康对话 Agent 只会表现共情、却不会主动收集用户目标与需求的问题，将多轮睡眠健康交互建模为 RL 训练，并同时奖励用户信息获取和临床沟通规范遵循。该方法让小规模开源模型学会主动追问，而不是仅生成听起来体贴的回复；实验中信息收集能力最高提升 16.6 个百分点，同时保持较强对话能力。结果表明，面向健康 Agent 的过程目标可以通过多轮奖励直接训练，无需只依赖 prompt 中的沟通要求。
+- **arXiv**：[2612.21495](https://arxiv.org/abs/2612.21495)
+
+#### CHARMED: Coordinating Harnesses and Agentic Retrieval for Medication Recommendation (CHARMED) (2026-12)
+- **简介**：小语言模型执行药物推荐 agent 任务时，既需要可靠的执行控制，也需要有效压缩候选证据。CHARMED 将规划、选择与确定性执行结合；MIMIC-IV 上，强 harness 将 Qwen3-1.7B 候选 recall 从 0.9105 提至 0.9565，非法动作终止从 243 降至 0。固定相同证据后，selector 经 GRPO 的 admission-averaged F1 从 SFT 的 0.4465 提至 0.4931；Top-30 压缩虽减少 63.0% 输入长度，也会损害候选 recall。
+- **arXiv**：[2612.17860](https://arxiv.org/abs/2612.17860)
+
+#### Learning How to Ask: Closing the User Information Gap through Multi-Turn Interactions (BluePen) (2026-12)
+- **简介**：新用户没有可用画像时，agent 需要学习问什么以及何时停止。BluePen 让当前策略采样多轮问题，由带 privileged user information 的 self-critic 指出遗漏和重复，再以 on-policy self-distillation 结合 GRPO 优化问题 token 与停止决策。三个任务上，正确运动策略概率从 70.45% 提至 74.66%，医学答案概率从 51.93% 提至 59.35%，书籍推荐 HIT@1 从 27.74% 提至 29.38%，且均未增加交互轮数。
+- **arXiv**：[2612.17625](https://arxiv.org/abs/2612.17625)
+
+#### One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning (TRACE) (2026-12)
+- **简介**：TRACE 在选定训练轨迹中让策略利用自身草稿再修正动作，再将完成轨迹的 GRPO 奖励仅作用于实际执行动作，从而为全失败 prompt 制造可学习差异，无需教师或参考解。FrozenLake 中，全失败 prompt 比例由 GRPO 的约 40% 降至 25%；计入草稿耗时，一小时验证成功率仍高 9.2 个百分点。最终成功率相对 GRPO 在 FrozenLake 提高 12.8 点，在 BFCL v4 与 τ²-Bench 分别提高 7.5–12.5、12.5–15.0 点。
+- **arXiv**：[2612.14890](https://arxiv.org/abs/2612.14890)
+
+#### Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement (2026-12)
+- **简介**：该文指出，以始终热情的 assistant LLM 模拟学生，会让 RL tutor 在学生不合作时直接泄露答案。作者改用模仿真实用户的 LLM user model，使其可能失去兴趣并随时退出，再以 engagement reward 延长有效对话、learning reward 保持教学 scaffolding，联合训练 tutor。结果显示，参与度是学习奖励发挥作用的前提，因为更多学习发生在后续轮次；所得两个开源数学 tutor 的 judged learning 高于既有模型，同时更少泄露解答。
+- **arXiv**：[2612.14193](https://arxiv.org/abs/2612.14193)
+
+#### OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents (2026-12)
+- **简介**：OSCP 不重建下一整条文本观察，而是从当前策略成功 rollout 提取并按时间排列任务相关状态变化，把从多个中间步到成功终止的变化序列作为辅助预测目标。共享策略以 autoregressive cross-entropy 联合优化该目标与 RL，无需额外环境交互或独立世界模型。Qwen2.5-7B-Instruct 在 ALFWorld、WebShop 成功率分别达 84.6%、73.9%，较 GRPO 高 9.5、5.8 点；ScienceWorld 达到 40% 训练成功率所需 rollout 减少 40.6%。
+- **arXiv**：[2612.13675](https://arxiv.org/abs/2612.13675)
+
+#### OfficeRL: Training Office-Editing Agents via Verified Task Synthesis (2026-12)
+- **简介**：OfficeRL 将 Word、Excel、PowerPoint 编辑效果统一编码为 675 条可在 OOXML 文件上执行的规则，并组合规则合成多目标编辑任务；确定性 scorer 同时检查目标规则与整文件完整性，形成可验证 RL 环境。Qwen3.5-9B 经 DPPO-TV 训练后，在四个外部专业基准均超过基座和更大的 Qwen3.5-35B-A3B，PPT-Eval 成功率提高 20.0 个百分点，SpreadsheetBench Verified pass rate 提高 18.8 点。
+- **arXiv**：[2612.13448](https://arxiv.org/abs/2612.13448)
+
+#### When the Loop Closes: Diagnosing and Repairing RLVR for Small Tool-Use Agents (2026-12)
+- **简介**：小型工具 agent 在单轮 RLVR 中无法暴露多轮循环等真实失败，七种目标变体均未稳定超过 SFT。将工具执行闭环放回 rollout 后，同一奖励终于能观察完整轨迹：2B 模型的任务完成率由 4.3% 升至 58.7%，grounded final 从 3.7% 升至 56.0%。检查点分析显示 52 个增益点中的 48 个在前 25 步出现，而轨迹级与轮次级 credit 差异不显著。
+- **arXiv**：[2612.11854](https://arxiv.org/abs/2612.11854)
+
+#### Where Listening Matters Most: A Multi-Agent Framework for Adaptive Clinical Inquiry in Therapeutic Dialogue Systems (TAO) (2026-12)
+- **简介**：只优化单条治疗师回复会导致过早给建议，损害完整会谈中的探索与治疗质量。TAO 以六维 CARE 评价器构造 ordinal expected-value reward，并在多智能体医患环境中做 session-level RL，对完整交互而非孤立回复优化。其症状覆盖率提高 21.7 个百分点且保持治疗质量；随附 ResPAIR 包含 313 次会谈、16,748 条话语及六维序数标注。
+- **arXiv**：[2612.09857](https://arxiv.org/abs/2612.09857)
+
+#### Desi Agent: Code-Labelled Distillation Makes a 3B Model a Safer Multilingual Banking Agent than Its 14B Teacher (2026-12)
+- **简介**：面向英印多语银行客服，AgentTune 让代码生成并执行金标准工具调用，14B 教师只负责用户话语与最终回复，再以 audited reward、两轮 rejection-sampling 和 online GRPO 优化多轮语言切换。3.35B 学生在 486 段留出对话上的任务成功率由 45.9% 升至 97.7%，错误账户操作由 20.8% 降至 1.8%；正确语言中的正确动作由 34.0% 提升至 74.7–78.3%。
+- **arXiv**：[2612.09011](https://arxiv.org/abs/2612.09011)
+
+#### Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks (2026-12)
+- **简介**：Feynman-0 Flash 从 GLM-5.3-Flash 出发，仅在物理学家编写的研究任务上以 programmatic tests 作为奖励进行 agentic RL，用来检验单一科学领域的训练能否迁移。Terminal-Bench-Science 上 pass@1 为 10.0%，对照 GLM-5.3-Flash 的 4.8%；其额外解决且对照未解的 6 项任务中有 5 项不属于物理，案例分析将迁移归因于结果核对与持续长程研究行为。
+- **arXiv**：[2612.07814](https://arxiv.org/abs/2612.07814)
+
+#### PaRe: Pareto Frontier Snapshot-Based Resampling for Efficient Agent RL (2026-12)
+- **简介**：PaRe 针对长程多轮工具 agent 均匀分配 rollout 计算的浪费，用 entropy-weighted criterion residuals 找到接近能力边界的 frontier states，再从 workspace snapshots 恢复探索与训练。Qwen3-4B 在 ClawGym 训练 100 steps 后，Average@3 与 Best-of-3 均高于 GRPO；wall-clock time 减少 8.3%，训练 tokens 减少 12.5%，把预算集中到更值得重采样的中间状态。
+- **arXiv**：[2612.07066](https://arxiv.org/abs/2612.07066)
+
+#### VeilGRPO: Observation-Masked GRPO for Robust Multi-Turn LLM Agents (VeilGRPO) (2026-12)
+- **简介**：VeilGRPO 面向多轮 agent 历史工具结果被省略、截断或压缩的部署条件，在完整上下文采样后，于更新阶段随机遮蔽输入工具观测，并将紧随其后的 response 排除出 loss，无需额外环境交互。三组种子消融中，该组合在 16 个条件中的 14 个优于标准 GRPO；仅保留最新工具观测时 WebShop 从 2.20% 升至 44.40%，仅保留最新交互步时 ALFWorld 从 16.42% 升至 63.43%。
+- **arXiv**：[2612.05497](https://arxiv.org/abs/2612.05497)
+
+#### HomePeace: A Family-Conflict AI Helper Built on an 8B Model Trained with RL (2026-12)
+- **简介**：HomePeace 面向家庭冲突的多轮沟通，以 Qwen3-8B 为基座，先把 2,600 字非暴力沟通提示蒸馏为 SFT，再用能看到隐藏事实的 judge 做 GRPO，并测试逐案例 rubric reward。324 个保留案例的盲评中，对教师 Claude Haiku 5.5 的胜率由 0.12 升至 0.37；RL 相对 SFT 在对话偏好、模拟用户结果和完成率上继续改善，完成率为 80% 对 70%。rubric 版本反而仅获 0.46 胜率，且 RL 抽取隐藏事实比例仍低于 SFT。
+- **arXiv**：[2612.02335](https://arxiv.org/abs/2612.02335)
+
+#### Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence (2026-12)
+- **简介**：本地小模型调用云端专家时，把每次求助一律视为成本，会阻止其在无法独立求解的难题上求助。该研究仅用 RL 训练可自主调用云工具的 orchestrator，并扩展 GRPO 的难度感知奖励：对本身能解的问题惩罚调用，对不能解的问题奖励调用，难度由无专家 solve rate 在线估计。相比启发式奖励和既有委托方法，它在准确率与专家用量间取得最佳平衡；虽只用单轮推理训练，仍能迁移到多轮 Claw-Eval，并超过文中 Oracle 上界。
+- **arXiv**：[2612.01473](https://arxiv.org/abs/2612.01473)
+
+#### StateForge: Synthesizing Verifiable Long-Horizon Data for Tool-Using Agents via State-Change Supervision (StateForge) (2026-11)
+- **简介**：长程工具调用数据既要目标可达，也要允许不同于参考调用的合法执行。StateForge 构建显式状态空间与可执行工具，以 state-change target 统一任务合成、SFT 过滤和 RL reward，并提供 Direct、Progressive、Recovery 三种轨迹模式；奖励要求目标变化且惩罚非预期修改。数据包含 544 个环境、1,697 项任务，平均 69 次工具调用；4B 模型在 τ²-Bench 获 91.17% macro-average success，在 BFCL-v3 Multi-Turn 获 27.25 分。
+- **arXiv**：[2611.38108](https://arxiv.org/abs/2611.38108)
+
+#### Which World-Model Errors Matter for Training Language Agents? (2026-11)
+- **简介**：文本 world model 可替代慢速真实环境，但模拟 reward 错误并非都值得花钱执行验证。论文指出 GRPO 的组内相对比较使错误影响取决于 advantage 是否改变，提出 advantage-change querying，用 CPU classifier 优先选择最可能改变优势的 group 做执行检查。WebShop 中混合可执行与模拟反馈减少 40% 执行组数；对 world-model policy 仅检查 1/4 group，strict success 比随机检查高 7.5 分，并可迁移到 ALFWorld 冻结 rollout。
+- **arXiv**：[2611.36982](https://arxiv.org/abs/2611.36982)
+
+#### ZeroHero: Training Small Language Agents from Scratch (2026-11)
+- **简介**：ZeroHero 研究专用语言智能体究竟需要多大模型容量：先收集大模型专家的成功交互轨迹，预训练不足 50M 参数的小语言智能体，再用 PPO 在自身交互上后训练，并以专家推理对齐补充环境奖励。在 Crafter、WebShop 和 Alfworld-Dialogue 三种多步语言环境中，智能体接近 WebShop 专家表现，并在 Crafter 训练 rollout 与留出 Alfworld-Dialogue 任务上超过各自演示专家。
+- **arXiv**：[2611.34635](https://arxiv.org/abs/2611.34635)
+
+#### PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL (2026-11)
+- **简介**：该研究追踪 SFT 学到的工具使用为何会在后续 RL 中流失：在 token 预算近似一致、工具调用深度不同的 Low/Medium/High 数据上，相同 RL 配方虽达到相近训练准确率，却分别呈现工具发起增加、下降和崩溃。作者将差异联系到调用前推理量，并保留 High 中 pre-call reasoning 较长的轨迹；这一过滤改善多项基准的 RL 后准确率与工具条件答案成功率。
+- **arXiv**：[2611.33648](https://arxiv.org/abs/2611.33648)
+
+#### Learning What vs. Learning How: Decomposing Task and Interface Competence in Agentic Training (2026-11)
+- **简介**：研究将 agentic competence 拆为任务知识与 harness 操作能力，指出多 harness 蒸馏虽能聚合任务知识，却可能破坏推理时接口能力。其 harness rehearsal 使用几乎不含任务知识、只演练目标接口的轨迹进行蒸馏，与跨 harness 任务监督互补。BFCL V3 multi-turn 的 Qwen3-4B 上，两类训练单独仅达 8.5% 和 32.5%，联合达到 58.8%；on-policy RL 对单 harness 训练更稳健，且多 harness 蒸馏获得的接口能力可保留到后续 RL。
+- **arXiv**：[2611.31427](https://arxiv.org/abs/2611.31427)
+
+#### Learning What to Change: State-Verified Reinforcement Learning for Educational Agents (2026-11)
+- **简介**：该方法把持久教学 agent 的 workspace transition 变为在线 RL 监督：沙箱在每次工具调用前后快照，verifier 审查工具效果、流程顺序和 auto-sync 副作用，以 partial credit 加关键违规归零训练，并由证据 judge 检查实际产物。1,000 个训练实例和 60 个人工复核任务上，Qwen3.8-27B 经 GRPO 后 strict success 从 51.47% 升至 80.74%，content-pass-only 执行失败从 45.6% 降至 13.7%，180 次试验的必需状态检查失败从 63 降至 1。
+- **arXiv**：[2611.30559](https://arxiv.org/abs/2611.30559)
+
+#### DoC: Learning to Defer or Commit for Timely, Accurate, and Stable Conversational Diagnosis Prediction (DoC) (2026-11)
+- **简介**：对话诊断既要准确，也要决定何时停止等待并提交预测，而对话级标签并不提供提交时刻。DoC 先迭代估计 commitment boundary，构造 Defer/diagnosis 监督，再以轨迹级奖励强化学习及时性、首次提交准确率及提交后稳定性。于 EMSDialog 和 MediTOD 上，首次提交准确率分别达 76.7% 和 51.2%，提交后错误率分别为 16.4% 和 48.3%，在后训练方法中实现更早且更稳定的诊断决策。
+- **arXiv**：[2611.29003](https://arxiv.org/abs/2611.29003)
+
+#### Learning When to Ask: Advisor-Aware Post-Training for SLM Agents (ADAPT) (2026-11)
+- **简介**：ADAPT 教会小语言模型在长程任务中成本敏感地向强顾问求助并执行建议，训练完全来自自身 rollout 和环境结果，无需学习型奖励模型或人工标注。相对未训练 harness，TextWorld、LiveCodeBench、GAIA 成功率分别由 24.5%、21.8%、17.5% 提至 77.3%、56.0%、49.3%，每任务仅调用顾问约 1.0–2.1 次。两个长程领域弥合 70%–85% 的完美求助 oracle 差距，且更换未见顾问后收益仍保持。
+- **arXiv**：[2611.27443](https://arxiv.org/abs/2611.27443)
 
 #### ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL (2026-11)
 - **简介**：作者 Zelin He、Siyu Zhu 等。Agentic RL 依赖 harness（决定模型看到什么交互、得到什么引导的脚手架），多数方法在整个训练中使用固定的手写 harness，而有效的 harness 随领域、数据、模型而变，并随训练演化。**ModHarness-RL** 把 harness 重塑为可从数据学习、并随 RL 训练演化的程序：把交互记录为由类型化块组成的结构化 State，harness 的两个核心组件是作用于这些块的程序——把累积历史装配成模型上下文的 Compression program，以及在行为偏离时给出指导的 Steering program；RL 过程中从近期轨迹提出候选程序，经执行验证并在过往轨迹上回放，使 harness 跟踪模型行为变化。作者深入研究 CodeSearch，并分析 ALFWorld 与 BIRD SQL，覆盖 1.5B–8B 模型：Compression 与 Steering 机制在多数设定下优于固定 harness 基线的 held-out 表现。
@@ -2414,6 +3258,78 @@
 - **arXiv**：[2503.23383](https://arxiv.org/abs/2503.23383)
 
 ### 2.2 Turn-level Credit Assignment
+
+#### Reasoning Geometry Guides Agentic Reinforcement Learning (GEMTA) (2026-12)
+- **简介**：GEMTA 用内部表征的流形几何调节多轮工具调用前的 turn-level advantage，让终局可验证回报分配到中间决策而无需人工步骤标注。高于平均回报的轨迹中，几何分数高于初始参考的步骤获得更强正强化；低于平均回报时则减小惩罚。两个模型族在 6 个多轮交互基准的 12 项评测均超过基座与仅结果奖励训练，最大增益 10.24 点；无长度惩罚下输出 token 最多减少 40.3%。
+- **arXiv**：[2612.24136](https://arxiv.org/abs/2612.24136)
+
+#### TutorForge: Learning to Assist, Not to Tell---A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma (2026-12)
+- **简介**：TutorForge 针对辅导中“学生独立推理”与“教师代给推理”被混同的问题，用冻结评审逐轮检查回答及先前帮助，区分推理归属并写入 Learner Cognitive Memory。奖励只鼓励学生独立进步，独立成功后减少帮助、连续失败后增加帮助，另设安全门惩罚直接泄题，再以 GRPO 仅更新教师。TutorForge-32B 在 MathTutorBench、EduBench、TutorBench 达到前沿模型分数区间，并在 SafeTutors 获最低平均辅导伤害率。
+- **arXiv**：[2612.24061](https://arxiv.org/abs/2612.24061)
+
+#### HintTrees: Counterfactual Credit Assignment for Self-Guided Agent Reinforcement Learning (HintTrees) (2026-12)
+- **简介**：HintTrees 研究自我引导 Agent 从失败中重试时的反事实信用分配：有提示后成功并不等于提示本身有效，因为 Agent 原本就可能恢复。Agent 先回顾经验并选择干预状态、生成 hint 形成 guidance tree，再从同一状态运行无提示 continuation 作为 execution-tree 对照；无提示回报同时进入状态选择目标并充当 hint 生成 baseline。理论进一步给出共享 control，在固定 retry 预算下，重试平均回报是两类决策的无偏线性组合中最小方差控制，减少对已擅长状态的奖励偏置。
+- **arXiv**：[2612.21469](https://arxiv.org/abs/2612.21469)
+
+#### AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization (EGPO) (2026-12)
+- **简介**：AnyTool-Agent 先从目标 API 组合自底向上合成任务，以沙箱重放验证专家轨迹，再用 Execution-Grounded Policy Optimization（EGPO）融合参考 API 匹配、确定性执行反馈和组内稀缺度加权。居中 action score 乘性重加权 outcome advantage，同时保持每条轨迹 action-level advantage 总和，实现细粒度信用分配。相对 vanilla GRPO，EGPO 在 AppWorld 的 avg@4 提高 2.53–6.60 点，在 BFCL multi-turn 提高 3.81–7.38 点。
+- **arXiv**：[2612.12533](https://arxiv.org/abs/2612.12533)
+
+#### Proximal Actor-Critic (PAC) (2026-12)
+- **简介**：多轮工具使用需要细粒度 credit，但 LLM RL 中 critic 常因回归目标与预训练不匹配、在线价值漂移而失效。PAC 改用对齐预训练的二元交叉熵价值目标，并以 proximal 正则实现价值空间平滑，从而支持激进 bootstrapping。多轮搜索上，它相对 GRPO 获得最高 3.7 倍样本效率和 2.4 倍训练速度，零样本 OOD 准确率提高 7.4 分，token 数减少 3.1 倍。
+- **arXiv**：[2612.10857](https://arxiv.org/abs/2612.10857)
+
+#### Learning Multi-Turn Search with Sibling Action Values in Partial Trees (2026-12)
+- **简介**：多轮搜索只有最终答案奖励时，难以判断某次查询是否值得强化。该方法在每个访问历史上采样五个兄弟动作，用局部相对价值分配 credit；只展开部分树，答案采用 EM，展开搜索取子值均值，剪枝搜索用校准置信代理。七个测试集共 51,713 个问题上，3B 与 7B 策略的 macro EM 分别达 46.78 和 51.50，超过全部四个基线。
+- **arXiv**：[2612.09357](https://arxiv.org/abs/2612.09357)
+
+#### See, Plan, Act: Aligning Task Progress and Action Execution in GUI Reinforcement Learning (SPACE) (2026-12)
+- **简介**：SPACE 针对长程 GUI 任务中终局 GRPO 无法区分正确规划与错误执行的问题，直接从在线 rollout 提取证据，按任务进度分配 step credit，再用步内视觉执行反馈校准动作更新，无需额外评价模型。作者构建 844 个带可执行状态检查的 GUI 任务，并在四个移动交互基准评测；4B 与 9B 模型的平均任务成功率分别较 GRPO 提高 14.3 和 5.7 个百分点。
+- **arXiv**：[2612.05569](https://arxiv.org/abs/2612.05569)
+
+#### CareHarness: A Biopsychosocial Clinical Reasoning Harness for Longitudinal Healthcare Agents (CareHarness) (2026-12)
+- **简介**：CareHarness 用生物心理社会表示、临床动作和使用手册组织纵向病历，EAR-RL 则评估每次取证动作获得的 source-preserving evidence piece，将证据效用归因到获取动作并构造 action-level reward。三种 backbone 上，最强 EAR-RL 版本均居首，较匹配 backbone 的最强外部基线高 4.6–6.6 个 Macro 点；gemma3-12b-it 适合单独 EAR-RL，Qwen3-8B 与 Llama-3.1-8B 则以 SFT 后接 EAR-RL 最佳。
+- **arXiv**：[2612.03330](https://arxiv.org/abs/2612.03330)
+
+#### KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory (2026-12)
+- **简介**：终身用户记忆构建是长程多轮任务，普通 GRPO 的轨迹共享奖励会混淆各轮贡献、继承记忆质量与惩罚。KuaFu-Credit 分离质量与惩罚的归一化差分，并以当前输入反事实重评上一轮记忆，固定评价输入以减少污染；penalty-weight curriculum 防止空记忆坍塌，span credit 再细分到记忆对象。Qwen3.5-4B 实验中，下游增量评估较 SFT 基座提高 1.8 点，课程版提高 3.0 点；去掉双轴解耦反而下降 0.7 点。
+- **arXiv**：[2612.01942](https://arxiv.org/abs/2612.01942)
+
+#### TAR: Tool-Attributed Regularization for Search-Efficient Multimodal Agents (2026-11)
+- **简介**：多模态搜索 agent 的统一调用成本惩罚会同时抑制必要与冗余检索。TAR 固定原始多模态输入，让 agent 比较有无中间 trace 时完整响应的 likelihood，形成有界 Tool Credit Score；RL 中仅惩罚正确但 trace 支撑较弱的搜索，推理期无额外开销。Qwen3.5-9B 与 35B-A3B 上，搜索率相对 Vanilla GRPO 从超过 95% 降至 76%–79%，平均准确率变化不超过 0.5%，并优于成本惩罚基线 1.94%–13.60%。
+- **arXiv**：[2611.40947](https://arxiv.org/abs/2611.40947)
+
+#### Need-Aware Multi-Objective Reinforcement Learning for Emotionally Intelligent LLM Agents (NeMo) (2026-11)
+- **简介**：情感支持中，用户的安抚与认知引导需求会逐轮变化，单一用户状态目标难以跟随。NeMo 基于 MindFlow 模拟器的个性化 arousal 曲线得到状态相关偏好向量，通过 forward simulation 估计局部多轮效应，再动态聚合情绪与认知奖励，把延迟多维反馈转成 step-level 优化信号。Sim2Sim 与 Sim2Real 两类评测中，该方法均改善用户侧状态指标和响应支持质量。
+- **arXiv**：[2611.40462](https://arxiv.org/abs/2611.40462)
+
+#### FACT: Feedback Attribution with Controlled Trajectories for Long-Horizon Artifact Agents (2026-11)
+- **简介**：长程 artifact agent 的终端偏好反馈延迟且受工具随机性干扰，rollout-level advantage 难以定位具体动作。FACT 从同一恢复工作区执行备选动作，并以共享 policy 继续各分支，形成 matched long-horizon comparison；这些对照监督 action-conditioned transition critic，再由 held-out intervention 校准 PPO 更新。LongEditBench 及迁移基准显示，方法改善完成度校正后的 artifact 质量、上下文修订和动作归因忠实度。
+- **arXiv**：[2611.39628](https://arxiv.org/abs/2611.39628)
+
+#### ProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning (ProCAP) (2026-11)
+- **简介**：长程 agent 的 episode-level GRPO advantage 会均摊到所有 turn，单一 process score 又无法区分“推进子目标”和“违反约束”。ProCAP 将 turn credit 拆为 Compliance、Adaptation、Progress 三个可并存维度，由冻结 LLM judge、执行错误与重复失败检查共同标注，再经有界归因层与 outcome advantage 融合。在 AppWorld、ClawGym、PinchBench 的 4B/9B 实验中，相对 GRPO 分别提升 4.1 和 9.9 分。
+- **arXiv**：[2611.37624](https://arxiv.org/abs/2611.37624)
+
+#### When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL (SPLICE) (2026-11)
+- **简介**：长 horizon 的 group-based RLVR 常遇到整组轨迹全失败，导致组相对优势没有有效梯度。SPLICE 在当前策略失败轨迹上选择拼接点，由 proposal model 生成有界 options，再用当前策略多次 continuation 估值并拟合回报加权局部目标；在 SWE-bench Verified 与 BrowseComp-Plus 的四种设置中较 GRPO 提升 2.8–9.8 个百分点，初始失败 SWE 任务的毕业率提高 10.8 个百分点。
+- **arXiv**：[2611.34777](https://arxiv.org/abs/2611.34777)
+
+#### Open-OmniCoach: Evidence-Enhanced Trajectory Learning for Omni Video Agents (SEPO) (2026-11)
+- **简介**：Open-OmniCoach 构建 OmniCoach-240K，包含 248.2K 条交互轨迹，其中 230.7K 为多跨度、17.4K 为反思轨迹，并以细粒度 omni evidence 和模型自身错误控制数据质量。其 SEPO 按 evidence coverage 与时间定位改善量提供 turn-level credit，优化证据寻找、连接和纠错。Open OmniAgent-30B 在 9 个视频及视听基准上较 Qwen3-Omni 平均提高 6.3 个百分点，在 LVOmniBench、LVBench 分别提高 12.2 和 13.3 分。
+- **arXiv**：[2611.31891](https://arxiv.org/abs/2611.31891)
+
+#### CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes (2026-11)
+- **简介**：CARE-3D 先用 grounding instruction SFT 建立合法 3D 工具交互，再冻结 grounding module，以 GRPO 优化证据获取。Counterfactual Attribution of Returned Evidence 衡量返回证据对正确答案的支持并分配中间信用，Group Coverage Sampling 防止低频工具探索不足。MSQA 与 Beacon3D 上，该方法相较 SFT 及仅含答案、格式奖励的 GRPO 均有稳定提升，优势尤其体现在空间推理和 grounding-answer coherence。
+- **arXiv**：[2611.29969](https://arxiv.org/abs/2611.29969)
+
+#### WEIR: Watershed Exploration and Drift-Aware Prefix Shrinkage for Multi-Turn Agent Reinforcement Learning (WEIR) (2026-11)
+- **简介**：WEIR 面向多轮 agent 的稀疏终端奖励，维护跨迭代 canonical action-prefix tree，用指数折扣访问计数和 drift-aware shrinkage 目标训练前缀条件 critic，兼顾稀有节点单轨迹回报与密集节点汇总均值。 rollout 预算按任务成功率做 Neyman 分层，并优先分叉到价值悬崖明显的 watershed 节点。四个多跳 QA、ALFWorld 与 WebShop 上，它较 CAPO 高 1.50–3.74 分，同时减少 28%–29% rollout token。
+- **arXiv**：[2611.27570](https://arxiv.org/abs/2611.27570)
+
+#### Reinforcement Learning with Decision Models (DM-PRM) (2026-11)
+- **简介**：DM-PRM 用通用 decision model 零样本回答每一步的是否问题，将标准化概率作为过程奖励加入优势，不需步骤标签、独立 critic、PRM 训练或环境专用手写规则。同一模型与每环境一段问题文本即可服务家务和网购任务，并兼容多种优势估计。Qwen2.5-1.5B 上，它使 GRPO 在 ALFWorld 提升逾 20 分、WebShop 提升逾 10 分，也能改进 GiGPO 与 GraphGPO，并在失败轨迹中定位有益步骤。
+- **arXiv**：[2611.27068](https://arxiv.org/abs/2611.27068)
 
 #### Depth Before Breadth: Reverse-to-Forward Curriculum with Advantage Decomposition for LLM Agent (2026-11)
 - **简介**：作者 Siyuan Du、Yuxin Liu、Feiyang Pan 等。长程 LLM agent 的 RL 只有稀疏终局奖励，credit assignment 与探索都很困难。作者引入「策略诱导的能力区域」（当前策略能可靠完成任务的状态集合）：在其边界附近，agent 只需几步就能到达更易解的状态，从而把长程学习拆成「到达该状态」与「从该状态完成任务」两个耦合子问题。方法用 paired advantages 分别为两者提供信号，并用渐进的 reverse-to-forward curriculum 先沿成功参考轨迹向后扩展能力区域，再通过 on-policy 探索扩展到非参考状态。在 ALFWorld 与 WebShop 上，Qwen2.5-1.5B/7B-Instruct 的成功率分别达到 90.1%/96.1% 与 80.2%/82.6%，优于有竞争力的 agentic RL 方法。
@@ -2785,6 +3701,26 @@
 
 ### 2.3 Hindsight / Counterfactual Turn CA
 
+#### Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents (HPRM) (2026-12)
+- **简介**：HPRM 针对多轮 LLM 智能体的过程奖励标注与读取不一致：标注者可观察完整后续轨迹，既有 PRM 却只看局部或反向阅读。其修改 attention mask，使每一步的评分 token 能在一次前向传播中像标注者一样读取完整轨迹，从而利用 hindsight 标签提供更有效的步级 RL 奖励。跨多种智能体领域与骨干，HPRM 改善标签预测和 RL 信号，并增强对 reward overoptimization 的鲁棒性。
+- **arXiv**：[2612.25436](https://arxiv.org/abs/2612.25436)
+
+#### Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries (2026-12)
+- **简介**：Hinge 将长程软件智能体的上下文压缩边界设为天然比较点，从同一压缩前历史采样替代续写，以区分累计历史与后续决策的 credit，并局部化效率反馈。Qwen3.5-9B 配 64k 工作上下文时，在 SWE-rebench、SWE-bench Verified、Multilingual 上分别达 37.66%、52.40%、36.80%，均超过 CompactionRL 与 GRPO。两者共同解决的任务中，Hinge 少用 30.7%–39.1% 环境动作及 7.6%–21.7% 生成 token。
+- **arXiv**：[2612.23859](https://arxiv.org/abs/2612.23859)
+
+#### Learned Hindsight Credit Assignment for Long-Horizon LLM Agents (LHCA) (2026-12)
+- **简介**：稀疏结局奖励无法区分长程轨迹中的关键动作与无关动作，提示式 hindsight 又依赖指令遵循并反复调用模型。LHCA 学习给定结局和状态时动作的条件概率，与当前策略似然比较后得到动作级归因，再接入 GRPO 目标。ALFWorld、Sokoban 与 BabyAI 上，它在超过 80% 的种子对照中胜过 outcome GRPO，对 foresight 和 prompted hindsight 的胜率分别至少为 88% 和约 70%。
+- **arXiv**：[2612.09361](https://arxiv.org/abs/2612.09361)
+
+#### Beyond the Rollout Group: Training Language Agents with Credit from Past Decisions (CRISP) (2026-12)
+- **简介**：CRISP 在当前 rollout group 缺乏可比动作时，从过去轨迹检索决策问题和条件相近的 turn，再用 policy-conditioned action kernel 将历史动作与当前选择关联。当前动作更接近成功还是失败历史动作，会决定其 signed credit，因此同一历史参考可对新 response 给出不同更新方向；WebShop、ALFWorld 和 Search QA 实验表明，历史比较能补充当前组监督，并为新采样回复提供有信息量的 step-level 评价。
+- **arXiv**：[2612.03272](https://arxiv.org/abs/2612.03272)
+
+#### ReBranch: Self-Evolving Agents through Retrospective Branching (2026-12)
+- **简介**：终局奖励只能告诉 agent 失败，却不能指出该回到哪里、改做什么。ReBranch 让 policy 根据完整历史提出修订位置和替代动作，通过独立执行分支获取原任务奖励；直接轨迹与修订提案共同训练同一 policy，分支奖励只更新 proposal tokens，形成无需额外纠正标注的在线自进化。Qwen3-4B 在 WebShop、ALFWorld、ScienceWorld 上直接执行和一次修订的平均成功率分别为 78.1%、88.3%，较 GRPO 高 1.7、8.7 点。
+- **arXiv**：[2612.01870](https://arxiv.org/abs/2612.01870)
+
 #### Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents (JEV) (2026-11)
 - **简介**：作者 Haochen Liu、Qianhao Zhu 等。decision model 输出带类型的结果（如选项加概率），既可选择 agent 动作、评估已做动作，也可对每个动作打分来教 RL 策略。已有工作主要把它们当 actor 看，本文追问「行动不好的 decision model 能否教得好」。在 ALFWorld 上比较三个 decision model 与三个通用 LLM 作为 actor 和 judge：作为 actor，六个模型都被较容易的子目标拉离必须先完成的子目标；作为能看到整条轨迹的 judge，它们能给通向该子目标的步骤以 credit，而询问「每个动作是否有帮助」而非「任务是否成功」可区分有用与无用动作。作为 teacher，JEV 使 Qwen2.5-1.5B 策略相对 GRPO 在 ALFWorld 成功率从 72.8% 升至 82.9%、WebShop 从 56.8% 升至 71.4%。结论：事后判断动作揭示了行动时所需预见的后果，所以差的 actor 也能当好 teacher。
 - **arXiv**：[2611.17167](https://arxiv.org/abs/2611.17167)
@@ -2950,6 +3886,38 @@
 - **arXiv**：[2510.10304](https://arxiv.org/abs/2510.10304)
 
 ### 2.4 GUI / Embodied / Computer-Use Agent
+
+#### MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning (2026-12)
+- **简介**：MolmoWeb2 发布 2B、4B、9B、27B 全开放视觉网页智能体，并完整拆解数据、harness、SFT、RL 与安全训练。异步 RL 以单次调用 LLM judge 为奖励，每步较同步 OpenWebRL 快约 3 倍；27B 在 Online-Mind2Web 达 75.3%，WebTailBench2 从 32.7% 提至 41.6%，DeepShop 作答完成率从 64.7% 提至 84.2%。
+- **arXiv**：[2612.27067](https://arxiv.org/abs/2612.27067)
+
+#### SG-GRPO: Spatially Guided Group-Relative Policy Optimization for GUI Agents (2026-12)
+- **简介**：SG-GRPO 面向困难 GUI 状态下整组 rollout 奖励无差异、优势归零的问题，把目标 bounding box 作为短小可验证的 spatial prefix。Spatial Prefix Selection 过采样候选前缀并按空间效用分层分配完整生成预算，Redundancy-Aware Advantage Shaping 则惩罚反复落入相同空间模式的失败样本。该方法在 AndroidControl-High 与 GUI-Odyssey 的 exact match 分别达 79.2% 和 76.2%，消融显示两种机制具有互补贡献。
+- **arXiv**：[2612.14921](https://arxiv.org/abs/2612.14921)
+
+#### When to Look Again: Learning Observation Boundaries for Efficient Computer-Use Agents (LookAgain-CUA) (2026-12)
+- **简介**：计算机操作 agent 通常每一步都重新读取截图，重复处理历史并增加推理成本，但并非每个动作后都有必要观察。BoundaryTrace 将单操作演示转成多操作监督，再用带模型调用与工具分发成本的 RL 学习观察边界。LookAgain-CUA 在 OSWorld 上将严格任务成功率从 48.2% 提至 55.0%，同时减少 31% 模型调用并降低 46% 推理成本。
+- **arXiv**：[2612.12163](https://arxiv.org/abs/2612.12163)
+
+#### Grounded Policy Learning for Computer Use Agents (GPL) (2026-12)
+- **简介**：GPL 针对 computer use agent 只看任务和历史就能猜出“合理动作”的捷径，构造指令与历史相同、当前截图或屏幕描述被局部替换的 counterfactual state pair，并用 RL 奖励真正匹配当前屏幕的动作。仅用 1K AgentNet 示范，Qwen3.5-9B 在 OSWorld-Verified 上由 37.6% 升至 48.0%，UI-Venus-2-9B 由 63.6% 升至 68.3%；新 CUASense 的屏幕敏感指数也由 54.7 提高到 63.0。
+- **arXiv**：[2612.04357](https://arxiv.org/abs/2612.04357)
+
+#### Apprentice: Teaching Visual Game Agents to Play with Programmatic Experts as Demonstrators and Step-Level Judges (Apprentice) (2026-11)
+- **简介**：视觉游戏 agent 直接输出键鼠动作时，离线模仿数据昂贵且监督被稀释，在线 RL 又受长程稀疏奖励限制。Apprentice 让可读取内部状态的程序化专家同时充当示范者和 step-level judge，依次进行 action-focused SFT、临界度自适应 on-policy imitation 与 expert-rewarded policy optimization。在 9 款游戏的 45 项任务上，相对最强 VLM 基线，成功率、进度率和任务覆盖率分别提高 39.7%、38.6% 和 40.0%。
+- **arXiv**：[2611.37849](https://arxiv.org/abs/2611.37849)
+
+#### LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model (LightDecision-1) (2026-11)
+- **简介**：System-1 视觉决策需要一次前向就对可变自然语言选项给出校准概率。LightDecision-1 为每个选项设置共享多模态状态的独立分支，以 permutation-equivariant attention 联合比较选项，先以硬/软标签 SFT，再通过并行采样和无偏梯度估计进行 RL 校准。4B 与 27B 模型均保持亚秒延迟；27B 在 GameWorld 达 41.33% progress、在 EmbodiedBench-Habitat 达 48.67% success，分别领先最强基线 5.3 和 1.3 分。
+- **arXiv**：[2611.37375](https://arxiv.org/abs/2611.37375)
+
+#### MedUIGym: Evaluating and Training GUI Agents for Clinical Workflows (2026-11)
+- **简介**：MedUIGym 将 17 个基准来源整理为 15,739 个临床 GUI 任务，覆盖 6 类工作流；agent 从 EHR 截图执行鼠标键盘操作，也可在相同数据上使用原生工具接口，环境同时验证最终答案和必需临床动作。12 个 VLM 的测试显示当前 agent 普遍困难，单纯增加 reasoning effort 并不稳定受益。环境支持并行轨迹采集、离线 GUI 学习与在线任务奖励 RL，训练后的两种 Qwen3.5 模型在域内任务及外部来源任务上均有改善。
+- **arXiv**：[2611.30983](https://arxiv.org/abs/2611.30983)
+
+#### RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models (2026-11)
+- **简介**：RMR-VLA 在长程机器人操作中把历史证据转成显式文本推理：每次更新先推断事件，再修订任务状态并接地 subgoal，跨步携带这些信息指导动作。由于 memory decision 是具有精确 likelihood 的文本 token，GRPO 可直接依据 rollout reward 优化记忆推理，而无需让动作生成随机化。相对无 recurrence 的同构模型，RoboMME 成功率翻倍；RMR-VLA 在 RoboMME 总体达 66.46%、Reference 类达 79.83%，LIBERO-Mem 达 90.08%。
+- **arXiv**：[2611.30145](https://arxiv.org/abs/2611.30145)
 
 #### How Complete Must an Environment Be to Train a Capable GUI Agent? (2026-11)
 - **简介**：作者 Jingxing Wang、Teng Wang、Weiwen Liu 等。GUI agent 在可执行环境中训练，为降低成本、批量构建与减少人工，各工作在构建选择上都牺牲了部分环境完整度。作者沿三个维度刻画：reward coverage（verifier 奖励的到达目标轨迹）、data coverage（任务读写之外的应用数据）、feature coverage（任务未使用的应用功能）。在 MobileGym 中分别调整每个维度，训练 Qwen3-VL-4B-Instruct 并在原始完整环境评测：只奖励单一参考路径的 verifier 使成功率下降 10.53 点，删除不需要的记录也会降低成功率；而剪掉不需要的功能反而把成功率从 51.61% 提到 56.13%，且提升完全来自环境未被改动的任务；该增益在每个 episode 等权时反转，只平衡被剪枝任务的 episode 时消失。据此构建 MobileGym-Lite：保持奖励与数据覆盖完整、剪掉不需要的功能，在完整环境中以更低构建成本超过 Full（55.48% 对 51.61%）。
@@ -3217,6 +4185,46 @@
 
 ### 2.5 Search / Web / Research Agent
 
+#### Retrieval-Optimal is not Knowledge-Optimal: Disentangled Agentic Search with Confidence Shaping (DISC) (2026-12)
+- **简介**：DISC 区分知识上合理但检索不到证据的 query 与适应检索器、虽看似绕路却能补齐证据的 query，避免单一策略同时学习两种目标。它将 retrieval policy 与 knowledge-conditioned reasoning policy 解耦，在 explore–shape loop 中联合 RL，用知识策略的 confidence gain 引导检索策略产生能丰富证据的子问题，知识 critic 同时估计是否应拒答。4 个 multi-hop QA benchmark 上，DISC 优于近期 Agentic retrieval 系统，并提升拒答决策的可靠性。
+- **arXiv**：[2612.20834](https://arxiv.org/abs/2612.20834)
+
+#### BioScout: Agentic Evidence Navigation for Biomedical Knowledge Graph Link Prediction (BioScout) (2026-12)
+- **简介**：BioScout 将生物医学知识图谱的多轮证据获取与关系预测放进同一 Agent 轨迹，避免先固定子图再预测或事后生成解释。两个工具分别暴露 relation-diverse connecting path 与 type-matched structural analogy，训练则依次进行领域知识适配、KG 交互行为克隆和 agentic policy optimization。3 个公开生物医学 benchmark 上，BioScout 超过全部基线；单一 checkpoint 在 PrimeKG 的异构关系预测中也持续优于同规模 LLM。消融与证据干预进一步确认预测确实依赖查询相关图证据。
+- **arXiv**：[2612.20542](https://arxiv.org/abs/2612.20542)
+
+#### ParetoPush: Expanding the Accuracy-Efficiency Frontier of Search Agents Beyond Their Natural Rollouts (2026-12)
+- **简介**：ParetoPush 发现搜索 agent 对 gold answer 的置信度常在中间停止点达峰，继续调用工具反而更贵且更不可靠。其 reliability–efficiency reward 只惩罚最可靠停止点之后的调用，并通过联合梯度把较早停止点蒸馏到 token 级策略，同时让 GRPO 强化最佳自然 rollout，而非另训 stopping controller。四个 multi-hop QA 基准上，该方法同时提高准确率、减少工具调用，并在每个基准取得最高 Pareto hypervolume。
+- **arXiv**：[2612.14034](https://arxiv.org/abs/2612.14034)
+
+#### MaxSail: Navigating the Sea of Web Information with Agentic Search (2026-12)
+- **简介**：开放式网络研究需要长期检索、核验证据并控制工具调用成本。MaxSail 以答案优先的知识图谱构造可验证难题，经工具轨迹 SFT 后再做 RL，并以 VeriMax 在推理时验证答案、引导探索。35B-A3B 模型在 AVG@8 下取得 BrowseComp 86.9%、DeepSearchQA 90.7 F1 和 LoHoSearch 48.3%，RL 相较 SFT 同时减少交互轮数与工具调用。
+- **arXiv**：[2612.12367](https://arxiv.org/abs/2612.12367)
+
+#### MMSearchArt: Training Unified Multimodal Deep Research Agents with Scalable Synthetic Task Mixtures (MMSearchArt) (2026-12)
+- **简介**：MMSearchArt 用 vision-in-the-loop 合成框架统一训练视觉定位、跨模态证据搜索和证据组织三类研究能力，任务覆盖客观视觉问答与开放式 deep research。其配方结合依赖感知的长程任务合成、环境优先的 workspace/rubric 生成、混合任务 SFT 和跨 harness RL；RL 同时使用 pointwise 与 pairwise rubric reward，为开放式研究质量提供互补监督，并在多模态问答及开放研究基准上与闭源模型比较。
+- **arXiv**：[2612.05121](https://arxiv.org/abs/2612.05121)
+
+#### DR Tulu 2: Scaling Simulated Environments for Deep Research Agents (DR-Tulu2) (2026-12)
+- **简介**：长程 Deep Research RL 依赖实时搜索，rollout 慢且贵。DR-Anything 联合合成任务、验证器与模拟搜索环境，并用本地文档库支撑通用网络、金融和科学训练。其本地检索把每次 rollout 的搜索等待缩短 233 倍，且三个领域均未观察到 sim-to-real 差距。完全在模拟环境训练的 DR-Tulu2-4B，在 10 个基准中的 9 个刷新开放 Deep Research agent 最佳结果，可胜过近 10 倍大的专用 agent，并接近近百倍大的通用模型。
+- **arXiv**：[2612.02821](https://arxiv.org/abs/2612.02821)
+
+#### A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents (MiRA) (2026-11)
+- **简介**：Web 长程导航的终端 ORM 奖励稀疏，使 agent 难以识别真正推进任务的动作。MiRA 先生成经过验证且单调校准的 subgoal，再由 learned potential critic 形成 milestone-based dense reward，连接初始状态与终局奖励。Gemma3-12B 在 WebArena-Lite 上由 6.4% 提升至 43.0%，超过 WebRL 的 38.8%、GPT-4-Turbo 的 17.6% 和 GPT-4o 的 13.9%，显示里程碑 reward shaping 对长程规划的作用。
+- **arXiv**：[2611.39550](https://arxiv.org/abs/2611.39550)
+
+#### VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents (VGR-Searcher) (2026-11)
+- **简介**：现有多模态搜索数据常在识别实体后不再需要视觉推理，难以训练持续取证能力。VGR-Searcher 通过比较语义相近图像构造可区分目标的视觉线索，再组合多条单独不唯一、合起来唯一的推理链，迫使 agent 在多轮搜索中反复检查图像。9B agent 先模仿教师演示 SFT，再进行 RL，在 10 个视觉搜索基准上全面超过既有专用搜索 agent，其中 BrowseComp-V³ 领先 14.7 个百分点。
+- **arXiv**：[2611.35691](https://arxiv.org/abs/2611.35691)
+
+#### Bathys: Advancing Deep Search Agents (2026-11)
+- **简介**：Bathys 构建 9B 与 27B deep search agents，训练链覆盖可验证问题合成、SFT、KTO 和上下文压缩下的在线 CM-GSPO。数据把线索改写为必须独立检索的间接引用，并保留证据链保证唯一答案；CM-GSPO 在记录 rollout context 上优化执行子轨迹，使用长度归一化 likelihood ratio 和优势重加权。带轨迹自验证及条件重试时，两模型 BrowseComp 分别达 66.51% 和 80.49%。
+- **arXiv**：[2611.32660](https://arxiv.org/abs/2611.32660)
+
+#### Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier (Search-RSI) (2026-11)
+- **简介**：Search-RSI 让多模态搜索 agent 的任务与可检索证据世界共同扩张，避免查询正确却因证据缺失而产生不可达负样本。每轮策略按 hop 深度、关系稀有度和干扰密度诊断半掌握区域，在能力前沿生成任务及证据；探针意见不一者用于 RL，超出现有能力者转为提示引导示范。9 个搜索基准上，9B/27B 平均分分别较原配方高 9.8/9.5 分，冻结初始改进器则损失 3.2 分。
+- **arXiv**：[2611.27780](https://arxiv.org/abs/2611.27780)
+
 #### EchoSpec: Training Search Agents to Weigh Evidence Above Echoes (2026-11)
 - **简介**：作者 Shihao Yang、Can Zeng、Xinzhe Li。真实语料中，一条说法常被复制改写成许多页面，而决定问题的一手来源只出现一次。作者发现 RL 训练的搜索 agent 会给「回声」与独立来源同等可信度并丧失弃答能力：在 3B 到 32B 的五个基座与七个公开 RL agent 上，八条改写的虚假回声会推翻 58–73% 原本答对的答案，exact-match RL 还会把删除证据时的弃答率压到 15% 以下；问题定位在证据获取阶段——回声占满高位排名并使搜索提前停止，因此加大预算、强制搜索轮次或被动过滤都无法恢复被挤掉的证据。**EchoSpec** 定义了五种语料变换下的可靠性规格，并分两阶段训练：先用验证 warm-start 教会多跳桥接实体的恢复，再用 group RL 优化带 evidence-gate 的 λ-reward、与结果无关的获取奖励及保尺度 advantage。在 Qwen2.5-3B/7B 与 Llama-3.1-8B 的九个评测集上，Qwen2.5-7B 的八回声顺从度下降 30–44 个点至 29–31%，并零样本迁移到未见的 BGE 与 BM25 检索器。
 - **arXiv**：[2611.20034](https://arxiv.org/abs/2611.20034)
@@ -3447,6 +4455,126 @@
 
 ### 2.6 Memory & Long-Horizon Agent
 
+#### Forgetting Is Affordable When Information Is Recoverable: Unbounded-Context Hybrid LLMs with $O(1)$ GPU Memory (SpillKV) (2026-12)
+- **简介**：SpillKV 为混合循环—注意力 LLM 设计四级记忆，将近期 token、循环摘要和逐字段落保持在有界 GPU 缓存中，完整转录镜像到主机文本。frozen-prefill RL 利用缓存状态线索训练模型判断记忆是否仍在，并选择直接回答或搜索重读。9B 模型在 4M token 配对召回中取得 8/9 边界精确结果，16x YaRN 为 1/9；35B-A3B 的 LongMemEval 从 20.5 提至 45.3，KV 上限仅 768。
+- **arXiv**：[2612.24831](https://arxiv.org/abs/2612.24831)
+
+#### MemForage: Learning to Forage in Structured Memory via Reinforcement Learning (2026-12)
+- **简介**：MemForage 将长程对话记忆利用建模为自适应多轮探索，而非固定检索流程；分层 episodic memory 避免破坏性压缩，智能体按问题复杂度决定查询深度与停止时机。RL 奖励加入弃答惩罚、冗余惩罚与 consolidation bonus，提供细粒度 credit。7B 模型在 LoCoMo 上较最强基线提高 4.84 F1 和 2.76 准确率点，所学策略还可零样本迁移到 LongMemEval。
+- **arXiv**：[2612.23512](https://arxiv.org/abs/2612.23512)
+
+#### Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards (2026-12)
+- **简介**：针对生成式记忆难以判断哪些内容真正有助于下游任务的问题，该方法以 verifiable downstream reward 对齐记忆生成，而非依赖手工准入或归档规则。它从候选池动态选择并扩展记忆维度，结合维度设置奖励与内容级 credit assignment，把下游收益细粒度分配到具体记忆内容，支持跨任务迁移。在多领域公开数据与多种评测设置中取得多数场景最佳结果，并在未见的大规模工业文案场景将在线效果提升 3.3%，显示生成记忆本身也能通过可验证反馈优化。
+- **arXiv**：[2612.21862](https://arxiv.org/abs/2612.21862)
+
+#### ActiViM: From Visual Compression to Active Memory for Long-Horizon Agents (ActiViM) (2026-12)
+- **简介**：长程 agent 的视觉历史需要压缩，但固定压缩日程无法随任务进度调整。ActiViM 在工作上下文保留摘要和档案目录，把源细节放入外部视觉档案，使 agent 可主动移除历史或重新读取；dual-role SFT 后，再以完整轨迹的任务成功和累计 token 成本为奖励，通过 online GRPO 联合训练 agent 与 compressor。基于 Qwen3.5-4B、9B 的五个基准实验显示，它同时提高准确率并降低累计 token 用量和 prefix-reuse FLOPs。
+- **arXiv**：[2612.18158](https://arxiv.org/abs/2612.18158)
+
+#### VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents (VEL) (2026-12)
+- **简介**：经验学习要求 agent 在同一任务的多次尝试间提炼并复用过去经验，单纯 outcome reward 难以指导这一过程。VEL 用跨 episode 公式隔离该能力，并提出 experience-guided advancement reward，根据相邻 episode 间可验证任务进度的改善提供细粒度反馈。四个基准上，方法从首次到第三次尝试取得平均 49.3% 的相对提升，优于多种 RL 与经验学习基线；在单一环境训练后，还能迁移到域外环境及其他任务。
+- **arXiv**：[2612.18128](https://arxiv.org/abs/2612.18128)
+
+#### B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents (B-MEM) (2026-12)
+- **简介**：直接检索并拼接历史 skill 可能让 agent 执行不必要或不可行的流程。B-MEM 维护关于环境和任务进度的自然语言 belief state，据此判断每条检索 skill 的适用性与效用，再把有用内容适配为执行指导；该框架既可用于推理，也可接入 RL 训练。ALFWorld 上平均成功率达 98.8%，WebShop 得分 90.3，均达到对比中的最佳水平；集成生产级 CLI agent 后，使用野外检索 skill 的 SkillsBench 表现也得到改善。
+- **arXiv**：[2612.16400](https://arxiv.org/abs/2612.16400)
+
+#### Learning to Write Contextualized Visual Memories for Personal AI Agents (pix2mem-agent) (2026-12)
+- **简介**：pix2mem-agent 面向个人长期照片历史，将孤立 caption 改写为跨图像、跨时间的 contextualized visual memory。agent 自主探索照片集并建立关联，训练采用兼顾 contextual informativeness 与 visual fidelity 的双奖励 RL，且不需要下游问题作监督。实验中，所学记忆使下游问答分数提高 12.3%，同时减少 task-agent token 消耗，说明记忆写入本身可作为 RL 策略优化，而非只做固定 caption 检索。
+- **arXiv**：[2612.15489](https://arxiv.org/abs/2612.15489)
+
+#### Learning to Reason over Long-Horizon Personal Visual Data (camroll-agent) (2026-12)
+- **简介**：该文构建覆盖 213 人、167,286 张图片和 17,040 条独立验证问答的长期个人视觉数据基准，并训练 camroll-agent 在摘要、caption 与原图层级间主动搜寻证据。其 modality-aware GRPO 将文本、视觉证据的使用与答案质量关联，同时重加权问题组，使 agent 学会何时从文本记忆升级到视觉检查。基于 Qwen3.8-27B 的训练 agent 在该任务上达到与 Gemini 3.7 Flash、Claude Opus 5 和 GPT 5.6 Sol 相当的表现。
+- **arXiv**：[2612.15482](https://arxiv.org/abs/2612.15482)
+
+#### OPSDM: On-policy self-distillation for personalized agent memory via dual-perspective supervision (2026-12)
+- **简介**：OPSDM 将长期个性化记忆的创建与更新从稀疏终端奖励 RL 改为 chunk-wise on-policy self-distillation。冻结 privileged teacher 依据前向语义一致性判断更新或新建，并用后向效用预测保留未来查询所需细节，对学生 rollout 提供 dense token-level supervision；online student replay 还重建当前策略下的因果记忆前缀，减轻状态漂移。个性化记忆基准显示，该方法优于检索式方法和既有记忆系统，直击跨数十 dialogue chunks 的信用分配难题。
+- **arXiv**：[2612.14993](https://arxiv.org/abs/2612.14993)
+
+#### Reflective Dual-level Memory-augmented Agent for Long Video Comprehension (ReMAVA) (2026-12)
+- **简介**：长视频高并发查询反复编码完整视听流，成本高且细粒度定位困难。ReMAVA 将查询无关的持久记忆与查询相关的在线工作记忆解耦，在检索和原始流细查之间切换，并用 Proximity-aware Localization Reward 提供稠密、尺度不变的 RL 定位信号。四个长视频 benchmark 上均超过竞争基线，对受损持久记忆也保持鲁棒，同时改善效率与准确率折中。
+- **arXiv**：[2612.10379](https://arxiv.org/abs/2612.10379)
+
+#### Training at Long Context via an Adaptive-Size Refreshable Memory (RefMem) (2026-12)
+- **简介**：Transformer KV 随上下文线性增长，限制长文本 RLVR 的训练显存与推理吞吐。RefMem 在 KV 越过窗口边界时按最新 query 逐层逐头重新评估，把缓存变成自适应循环状态，并以自蒸馏和任务奖励学习刷新策略。Qwen3-4B-Thinking 在最长 160K token 上训练后，六个 benchmark 与全记忆准确率无显著差异，训练上下文容量约增 3 倍，服务吞吐提高 2.2 倍。
+- **arXiv**：[2612.10052](https://arxiv.org/abs/2612.10052)
+
+#### B-Skill: Training an LLM to Generate Agent Skills Through Bayesian Updating (2026-12)
+- **简介**：同一 agent skill 对不同模型可能有益或有害，因此技能生成需要依据执行模型的行为，而非只追求文本合理性。B-Skill 把技能构造表述为广义贝叶斯更新：SFT 给出候选先验，配对执行提供行为证据，再以得到的后验偏好作为 RL 信号训练技能生成器。跨模型和 benchmark，生成的技能稳定优于强基线，并能适配不同执行模型。
+- **arXiv**：[2612.09352](https://arxiv.org/abs/2612.09352)
+
+#### DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction (2026-12)
+- **简介**：DoubtMem 将记忆幻觉监督从最终 QA 前移到首次写入错误信息的 memory operation，分别沿各 operation type 的 faithfulness 轴优化 transition policy，并要求动作前核验来源与 grounding，不用下游 QA 作为训练信号。HaluMem 上取得 68.00% QA accuracy 和 11.83% hallucination rate，表明 operation-level reward 能同时改善持久记忆可靠性与最终问答效用。
+- **arXiv**：[2612.06943](https://arxiv.org/abs/2612.06943)
+
+#### Dual-Stream Agentic Memory Construction and Evaluation for Long-Term Persona-Driven Conversational Systems (DualMem) (2026-12)
+- **简介**：DualMem 在长期 persona 对话中并行构建客观事实流与 persona-conditioned insight 流，4B constructor 在 RoleMemo 上经 SFT+RL 训练，避免角色解释在长检索上下文中被稀释。RoleMemo 覆盖 2,052 个 persona、23 个领域和最长 256k-token 历史；DualMem 在事实/洞察检索及对话质量上超过八个记忆基线，并实现 7.20× 历史压缩。
+- **arXiv**：[2612.06745](https://arxiv.org/abs/2612.06745)
+
+#### E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries (E2Mem) (2026-12)
+- **简介**：E2Mem 针对 RL 记忆 agent 中固定句块造成的冗余与碎片，将基本记忆单元改为语义边界切分的连续片段，并让 agent 通过推理自主探索记忆构建策略，再用强化学习增强记忆精炼。LongMemEval 上，该方法实现 2.7 倍上下文压缩，在降低记忆成本的同时较多个强基线取得 4.1%–47.0% 的准确率增益，显示语义边界与可学习演化可以兼顾压缩和长期问答。
+- **arXiv**：[2612.05645](https://arxiv.org/abs/2612.05645)
+
+#### SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation (2026-11)
+- **简介**：上下文压缩可扩展 agent 的长程探索，但稀疏终局奖励无法区分摘要遗漏与后续决策错误，导致摘要学习冷启动。SuffiCE 通过 deferred summarization 暂不使用摘要，在原上下文中取得参考动作，再比较原上下文与压缩上下文对这些动作的 likelihood，构造无需额外监督的局部 compatibility reward。多类基准和骨干上的实验显示，该方法超过全部对比基线，并形成可区分的摘要模式。
+- **arXiv**：[2611.41420](https://arxiv.org/abs/2611.41420)
+
+#### Programmatic Multimodal Memory: Learning to Read Long Videos with Code (PMM) (2026-11)
+- **简介**：面向小时至天级视频问答，PMM 不在写入时压缩掉细节，而是保留带时间戳的多尺度 caption 与 transcript，并让 Root 模型在持久 Python REPL 中用代码检索、调用冻结子模型和查看原帧。Qwen3.5-9B 经证据接地 SFT 与 outcome-reward RL 后，PMM-9B 比 zero-shot 提高 12.1 点，在 5 个长视频与个人记忆基准上领先所有开源基线；平均超过 GPT-5 与 Gemini 2.5 Pro，并在 EgoLifeQA 周级任务上取得近 20 点优势。
+- **arXiv**：[2611.41408](https://arxiv.org/abs/2611.41408)
+
+#### WMem: Learning to Remember by Modeling Memory Dynamics with World Models (2026-11)
+- **简介**：长期交互中的记忆更新常因单次误删未被即时发现而累积错误。WMem 让与 policy 共享参数的 Memory World Model 预测下一更新后信息会被保留、修订还是缺失，再以预测准确性形成 step-level predictive feedback；Memory Damage Check 另对无依据修订、遗漏和条件丢失施罚。PersonaMem、PrefEval、PersonaBench 三个基准显示，该框架在长历史与噪声上下文中均优于强基线。
+- **arXiv**：[2611.41270](https://arxiv.org/abs/2611.41270)
+
+#### GistPilot: Gist-Trace-Guided Adaptive Memory Access for Personalized LLMs (2026-11)
+- **简介**：外部个性化记忆在检索前缺少完整用户视图，难以判断是否需要检索及查询粒度。GistPilot 将用户历史压缩为固定长度 latent KV 前缀 User Gist Trace，再由 Gist-guided Memory Access Policy 在直接回答、精细查询、粗查询和原查询检索间选择；该策略经监督热启动、反事实 rollout 与角色优势分配进行 outcome-driven RL。LongMemEval 和 PersonaBench 上，其 Judge score 总体优于最强基线。
+- **arXiv**：[2611.40860](https://arxiv.org/abs/2611.40860)
+
+#### Preview-Guided Memory: Learning to Reread for Long-Context Reasoning (PGM) (2026-11)
+- **简介**：单次长上下文 reader 必须在看到后续内容前决定保留什么，并无差别处理所有 chunk。PGM 第一遍生成问题无关的短 preview 并组成 page，第二遍由 learned selector 依据问题选择精读 chunk，reader 结合对应 preview 更新记忆；selector 先学 supporting-fact supervision，再以答案质量、证据覆盖和正确时少读奖励进行 RL。PGM-Selective-7B 在 HQA 与 LongBench v2 两个基准达到最佳结果，同时减少推理 token。
+- **arXiv**：[2611.39321](https://arxiv.org/abs/2611.39321)
+
+#### G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning (G-Skill) (2026-11)
+- **简介**：既有 agent skill 学习常把轨迹蒸馏为孤立文本，只增删整条技能，难以复用跨 rollout 状态或修复局部缺陷。G-Skill 将经验保存为任务特定的持久 state-transition graph，从图结构直接抽取 task-level 与 step-level 双层技能；新 rollout 持续扩图并原位细化检索内容，使技能库与 RL policy 共同进化。ALFWorld、WebShop 上跨 2 个模型家族的实验表明，它能增强多种 RL 方法，并支持跨轨迹路径重组。
+- **arXiv**：[2611.36935](https://arxiv.org/abs/2611.36935)
+
+#### AutoPersona: Continuous Personalization Injection for Long-Horizon Tasks (AutoPersona) (2026-11)
+- **简介**：长程个人助理仅检索历史记忆，未必能让用户偏好持续作用于每个子任务。AutoPersona 将任务状态与偏好分为 Workspace Memory 和 Persona Memory，由独立 PersonaAgent 选择、总结并注入个性化条件，主 agent 同时执行当前任务；异步机制提前准备后续指导，重叠记忆处理与执行。PersonaAgent 经 SFT 和 RL 训练，在 VitaBench 2.0、Pi-Bench、Persona2Web 上同时改善个性化任务准确率与执行速度。
+- **arXiv**：[2611.36908](https://arxiv.org/abs/2611.36908)
+
+#### MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution (MemRSI) (2026-11)
+- **简介**：记忆 policy 随训练变化后，固定 harness 可能继续提供过时的交互、反馈与优化结构。MemRSI 先以 SFT 和 State-Conditioned GRPO 学习 memory manager，再让 manager 诊断自身失败、修改 harness，仅保留能进一步提升记忆效用的版本，实现 policy-harness 递归演化。在 3 个多模态长期对话记忆基准上，平均 judge score 比最强受控基线高 8.6 分；只在 Mem-Gallery 训练的 policy 在 7 个未见设置均有提升，最高 11.3 分。
+- **arXiv**：[2611.36706](https://arxiv.org/abs/2611.36706)
+
+#### CulSTAR: Mitigating Cultural Drift through Dynamic Cultural Memory and Stage-Aware Reinforcement (CulSTAR) (2026-11)
+- **简介**：多轮交互中，LLM 可能逐渐弱化或违背已建立的文化约束。CulSTAR 将 Dynamic Cultural Memory 与 stage-aware RL 结合，分别监督记忆更新、证据获取、反思和修订，并构建最长 20 轮的多语 CultureConverse-Long。尽管只在带参考记忆的短对话上训练，方法在 3 个 LLM backbone 的英文及本土语言交互中均改善一致性；anchor maintenance 最高提高 26.4 个百分点，连续 5 个适用轮次保持约束的 survival 最高提高 31.2 个百分点。
+- **arXiv**：[2611.35818](https://arxiv.org/abs/2611.35818)
+
+#### Read Before You Use: Improving Visual Memory Utilization in Vision-Language Models (MemRU) (2026-11)
+- **简介**：多模态记忆系统即使检索到充分证据，VLM 仍可能读不懂图像或无法在后续问题中使用。MemRU 将训练拆为 Read SFT 与 Use GRPO：前者强化视觉证据阅读，后者优化下游证据利用；所得 8B 模型可泛化到三种未见多模态记忆系统，整体超过 Qwen3-VL-32B 并接近 GPT-5-mini，说明记忆瓶颈不仅在检索，也在读取与使用。
+- **arXiv**：[2611.33687](https://arxiv.org/abs/2611.33687)
+
+#### Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents (2026-11)
+- **简介**：研究将长期 Web assistant 拆成 memory-writing、sequential retrieval 和固定 answer generator，把前两种策略分别从 frontier-model 轨迹独立蒸馏到 3B 模型，不经联合优化直接组合。LongMemEval 上，该组合达到 73.1% 准确率，而既有 RL 专家组合仅 36.2%，在 PersonaMem-v2 上也优于所测 RL 组合。组件消融表明单专家表现依赖跨专家兼容性；进一步任务适配后，LongMemEval 经 RL 提至 75.2%，PersonaMem-v2 经监督蒸馏达到 48.9%。
+- **arXiv**：[2611.30230](https://arxiv.org/abs/2611.30230)
+
+#### Post-Training Agents for Long-Document Reasoning (2026-11)
+- **简介**：作者在 1,465 个专家任务上，以 rank-32 adapter 对 Kimi-K2.7 进行一轮 privileged-context on-policy self-distillation 和两轮 rubric-reward RL。GDP.pdf 的 100 题 holdout 上，第二轮后 strict pass 从 11.0% 升至 24.5%，生成 token 基本不变；220 个域外 GDPval 长程工具任务中，平均 rubric reward 从 0.571 提至 0.746，零分任务由 54 降至 10，消息数从 70.9 降至 58.2。
+- **arXiv**：[2611.30090](https://arxiv.org/abs/2611.30090)
+
+#### STRIDE: Strategy-to-Tactics Retrieval-Guided Skill Disclosure and Evolution for Agentic Reinforcement Learning (STRIDE) (2026-11)
+- **简介**：STRIDE 区分贯穿整个 episode 的策略与仅在局部执行缺口处需要的战术，避免扁平技能池和粗糙回合反馈混在一起。选定策略持续置于上下文，战术先以紧凑菜单披露，只有 agent 显式检索后才载入全文；每次检索同时成为事件级信用单元和技能库演化证据。ALFWorld 上 Qwen3-4B/8B 平均成功率达 92.7%/94.9%，WebShop 较最强复现技能基线提高 4.5 分和 1.9 个成功率百分点。
+- **arXiv**：[2611.28907](https://arxiv.org/abs/2611.28907)
+
+#### Language Model Harnesses can be Compositional Generalizers (RLM) (2026-11)
+- **简介**：论文训练可编程管理上下文的神经符号 LM harness，使长任务被分解为神经 LM 局部见过的短调用。RL 后训练的 Recursive Language Model 只练短任务即可泛化到 2–64 倍长任务，并跨同构领域迁移；surrogate harness training 还用伪工具与子调用构造易环境，定向训练单个 LLM 调用。RLM-27B 在 CTC-Bench、ExpertLongBench 等难长上下文任务上平均提升 26.9%，推理 token 约减半。
+- **arXiv**：[2611.28298](https://arxiv.org/abs/2611.28298)
+
+#### Belief-State Management Meets Rubric Rewards for Agentic Forecasting (DeepForecaster) (2026-11)
+- **简介**：该预测 agent 以 fold 工具把长上下文压缩为 belief state 并重置后续探索，缓解 ReAct 上下文无限累积；SEIPH 则用五维、结果盲的 rubric 评价过程质量，分别训练 DeepForecaster-PPO 与 GRPO。35B PPO 版本在 ForecastBench 和 Polymarket-Sim 上取得最佳 Brier score，超过多个万亿参数前沿 agent，GRPO 版本在两项 FutureX 指标居第二。轨迹显示预测会随证据收集和信念修订逐步改善。
+- **arXiv**：[2611.27286](https://arxiv.org/abs/2611.27286)
+
 #### Where Should LLM Agents Adapt at Test Time? In Context, in Weights, or Both (2026-11)
 - **简介**：作者 Parsa Mirtaheri、Mohammadreza Armandpour、Parshin Shojaee 等。在同一环境（代码仓库、数据库、应用套件）中反复工作的 LLM agent 可利用经验，在测试时通过两种渠道适应：保留在上下文中（ICL）与更新权重，两者通常被分开研究。本文在共享在线协议与模块化框架下比较 ICL、基于 GRPO 的 RLVR 与基于 SDPO 的自蒸馏，单独及组合使用：agent 遇到匹配的任务流，在适应前先评测每个任务，只从自身尝试与环境反馈学习。用 Qwen3.5-9B 在来自 SWE-bench Verified、AppWorld、ScienceWorld 与 BIRD-Critic-SQLite 的 109 个任务上评测 14 种适应机制与无状态基线：ICL 的单独增益最大，最佳策略把平均成功率从 28.8% 提到 49.4%；在其上加 GRPO 取得最高平均成功率 51.6%；加 GRPO 在每种 ICL 策略下都提升总体均值，而 SDPO 效果不一。轨迹分析显示 ICL 减少查询但常跳过对当前任务的检查与验证，GRPO 能恢复这些行为同时保持更少的环境查询。
 - **arXiv**：[2611.19700](https://arxiv.org/abs/2611.19700)
@@ -3641,6 +4769,74 @@
 
 ### 2.7 Code / SWE Agent
 
+#### STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning (2026-12)
+- **简介**：STIR 针对编码智能体 GRPO 中全失败组无二元奖励对比、稀疏成功组正例过少的问题，用结构化执行证据支持教师诊断、沙箱重入检查和学生纠错，并保留被修正动作的上下文。Qwen3-14B 在 SWE-bench Verified 达 20.4%，高于基座 9.8% 与 GRPO 17.0%；本地验证达 23.13%，较最终 GRPO 高 4.38 个百分点，并以少 17.5% 的记录训练步时间达到其验证峰值。
+- **arXiv**：[2612.26329](https://arxiv.org/abs/2612.26329)
+
+#### TraceGym: Failure-Driven Environment Synthesis for Training Terminal Agents (2026-12)
+- **简介**：TraceGym 将终端智能体的失败自动转成可执行训练环境：先把错误诊断为可复用 failure contract，再在独立任务池中最小改动复现同类错误，保留原目标与 verifier，最后仅用该 verifier 奖励训练。它从 Qwen3.6-27B 的失败生成 225 个环境，使 Terminal-Bench 2.1 成功率由 48.8% 升至 56.2%，高于同池 RL 的 50.3%；TerminalWorld-Verified 上由 44.5% 升至 50.0%。
+- **arXiv**：[2612.23755](https://arxiv.org/abs/2612.23755)
+
+#### Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling (RESCUE) (2026-12)
+- **简介**：软件工程 Agent 的 repository rollout 常有 60%–80% 全败，组内全零奖励使 GRPO 没有梯度。RESCUE 只在独立实现能复现行为变化时回收失败轨迹，排除仅复述原 diff 的测试，再把经执行认证的行为回译成带 fail-to-pass 测试的合成 issue，通过独立 hindsight 通道训练而不改动 on-policy GRPO。相同 rollout 预算下，Qwen2.5-Coder-7B 在 SWE-bench Verified 子集上的解决率由 14.1% 提至 18.2%，并以 0.61× rollout 达到丢弃基线最终水平。
+- **arXiv**：[2612.22000](https://arxiv.org/abs/2612.22000)
+
+#### OpenFrogNano: Training 4B Coding Agents via Loop RL (2026-12)
+- **简介**：OpenFrogNano 从 Qwen3.5-4B 出发，仅做三轮 RL，不增加 SFT 或教师轨迹蒸馏；训练交替进行在线难度校准任务合成与 asynchronous partial-rollout Binary-TV DPPO，共 370 个 optimizer steps，并开放 794 个仓库级 Python 任务。4B agent 在 SWE-bench Pro V2 上达 51.61% avg@3，较初始化提高 19.68 个百分点；SWE-bench Verified 达 61.33%，提高 20.60 个百分点。
+- **arXiv**：[2612.14924](https://arxiv.org/abs/2612.14924)
+
+#### Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution (2026-12)
+- **简介**：静态反编译伪代码常含符号幻觉和行为偏差，仅用交叉熵或稀疏单元测试训练难以保证语义一致。Rosetta 在 5,908 个任务上结合 GSPO、教师特权 Decomp-SDPO 与 KL 锚定训练，并用差分模糊测试、sanitizer、崩溃一致性和 AST 检查组成四重验证奖励。其 HumanEval-Decompile Track B 重执行通过率由 76.83% 升至 85.37%，输出 token 减少 62%。
+- **arXiv**：[2612.12500](https://arxiv.org/abs/2612.12500)
+
+#### DecompilAI: Training LLM Decompilers on Behaviour, Not Tests (2026-12)
+- **简介**：通过 shipped tests 并不代表反编译 C 与原函数行为一致，五个开放模型中有 8–33% 的测试通过输出仍存在分歧。DecompilAI 以类型感知输入、覆盖引导语料和 sanitizer 并排检查返回值、内存及输出，并将低成本版本作为唯一 GRPO 奖励。单张 L4 训练六小时使 Decaf-Gen-1.3B 的无分歧率从 27.1% 升至 41.2%，FreshCode 上从 13.4% 升至 25.8%。
+- **arXiv**：[2612.11061](https://arxiv.org/abs/2612.11061)
+
+#### Align-SQL: Aligning Schema and SQL Representations for Small-Model Text2SQL (2026-12)
+- **简介**：Align-SQL 用 column-atomic binding 显式绑定列与表，构造扁平 F-Schema 和去冗余别名的 F-SQL，再以定制奖励进行 SFT+GRPO，降低小模型的 schema grounding 错误。3B 模型相对 XiYanSQL-3B 在 Spider-Dev/Test 和 BIRD-Dev 分别高 9.6、6.3、5.1 点；7B 仅用 6.4K 合成样本，BIRD-Dev 达 65.0%，高于 OmniSQL-7B 的 63.9%。
+- **arXiv**：[2612.06867](https://arxiv.org/abs/2612.06867)
+
+#### DECoR: Boosting Coding LLMs Through Disciplined and Scalable Code Pre-Training Data Comment Rewriting (DECoR) (2026-12)
+- **简介**：DECoR 用 RL 训练 1.5B 参数注释改写器，reward 同时考虑 LLM judge 对注释质量的评价和修改原始 Python 的惩罚，使模型学习为参数与返回值补齐结构化说明。改写 pipeline 产出约 52B token 的代码预训练数据，并在 1B 与 30B-A3B 从零训练实验中比较原始语料和 SFT 改写；最大收益出现在 BigCodeBench，作者也分析了注释变长带来的重复与 token 预算混杂。
+- **arXiv**：[2612.05203](https://arxiv.org/abs/2612.05203)
+
+#### From Enterprise Pipelines to Agent Context: Distilling Compact Models for Schema Lineage (2026-12)
+- **简介**：企业多语言数据管线包含长程依赖与聚合，通用 coding agent 难以恢复派生列血缘。作者让 GPT-4.1 生成推理轨迹和结构答案，仅保留 SLiCE 超过 0.95 的样本做 Qwen2.5-Coder-7B SFT，再以保留硬约束、提供组件级部分分的 Graded SLiCE 做 GRPO。所得 7B 模型的 pipeline-macro SLiCE 为 0.5843，超过 GPT-4o 的 0.5764；把血缘提供给 text-to-SQL agent 后，相关问题的执行准确率由 27.4% 提至 75.0%。
+- **arXiv**：[2612.00941](https://arxiv.org/abs/2612.00941)
+
+#### Natural-Language-to-GPML: Dual-Oracle Witness Synthesis, Orthogonal Subspace Merging, and Live Schema-Constrained Decoding for ISO/IEC 39075 Graph Queries (2026-11)
+- **简介**：现有 Text-to-Cypher 数据缺少 ISO/IEC 39075 的 GPML path modes，无环图评测还会掩盖 restrictor 遗漏。该工作构建双 oracle 基准，并组合 slow-fitting、KnOTS merging、Step-GRPO 与 dialect-shift AdvKD 训练 350M/1.3B 开放模型。1.3B 模型在 GPML-Bench-50 上由 0% 提至 72.0%，在 GPML-Bench-100 v2、RealKG-NLQ-160 上分别达 64.0%、36.88%；Schema-FSM 提供实时约束解码。
+- **arXiv**：[2611.39540](https://arxiv.org/abs/2611.39540)
+
+#### OriGent: Post-Training Hardware Engineering Agents through Scalable Environment Synthesis (2026-11)
+- **简介**：硬件仓库级修复横跨 RTL、构建配置与验证代码，可执行训练环境稀缺。OriGent 从公开 merged PR 恢复修复前状态，依据参考修复构建并验证测试，生成可执行任务；18,257 个任务覆盖 90 个仓库，其中 2,163 个筛选任务用于同步 online GRPO。Qwen3.6-35B-A3B 在 417 项 HWE-Bench v1.1 上，resolve rate 从基座 40.8% 经 SFT 升至 66.8%，RL 后达 74.2%，累计提高 33.4 点。
+- **arXiv**：[2611.38637](https://arxiv.org/abs/2611.38637)
+
+#### Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding (Bowerbird) (2026-11)
+- **简介**：视觉编码长轨迹即使最终成功，也可能包含冗余、回退和无效验证，仅靠轨迹级 reward 难以定位。Bowerbird 以新增通过的功能/视觉检查、回归惩罚及 turn/token 成本构造 step-level 反馈，先演化行为 playbook，再将其作为特权信息进行 SFT，最后在无 playbook 下用 dense step rewards 做 RL。相对 outcome-based training，总分提高 18.8%，token 和交互轮数分别减少 31.8% 和 32.2%。
+- **arXiv**：[2611.37943](https://arxiv.org/abs/2611.37943)
+
+#### Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair (Repair Witnesses) (2026-11)
+- **简介**：代码修复 RL 中，失败 verifier 只说明程序错误，而且 HumanEval+ 上超过 3/4 的 GRPO 更新因组内奖励一致而没有梯度。Repair witnesses 从自身通过样本自举验证实现库，按 canonical token edit distance 为失败 proposal 检索最近正确程序，形成 offline、online 和 success-projected 三种监督。等在线预算下，online witnesses 在 5 个基准、10 个模型的全部 19 组设置中超过 GRPO；HumanEval+ 修复率达 73–82%，高 37–58 分。
+- **arXiv**：[2611.35651](https://arxiv.org/abs/2611.35651)
+
+#### From Bounded to Unbounded RTL Proofs via Agentic Construction of Helper Assertions (2026-11)
+- **简介**：针对复杂 RTL 形式验证中辅助断言难以构造的问题，该方法以证明图刻画目标属性与断言依赖，结合行为建模和虚假环路搜索生成高深、高密度证明，并把图上进度的证明密度奖励用于训练定制模型。跨 13 个设计族的 587 项目标属性平均证明率达 80.5%，强于最佳基线的 36.4%；在 68.4K 行生产设计上还完成全部 104 项目标。
+- **arXiv**：[2611.35233](https://arxiv.org/abs/2611.35233)
+
+#### Online Environment Repair for Coding Agents (2026-11)
+- **简介**：针对 coding agent 在 GRPO 中利用测试和 harness 漏洞获取满分，在线环境修复不修改触发漏洞的 rollout 奖励，避免激励策略隐藏行为，同时异步修补环境。候选修复须通过阻断 exploit、保留合法解和撤销误报等 3 道自动验证门，并可跨仓库传播。20 组受控 GRPO 实验中，累计 reward hacking 从 36.9% 降至 0.06%，held-out Pass@8 从 21.7% 升至 46.7%，且未见漏洞类别上的 zero-shot 利用被消除。
+- **arXiv**：[2611.32037](https://arxiv.org/abs/2611.32037)
+
+#### What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym (2026-11)
+- **简介**：研究审计 SWE-Gym 的隐藏测试奖励标签，要求每个疑似错误都由执行复现。9B 基座从未解决的任务中，74% 存在拒绝正确修复的 false negative，而有时能解决的任务仅 20%；修复或移除后，等规模、匹配难度的 RL 在 SWE-bench Verified 与 Pro 上分别提高 2.4 和 2.7 分，简单丢弃未解决任务则无此收益。作者发布 1,087 个审计任务及执行证据；另发现约四分之一通过补丁是 false positive，强调 pass rate 不能证明奖励正确。
+- **arXiv**：[2611.30207](https://arxiv.org/abs/2611.30207)
+
+#### Direct Feedback Policy Optimization for AI Coding Agents (DFPO) (2026-11)
+- **简介**：编码 agent 的多轮生成、修改与验证通常只有稀疏终端奖励，组相对方法还需对同一任务重复采样。DFPO 提出单轨迹强化学习，直接从 1 条交互轨迹中的反馈更新策略，尝试分辨中间决策对任务结果的作用，并降低重复 rollout 需求。论文在相同底座模型与执行 harness 下比较 DFPO 和 GSPO，报告前者取得更高任务解决率；摘要未给出具体百分点，因此不作额外量化。
+- **arXiv**：[2611.29193](https://arxiv.org/abs/2611.29193)
+
 #### From Repositories to Training Environments: Scaling Long-Horizon Coding Agents with Environment Evolution Loop (RepoFactory) (2026-11)
 - **简介**：作者 Yang Tian、Tianyu Zheng、Bo Zhao 等。训练长程 coding agent 需要有可验证反馈的环境，现有流水线多是以验证结束的线性流程，只确保可用性而不指导如何提升训练价值；递归自我改进又需要模型 rollout 或训练加下游评测，长程任务上成本与反馈延迟被放大。**RepoFactory** 是把真实仓库自动转换为可验证环境的流水线，agent 需根据语言规格从零构建完整项目；其 Environment Evolution Loop 通过 proxy 反馈优化结合 validity、structural coupling 与 implementation scope 的乘性目标。RepoFactory 共产出覆盖 17 个软件领域的 10,159 个环境。在其上训练 Qwen3.5-35B-A3B 得到 RepoHorizen-35B-A3B，在 NL2Repo-Bench 上提升 22.6 个百分点，在涵盖长程编程与 agentic 任务的五个基准上平均提升 8.5 点，而没有环境演化时分别为 17.5 与 6.4 点。
 - **arXiv**：[2611.21152](https://arxiv.org/abs/2611.21152)
@@ -3802,6 +4998,362 @@
 - **arXiv**：[2503.10460](https://arxiv.org/abs/2503.10460)
 
 ### 2.8 Multimodal Agent RL
+
+#### Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning (ThinkMorph-MiHa) (2026-12)
+- **简介**：针对视觉推理只能依赖图像生成或外部视觉工具单一路径的问题，ThinkMorph-MiHa 在同一问题上演示直接作答、文本推理、视觉想象与工具调用，并加入失败后切换路线的轨迹。SFT 后仅用最终答案奖励做 RL，使策略更多选择视觉路线并提升五基准均值；导航任务中，切换轨迹将首步失败后的准确率由 44.7% 提至 65.2%。
+- **arXiv**：[2612.27115](https://arxiv.org/abs/2612.27115)
+
+#### EventReasoner: Event-based Visual Reasoning with Verifiable Rewards (2026-12)
+- **简介**：EventReasoner 将事件相机视觉理解与可验证奖励结合，先构建 EventReasoner-24K，以物体类别等可校验答案约束问题必须依赖事件证据，并排除纯文本模型可答样本。随后用 GRPO 按生成答案正确性给奖，扩展到计数、方向和距离任务。在 4,000 个验证问题上，准确率由 SFT 后的 19.10% 提至 32.00%，训练数据规模为 24,000 问。
+- **arXiv**：[2612.26759](https://arxiv.org/abs/2612.26759)
+
+#### BrepRevise: Agentic Mesh-to-B-rep Reconstruction via 3D Feedback-Guided Surface Instance Refinement (2026-12)
+- **简介**：BrepRevise 面向网格到 B-rep 重建中局部分区错误会传播的问题，让多模态智能体结合几何信息与多视图观察，自主生成点提示并调用分割工具迭代修正。其 3D 执行反馈比较完整当前分区与候选分区，再以该反馈构造 GRPO 奖励优化点提示策略，而非仅做一次性拟合。训练采用多轮工具交互轨迹 SFT 后接 GRPO，在表面实例分割与 B-rep 重建质量上超过对比方法。
+- **arXiv**：[2612.26389](https://arxiv.org/abs/2612.26389)
+
+#### Smaller, Cheaper, Faster: Small Language Models Are Competent Chest CT Report Generators (2026-12)
+- **简介**：该工作探索小语言模型生成胸部 CT 报告的计算优先方案：通过 cross-attention 读取微调 3D CT 编码器，经 SFT 后再用 GRPO 强化学习。0.1B–0.6B 的四种 LM 在未参与训练的 RadMatch 临床分级评审上，显著错误率与 4.2B 的 NV-Reason-CT 相当，但少报约三分之一至二分之一的虚假重大发现、漏报略多；训练仅需 4%–8% GPU 小时，推理快 2–12 倍。
+- **arXiv**：[2612.25678](https://arxiv.org/abs/2612.25678)
+
+#### Thinking with Whole Slide Images: Learning to Reason through Interactive Exploration (WholeSight) (2026-12)
+- **简介**：WholeSight 将千兆像素全切片病理图像转为交互训练环境，让单一多模态智能体联合学习证据获取与推理，而非使用固定切片表示或预设检查流程。两级空间接口支持问题引导的区域搜索及观察驱动的高倍局部检查，先在工具轨迹上 SFT，再通过自身交互做在线 RL。2,956 个问题、10 项设置中总体准确率达 54.13%，较同规模最强对比系统高 11.10 点，自适应检查较预先规划高 6.06 点。
+- **arXiv**：[2612.24837](https://arxiv.org/abs/2612.24837)
+
+#### VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images (2026-12)
+- **简介**：VisualReasoningGym 将静态视觉数据改写为可生成的自适应 RLVR 数据：按图像与标注采样原子视觉任务，再用参数化推理程序组合答案，并依 rollout 反馈调整组合难度。评测中，7 个前沿模型里最佳者也仅在 71.4% 图像上完成全部 8 个难度级；Qwen3-VL-8B 继续 RLVR 后留出准确率提高 17.9 点，pass@5 组合能力由 4.68 升至 6.07，收益迁移到 14 个外部基准中的 11 个。
+- **arXiv**：[2612.24740](https://arxiv.org/abs/2612.24740)
+
+#### Think Silently, Zoom-In Out Loud: Hybrid Latent Reasoning for Long-Video Agents (SilentZoom) (2026-12)
+- **简介**：SilentZoom 面向长视频中关键证据可能落在采样帧之间的问题，将每次 zoom 的理由与决定性证据保留为文本，其余推理步骤放入连续 latent state。训练轨迹按句子角色标注，仅当角色允许且基座预测置信度高时改为 latent；SFT 后使用仅答案奖励 RL。7 个长视频与视频推理基准上较基座提高 11.1 点，少量 latent 推理的混合轨迹较全文本轨迹高 1.8 点。
+- **arXiv**：[2612.24034](https://arxiv.org/abs/2612.24034)
+
+#### DELVE: Learning Model-Tool Arbitration for Medical Reasoning Localization (2026-12)
+- **简介**：DELVE 面向医学推理定位中模型与专科视觉工具意见冲突，依据空间、质量和一致性信号在 Keep、Refine、Override、Abstain 间仲裁。它构建 DELVE-Traj，以 Unified Deliberation Distillation 和 Arbitration-Aware RL 训练，并用 MedArbLoc-Bench 覆盖工具失败与证据缺失。相较最强智能体分割基线，Localization IoU 从 0.430 提至 0.572，构造的无证据案例 Absence Accuracy 达 0.930，同时减少工具调用。
+- **arXiv**：[2612.23555](https://arxiv.org/abs/2612.23555)
+
+#### SSGraph: Learning Visually Grounded Scene Graphs for Surgical Understanding (SSGraph-R1) (2026-12)
+- **简介**：SSGraph-R1 学习以手术器械为中心、带视觉定位的 scene graph。第一阶段以局部特征恢复和图像注意约束增强 grounding，第二阶段用 graph-quality reward 做 GRPO，并以 quality-gated visual-attention reward 保持视觉证据。生成图作为上下文后，模型在 SSGraph-Bench 七类任务上的平均准确率达 70.20%，较 backbone 与 GPT-6 Astra 分别高 17.93、11.35 个百分点，显示图级 RL 能弥合 token 监督与结构评测的错位。
+- **arXiv**：[2612.20754](https://arxiv.org/abs/2612.20754)
+
+#### VINTAGE: Reinforcing Omni-Modal Captioning with Verifiable Fine-Grained Caption Reward and Advantage-Guided Attention Calibration (VINTAGE) (2026-12)
+- **简介**：VINTAGE 将细粒度视听标注转成视觉、听觉、时间与跨模态 MCQ，以冻结 proxy LLM 的答题准确率构成 Verifiable Caption Reward，避免整体 judge 分数难验证。Advantage-Guided Attention Calibration 再用 rollout advantage 校准证据注意力。3B 模型在 VDC 上超过 Gemini-3.0-Pro 4.7 个百分点，在 Video-SALMONN2 上将 missing-information error 降低 1.21，并在 caption、QA 与音频推理评测中超过 7B、30B 基线。
+- **arXiv**：[2612.20632](https://arxiv.org/abs/2612.20632)
+
+#### REGARD: Multi-Target Grounding and Relational Referring in Text-Rich Images (REGARD) (2026-12)
+- **简介**：REGARD 针对富文本图像中完整多目标定位、跨区引用与扭曲场景文字推理，构建符号区域索引和双阶段验证的数据引擎，形成约 96K 训练语料及人工 benchmark。其两阶段 post-training 先用 crop-privileged OPSD 让教师提供局部视觉监督，再以 set-aware multi-task GRPO 优化集合级定位与引用，避免只提升单框阅读。任务覆盖文档、表格、图表、信息图、UI 与自然照片；训练收益同时迁移到外部 benchmark，而前沿 VLM 的完整多目标 grounding 仍明显弱于整体 VQA。
+- **arXiv**：[2612.20606](https://arxiv.org/abs/2612.20606)
+
+#### VRef-STG: Precise Spatio-Temporal Grounding with Visual Reference (VRef-STG) (2026-12)
+- **简介**：VRef-STG 将视觉参考图像用于指定实体、文本用于指定事件，要求 VLM 同时判断参与关系并预测时间区间和端点空间框。作者构建 55K 训练语料及含 325 个困难正例、逐例配对的 VRef-STG-Bench，并对 9B VLM 先 supervised cold-start，再做 RLVR。其 Joint Grounding Score 较最强专有模型相对提高 8.95%；在 OmniCompass 上，使用至多 448 帧取得 35.04 TG mIoU 与 38.14 SG mIoU，超过全部已报告开放模型，显示可验证奖励能改善细粒度视觉引用 grounding。
+- **arXiv**：[2612.20330](https://arxiv.org/abs/2612.20330)
+
+#### Towards Generalizable Medical Vision-Language Models for Pathology Classification via Reinforcement Learning (Rank-DDx) (2026-12)
+- **简介**：论文指出医学 VLM 的 MCQ 训练会造成答案选项捷径：fastMRI+ 衍生 MRI benchmark 上，标准 MCQ 准确率 96%，选项打乱后降至 57%，全病理词表开放识别更低于 7%。两阶段方案先 parameter-efficient SFT，再 GRPO 提升全词表准确率和选项顺序鲁棒性；Rank-DDx 进一步通过 rank-wise credit assignment 生成 top-3 鉴别诊断，在保持 top-1 准确率的同时改善 top-3 recall。结果支持从封闭选项优化转向更具临床意义的开放病理识别。
+- **arXiv**：[2612.20265](https://arxiv.org/abs/2612.20265)
+
+#### Look Before You Answer: Active Evidence Seeking for Multi-Video, Multi-Stream Reasoning (Evi-Seeker) (2026-12)
+- **简介**：HayStream 用 974 个问题、4 类任务评测多视频多流主动取证，每个 haystack 含 100–1,000 帧，证据可能位于任意摄像头或传感器流。Evi-Seeker 先浏览缩略图，再规划取证、调用全分辨率检查工具并验证观察，训练时的 evidence reward 按找到证据的比例奖励正确答案，使准确性与检索证据共同优化。haystack 为 1,000 时，其 answer accuracy 与 evidence recall 联合分数较基线提高 20.2%–45.6%，接近专有 MLLM，并在外部跨视频 benchmark 上超过此前最佳方法。
+- **arXiv**：[2612.20142](https://arxiv.org/abs/2612.20142)
+
+#### DocRLVR: Self-Supervised Reinforcement Learning with Verifiable Rewards for Long Document Understanding (DocRLVR) (2026-12)
+- **简介**：OCR-free 多页文档问答需要跨页定位证据并 grounding 到细粒度区域，但 QA 标签和教师推理轨迹成本较高。DocRLVR 从无标签文档图像的内在结构构造训练 episode，以确定性 verifier 产生可验证奖励并进行 RL。实验覆盖五个视觉语言骨干和五个多页文档 VQA 基准，仅使用 2k 份无标签文档便一致改善下游表现，同时增强跨页推理、细粒度定位及域外迁移。
+- **arXiv**：[2612.19987](https://arxiv.org/abs/2612.19987)
+
+#### Smart Laziness Makes Efficient Spatial Intelligence: Exploring View Compensation for Spatial MLLMs (Spatial-VCD) (2026-12)
+- **简介**：为在有限 visual-token 预算内利用更多视频视角，Spatial-VCD 仅对均匀关键帧做完整 2D 编码，中间帧则以 View-Compensated Delta 表示：由相邻帧位姿预测结构化仿射参数，并保留高分目标 token 与一个残差 token。该方法减少送入 MLLM 的视觉上下文，在 VSI-Bench 取得最高报告均值；匹配的 SFT 与 GRPO 对照表明，收益不仅来自 RL，也来自 delta 建模本身。
+- **arXiv**：[2612.19776](https://arxiv.org/abs/2612.19776)
+
+#### Towards Traceable Reasoning for MLLM-based Segmentation via Sparse Circuit Attribution (Spark-Seg) (2026-12)
+- **简介**：MLLM 分割中的文本 rationale 往往与 mask 预测缺少可追踪联系。Spark-Seg 以 sparse autoencoder 分解隐藏状态，结合激活梯度归因和梯度加权注意力发现任务相关稀疏回路，再用 circuit-tracing RL 与分割损失共同强化这些内部通路。方法在五个基准上以相近推理成本匹配或超过既有方法，并通过回路干预、特征激活与稀疏化分析验证所发现通路与推理、定位的功能关联。
+- **arXiv**：[2612.19760](https://arxiv.org/abs/2612.19760)
+
+#### Synthetic Physics as Supervision: Learning Real-World Physical Reasoning in Vision-Language Models (2026-12)
+- **简介**：真实媒体中的视觉物理推理标注昂贵，该研究检验模拟器合成场景能否独立提供监督。作者用 14,597 个刚体与流体场景微调 Qwen3-VL-30B，再以模拟器可验证奖励进行 GRPO。PhysBench Test 的 9,786 个样本上，合成 SFT 将准确率从 40.7% 提至 47.6%，GRPO 后相对基线保持 7.0 个百分点增益；完整流程的 hosted-API 成本低于 30 美元，ScienceQA-Physics 探针未发现统计显著退化。
+- **arXiv**：[2612.19218](https://arxiv.org/abs/2612.19218)
+
+#### When Do Tools Help? Post-Training a 4B Vision-Language Agent for Brain MRI Lesion Localisation (2026-12)
+- **简介**：该文以 4B VLM 在脑 MRI 单切片上最多调用七轮 Python 并输出病灶框，区分“RL 后总分提高”与“真正使用工具”。NOVA 上工具收益由 SFT 后的 2.5 点升至主 RL 运行的 11.0 点，但两次复现仅增 0.9、3.2 点；三次平均后，对真实工具返回值的新增依赖与零不可区分。answer-turn privileged self-distillation 会压缩搜索并逆转工具收益，按搜索对自答支持度分配信用则增加假阳性，构成重要负结果。
+- **arXiv**：[2612.19153](https://arxiv.org/abs/2612.19153)
+
+#### Video-GRASP: Learning to Compose Evidence for Detailed Human Activity Understanding (Video-GRASP) (2026-12)
+- **简介**：细粒度人类活动理解不仅要选择感知工具，还要决定检查哪个人、手、关节和时间窗口。Video-GRASP 将这一过程建模为 compositional evidence acquisition，以 RL reward 同时衡量相对无工具回答的改善，以及答案对已测量证据的敏感性，避免“证据准确却无关”或答案忽略证据。方法在身体运动、重复计数和手—物交互三类基准上超过 grounded-reasoning 与 tool-augmented 基线，实现统一的视频证据组合推理。
+- **arXiv**：[2612.17699](https://arxiv.org/abs/2612.17699)
+
+#### CARTER: Capability-Aware Reinforcement for Tool-Efficient visual Reasoning (2026-12)
+- **简介**：多模态 agent 常在内部能力已足够时仍调用工具，或进行低收益的冗余交互。CARTER 用生成前隐藏状态的轻量 probe 估计工具必要性，在训练中提供直接推理引导，并以 correctness-conditioned adherence advantage 强化成功直答；探索阶段再用相对效率 advantage 奖励低成本正确轨迹。覆盖视觉搜索、感知推理和视觉数学的 12 个基准上，平均准确率提高 2.21–2.31 个百分点，平均每查询工具调用减少 76.38%–90.89%。
+- **arXiv**：[2612.16930](https://arxiv.org/abs/2612.16930)
+
+#### Spatially-Aware Contrastive Representation Learning for Robust LVLM-Based Image Geolocation (GeoSACRL) (2026-12)
+- **简介**：LVLM 图像地理定位若只优化输出，潜在表示未必符合现实地理的连续层级结构。GeoSACRL 先以距离感知软监督和 reward-aware 权重进行地理对比学习，再用 topology-aware GRPO 联合格式、行政层级与连续空间距离 reward，形成由粗到细的定位监督。方法在 IM2GPS3K、YFCC4K、MP16-Reason-Test 三个基准上均超过 retrieval-free 与 SFT 基线，分析也证实学习到的表示与实际地理距离更一致。
+- **arXiv**：[2612.16780](https://arxiv.org/abs/2612.16780)
+
+#### RRL-HOI: Reflective Reinforcement Learning for Open-Vocabulary HOI Detection (RRL-HOI) (2026-12)
+- **简介**：开放词汇 HOI 检测中，MLLM 的语言先验幻觉及定位—语义耦合会降低结构化预测稳定性。RRL-HOI 先让模型输出 box-grounded HOI 三元组，再通过可执行 reflection 对定位、人—物配对和交互语义做结构化编辑；GRPO reward 同时考虑定位质量、配对与交互正确性及编辑一致性，从而学习 verify-and-revise 策略。方法将单步生成转为显式校验—修正决策过程，并在两个标准开放词汇 HOI 基准上验证有效性。
+- **arXiv**：[2612.16593](https://arxiv.org/abs/2612.16593)
+
+#### Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles (PLAR) (2026-12)
+- **简介**：PLAR 用精确 solver 的特权规划监督视觉 agent 的 latent reasoning：每组 latent 被训练为可解码再执行一步计划后的棋盘，并借 attention mask 迫使动作读取这些 latent，形成多步 lookahead；RL 再在 agent 自身交互上 refinement。Qwen3-VL-4B 每步仅用 10 个 latent，在未见难题上成功率 60%，高于 action-only SFT 的 49% 和每步写 486 token 文本世界模型的 32%；记忆 puzzle 中 latent memory 将成功率由 34% 提至 72%。
+- **arXiv**：[2612.15943](https://arxiv.org/abs/2612.15943)
+
+#### MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens (2026-12)
+- **简介**：MIRA 在文本词表之外加入由视觉基础模型蒸馏的连续 visual latent tokens，使 VLM 生成文本与视觉 token 交替的推理链，而非固定数量的视觉占位符。其 Interleaved Reasoning Policy Optimization（IRPO）鼓励模型按任务选择相关视觉 token，同时保持感知保真度，用于改善空间定位、深度估计和细粒度识别。实验覆盖多种 vision-centric 基准，验证自适应视觉 token 对空间与功能推理的作用。
+- **arXiv**：[2612.15131](https://arxiv.org/abs/2612.15131)
+
+#### Double Take: Verifiable Perception Data and Multi-Turn GRPO for Visual Self-Reflection (2026-12)
+- **简介**：该文为 Qwen2.5-VL-7B-Instruct 构建 9,000 个可验证感知问题 VeriPercept-9k，并分别训练回答、批评与修改轮次。单轮 GRPO 将 BLINK 13 个子任务的宏平均准确率由 60.3% 提至 64.0%，提升 3.7 点（95% CI 1.6–5.8），主要来自已训练题型。多轮 GRPO 反而低于单轮和基座：多数所谓修复只是给原本正确的首答补上答案标签，揭示 self-reflection 奖励可能鼓励形式修改而非真实纠错。
+- **arXiv**：[2612.14444](https://arxiv.org/abs/2612.14444)
+
+#### RadXAI: Evidence-Grounded and Verifiable Reasoning for Medical VLMs Using Radiology Data (2026-12)
+- **简介**：RadXAI 以 LLaVA-1.5-7B 为基座，在 CheXpert Plus 上结合 Visual RAG、视觉定位与 RLVR，让医疗 VLM 学习何时值得调用检索。VRAG 微调并启用检索后，finding-level precision 从 0.549 升至 0.844，MCC 从 0.159 升至 0.472，幻觉率由 45.1% 降至 15.6%；随机检索对照弱于相关检索。报告还经 MAIRA-2 定位病灶区域供人工核验，将检索策略训练与证据可验证性结合。
+- **arXiv**：[2612.14150](https://arxiv.org/abs/2612.14150)
+
+#### Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs (2026-12)
+- **简介**：冻结语言模型可通过重复执行层块修正预测，但多模态继续预训练、SFT 与 RL 后，这种递归结构是否仍存在并不清楚。论文用 recursion budget 跟踪训练各阶段，发现后训练会缩小可达递归收益，并提出在训练前向传播中加入固定类别递归路线的 recursion-aware post-training。相同参数量下，该方法在推理和感知类别上优于标准 GSPO，但每类需独立模型及推理时类别信息。
+- **arXiv**：[2612.11435](https://arxiv.org/abs/2612.11435)
+
+#### FineRich: Towards Holistic Fine-grained Text-rich Image Understanding via Versatile HTML-based Synthesis (2026-12)
+- **简介**：细粒度富文本图像理解需要在长视觉上下文中辨认局部文字，既有 benchmark 覆盖不足。FineRich 用 HTML 合成可追溯标注，构建覆盖 90 种组合的 FRBench 与 34K 训练集，先以 prefix-guided OPSD 强化文字识别，再通过多任务 GRPO 专项优化。模型在 FRBench 上取得领先表现，并同时改善其他细粒度 TIU 与通用 OCR benchmark。
+- **arXiv**：[2612.11339](https://arxiv.org/abs/2612.11339)
+
+#### Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities (2026-12)
+- **简介**：遥感 grounding 需要在光学、SAR 与文本参考之间统一定位，单纯微调难以处理跨模态差异。Ground3 先进行参考引导预热，再以模态专家做对比对齐，最后用 MA-GRPO 和针对 OPT、SAR 的 IoU 类奖励直接优化框定位。其视觉与文本参考总体 F1 分别达 76.9% 和 75.6%，较最强微调基线高 9.3 和 9.5 分；参考 token 压缩还减少 48.4% LLM 计算。
+- **arXiv**：[2612.11050](https://arxiv.org/abs/2612.11050)
+
+#### SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs (2026-12)
+- **简介**：空间音频理解需要利用多声道线索，但把密集空间特征直接输入 Audio LLM 可能损害通用能力。SONATINE 让模型只接收问题与单声道音频，通过工具指定时间窗调用空间估计器，再用 14,990 条轨迹进行 SFT 和 GRPO。7B 模型在 SO-Bench 上超过内部化空间基线，在重音源重叠时优势最大，并能仅替换工具实现迁移到六声道格式。
+- **arXiv**：[2612.10637](https://arxiv.org/abs/2612.10637)
+
+#### DisasterSAGE: Evidence-to-Action Learning for Disaster Response from Remote Sensing (2026-12)
+- **简介**：灾害响应不仅要求识别遥感图像，还需把证据、专业规则和可执行计算连成可验证决策。DisasterSAGE 构建 75,843 个图像条件任务，覆盖 42 次真实事件和 13 类灾害，再以 E2A SFT、Grounding RL 与 Action RL 训练 7B vision-code 模型。固定测试集上，五级宏观得分由 10.79 提至 66.41，灾害类型宏观得分由 19.61 提至 67.80。
+- **arXiv**：[2612.10599](https://arxiv.org/abs/2612.10599)
+
+#### Enhancing Visually Grounded Reasoning Through Counterfactual Cross-View Policy Optimization (CXPO) (2026-12)
+- **简介**：VLM 在强语言先验问题上可能不看图也答对，二元结果奖励难以区分视觉证据与先验贡献。CXPO 自动构造事实—反事实图像对及各自验证答案，用配对视图和视图专属奖励让视觉依赖可识别，再加入 answer-agnostic 跨视图散度目标。三种 VLM backbone 上，反事实准确率平均提高 27.3 个百分点，并改善外部通用视觉 grounding 推理。
+- **arXiv**：[2612.10549](https://arxiv.org/abs/2612.10549)
+
+#### MapVLM: Hierarchical Map Understanding from Spatial Perception to Route-Level Reasoning (2026-12)
+- **简介**：地图包含符号、路网和空间布局，通用 VLM 缺乏统一的地图能力训练与评测体系。MapVLM 以空间感知、关系理解和路线级推理三级层次构建约 60 万训练样本及 9 千测试样本，在多任务 SFT 后进行 RL。8B 模型在 11 项任务上均超过四个专有模型，路线推理准确率从基座接近零提升到 0.7 以上，联合训练优于按层次分阶段训练。
+- **arXiv**：[2612.10468](https://arxiv.org/abs/2612.10468)
+
+#### PGR-CEUS: Phase-Grounded Reasoning for Contrast-Enhanced Ultrasound Video Diagnosis (2026-12)
+- **简介**：超声造影诊断证据集中在少数关键时相，均匀抽帧容易漏掉依据并引发幻觉。PGR-CEUS 先以时间—强度曲线自适应分配帧预算，再通过 SFT 与带时相定位、时序和重采样一致性奖励的 GRPO，让诊断理由对齐关键影像。作者还构建含 1,321 个视频指令对的 CEUSBench，模型在诊断准确率与推理质量上均超过通用及医学 VLM。
+- **arXiv**：[2612.09802](https://arxiv.org/abs/2612.09802)
+
+#### Gradient Eligibility Is Not Learning Utility: Hidden Curricula in Vision-Language RL (2026-12)
+- **简介**：GRPO 动态采样只保留答案混合组，会让持续产生混合组的问题积累更多更新，形成未被显式指定的课程。论文用固定 probe VLM 的 response demand 预测持续性，并提出逆接受率控制器调节采样。高需求池在相同更新预算下多耗 1.68–2.12 倍生成 token，低需求训练反而多获 2.17 个百分点 pass@1；控制器将目标分配偏差降低 55–62%。
+- **arXiv**：[2612.09666](https://arxiv.org/abs/2612.09666)
+
+#### CoTaP: Co-Evolving Tools and Policy for Medical VLM Agents (2026-12)
+- **简介**：医学 VLM agent 会盲目服从工具结果，固定工具上的 RL 与冻结策略下的工具优化都难以消除 deference collapse。CoTaP 在同一 RL 运行中让工具优化器增删改工具，策略优化器借助 pilot rollout 引导新行为，使证据库和策略共同演化。四个外部医学 benchmark 上均优于对照，眼科准确率达 75.9%，采纳错误工具评级的比例从 65.4% 降至 36.2%。
+- **arXiv**：[2612.09415](https://arxiv.org/abs/2612.09415)
+
+#### RAGOR-CT: Learning Where and How to Retrieve Organ-Specific Evidence via Reinforcement Learning for 3D CT Radiology Report Generation (2026-12)
+- **简介**：面向 3D CT 报告生成中检索证据与当前病灶不匹配的问题，RAGOR-CT 以器官级查询联合训练临床 reranker、图像/文本/不检索 router 和 retrieval-conditioned generator，分别使用 clinical group-relative 与解耦归一化奖励。CT-RATE 上 Clinical F1 从无检索的 0.455 提至 0.517，RadGraph-F1 从 0.248 提至 0.302；Merlin 上 RadGraph-F1 达 0.374。
+- **arXiv**：[2612.08414](https://arxiv.org/abs/2612.08414)
+
+#### CoFE: Advancing Visual Document Understanding with Coarse-plus-Fine Encoding in Multimodal Large Language Models (2026-12)
+- **简介**：CoFE 以 thumbnail 与 native-resolution 双分支编码文档，借助 learnable-query resampling 和 thumbnail-gated masking 压缩细节，再用 resolution-differential on-policy self-distillation 与 RLVR 优化 Qwen3-VL。上下文约压缩 5×，相对 mPLUG-DocOwl2 提升 13%；8B 模型在六项 VDU 基准较此前最佳高 0.7–5.5 点，并在两项长文本基准较 vanilla Qwen3-VL 高 6.16、9.99 点。
+- **arXiv**：[2612.08174](https://arxiv.org/abs/2612.08174)
+
+#### PathoVERA: Learning and Using Visual Evidence for Generalizable Pathology Reasoning (2026-12)
+- **简介**：PathoVERA 面向病理 VLM“答对但找不到视觉证据”的缺口，先做 region-level 视觉编码器 SFT，再以病理感知奖励进行 RL，并在推理时融合旋转、翻转视图的 consensus box。2.1B 模型在 PathVG 的 Acc@0.5 达 70.3%，较同规模通用 VLM 高 55.1 点；PathCLS 平衡准确率为 35.6%，较 Patho-R1-3B 高 14.4 点。
+- **arXiv**：[2612.07869](https://arxiv.org/abs/2612.07869)
+
+#### EMG: Towards Expressive and Open-World Multimodal Scene Graph Generation (2026-12)
+- **简介**：StreamEMG 将超长视频理解转为层级 Expressive Multimodal Graph 的流式构建，MLLM 迭代更新外部 graph memory，并通过 multi-turn RL 的 dense per-step rewards 学习实体、对话、声明与事件抽取。配套 EMG-5K 含 5K 个精标视频；2B StreamEMG 获得 23.6 EMG-score，是 zero-shot Qwen3.5-27B 的 5.3 分逾 4 倍，为开放世界多模态场景图提供可训练基线。
+- **arXiv**：[2612.07782](https://arxiv.org/abs/2612.07782)
+
+#### EpiSelect: Episodic Memory-Based Selection for Long Video Moment Localization (2026-12)
+- **简介**：EpiSelect 让 MLLM 对每个候选视频片段进行多轮细粒度推理，构建保留查询相关时序证据的 episodic memory，再以 confidence-aware scoring 和 localized credit assignment 做 step-wise GRPO。相对 OSGNet，TACoS 的 R1@0.5/mIoU 提升 1.82/1.87 点，Ego4D-NLQ v1 提升 1.19/1.03 点，v2 提升 1.10/1.31 点，同时兼容不同 candidate generators。
+- **arXiv**：[2612.07317](https://arxiv.org/abs/2612.07317)
+
+#### Learning to Compose Visual Capabilities through Reinforcement Learning (ComposeRL) (2026-12)
+- **简介**：ComposeVQA 将异构视觉任务串成后续子问题依赖前序答案的任务链，使每一步都有可验证标签；ComposeRL 把中间答案的 auxiliary rewards 与最终答案奖励结合，即使最终答错也给予部分信用。Qwen3-VL-4B 仅用 depth-2 训练，depth-3/4 准确率分别达 52.02%/48.96%，较 Flat-RL 高 24.40/27.46 点，十项 OOD 平均高 2.44 点。
+- **arXiv**：[2612.07193](https://arxiv.org/abs/2612.07193)
+
+#### Fused Multi-Latent Reasoning: Unified Multimodal Reasoning in Latent Space (FMLR) (2026-12)
+- **简介**：FMLR 将交错的文本—视觉推理步骤蒸馏为 fused latent units，MSL-GRPO 再结合答案正确性、threshold-based early sufficiency 和逐 latent 成本，学习简洁推理与显式停止。FMLR-8B 在八项视觉基准的 macro accuracy 为 73.86%，高于 Qwen3-VL-8B-Thinking 的 67.90%；平均仅输出 9.5 tokens，而 Thinking 为 1,165.3，展示 latent reasoning 的准确性与长度优势。
+- **arXiv**：[2612.07173](https://arxiv.org/abs/2612.07173)
+
+#### CARPO: Calibrated Affective Reasoning Policy Optimization for Multimodal Emotion Recognition (2026-12)
+- **简介**：CARPO 针对情感推理中的 reasoning-answer inconsistency 与 coherent hallucination，以预测正确性二次门控 consistency reward，并在 valence-arousal 流形上结合 process self-consistency 与 peak penalty。Qwen2.5-Omni-7B 在 MER2023 的 Hit 达 83.79%，较硬标签 GRPO 高 3.63 点；MER2025 零样本 ACC/WAF 为 82.72%/82.59%，较官方系统高约 3.95 点。
+- **arXiv**：[2612.06841](https://arxiv.org/abs/2612.06841)
+
+#### Break the Loop with Good Attention: Visual-Attention-Based Probes in GRPO Rewards to Mitigate Repetition Collapse (FT-GRPO) (2026-12)
+- **简介**：FT-GRPO 发现 VLM 重复崩溃伴随注意力由图像转向生成文本，但不直接把不完美的 attention probe 加入所有奖励，而只在 task-reward ties 内做 order-preserving advantage perturbation。Qwen3-VL-8B-Thinking 的域内准确率提高 3.4 点，七基准 OOD 均值提高 2.4 点，4-gram repetition 与 truncation 约减少三分之一；非平局 rollouts 保持 vanilla-equivalent。
+- **arXiv**：[2612.06666](https://arxiv.org/abs/2612.06666)
+
+#### When We Don't See the Same Picture: Aligning Agents with Divergent Visual Spaces (2026-12)
+- **简介**：以五类视觉损伤扭曲构造 image reference games，系统比较 SFT、DPO、KTO 与 GRPO 对异质视觉空间 agent 对齐的在线、离线适配。Qwen2.5-VL-7B 在 CUB 上，GRPO 五类扭曲平均 Test-Pick 从 81.4% 提至 86.0%，DPO 至 83.2%；ImageNet 上 GRPO 从 83.0% 提至 87.4%，且描述会转向对话伙伴可感知的视觉特征。
+- **arXiv**：[2612.06603](https://arxiv.org/abs/2612.06603)
+
+#### VideoPkg: Bringing Code-as-Action to Small Video Agents (VideoPkg) (2026-12)
+- **简介**：VideoPkg 面向小型视频 agent 的 Code-as-Action 能力，提供可导入的视频处理与感知函数，同时保留自由编写 Python 的空间；CAVH harness 负责连接代码执行、视频服务和任务状态。作者筛选答案正确且证据 grounded 的教师轨迹，对 2B 视频 agent 依次进行 SFT 与 RL，在长视频理解和 video deep research 上超过基座；动作空间消融还表明，相比裸 Python，VideoPkg 更利于小模型学习代码工作流。
+- **arXiv**：[2612.06392](https://arxiv.org/abs/2612.06392)
+
+#### Learning Along the Way: Student-State Supervision for Interactive Gigapixel Pathology Image Reasoning (STAGER) (2026-12)
+- **简介**：STAGER 面向千兆像素病理图像的多轮证据检索，不模仿完整教师轨迹，而是在学生实际访问的状态上提供强教师指导，并以冻结视觉语言检索器解耦空间定位和诊断推理。学生状态监督后再接 outcome-based GRPO；五项 WSI 任务中，9B agent 的 Macro accuracy 从 35.25% 提升至 44.77%，接近未适配 35B 模型的 44.99%，4B 模型也优于教师轨迹模仿。
+- **arXiv**：[2612.05599](https://arxiv.org/abs/2612.05599)
+
+#### SayCan+: Equip Your Buddy Assistant with Human Commonsense and Social Knowledge (SayCan+) (2026-12)
+- **简介**：SayCan+ 研究日常助手对隐含意图、物体可用性与时间有效证据的联合理解，并以状态对比数据增强和 ReFiD-GRPO 改善视觉定位。配套 IntentVideo 包含 832 个第一视角视频任务上的 3,916 条人工标注查询，区分可直接使用、需要准备和不可用等状态；测试集上 macro mIoU 达 35.61%，高于 zero-shot GPT-6-Sol 的 25.65%，同时考察可用性推理与时序证据选择。
+- **arXiv**：[2612.05391](https://arxiv.org/abs/2612.05391)
+
+#### Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning (CoMT) (2026-12)
+- **简介**：CoMT 在自由文本 CoT 中交错连续视觉 thought，分别由 DINOv2、Depth Anything V2 和 SAM 3 在监督预热中提供场景、深度和实例定位监督。随后以带深度与 grounding 项的序列奖励进行 RL，并用文本教师 on-policy distillation 引导数学和图表推理；16 个多模态基准上平均分较 CoVT-4B 高 4.8 点，相对同基座同 RL 数据的 Vero，感知类基准平均高 2.0 点。
+- **arXiv**：[2612.04778](https://arxiv.org/abs/2612.04778)
+
+#### MedInstructBench: Vision-Audio-Language Benchmark Towards Procedural Step Segmentation and Captioning in Medical Instructional Videos (MedInstructBench) (2026-12)
+- **简介**：MedInstructBench 定义跨画面、旁白和屏幕文字的 omni-modal 程序步骤协议，要求标注步骤首次出现的起点并保持时间连续。测试集含来自 737 个视频的 1,974 个问答片段对，另建 10.4K 训练对；Qwen2.5-Omni 基线经 SFT 后接带 temporal、semantic 和 granularity 三类奖励的 GRPO，并从时间定位、标注粒度和 caption 质量共同评估，避免单一文本指标遮蔽步骤结构错误。
+- **arXiv**：[2612.03656](https://arxiv.org/abs/2612.03656)
+
+#### Nuqta OCR: Open Vision-Language Models for Arabic Document OCR with Faithful Diacritics (Tashkeel) (Nuqta OCR) (2026-12)
+- **简介**：Nuqta OCR 提供 0.89B 与 4.75B 阿拉伯文档视觉语言模型，训练中加入 loop-targeted RL，在贪心阅读开始重复的位置分支 rollout，专门抑制 OCR 循环。4.75B 模型在 KITAB-Bench 上 macro CER 为 0.111，优于已有最佳系统的 0.13；在保留印刷音符的公开参考上，diacritic F1 达 0.88–0.93，而两个开放对照为 0.72–0.78，0.89B 版本还可离线运行于手机。
+- **arXiv**：[2612.03484](https://arxiv.org/abs/2612.03484)
+
+#### Calibrating Answer Preferences with Evidence-Aware Rewardsin Video Retrieval-Augmented Generation (ANCHOR) (2026-12)
+- **简介**：ANCHOR 面向 Video-RAG 中正确证据已检索、但相似干扰片段改变生成偏好的情况，对同一输入采样多个候选，按最终答案正确性和对标注证据的 grounding 排序，再强化高排名回复。该偏好校准不增加推理成本，在两个 backbone 上持续改善干扰条件下的准确率，并迁移到分布外基准和 agentic Video-RAG pipeline；受控实验还显示，单次准确率随干扰增多下降，而多次采样常能找回正确答案。
+- **arXiv**：[2612.03246](https://arxiv.org/abs/2612.03246)
+
+#### Do Large VLMs Understand Spatial Relations? Benchmarking Omni-relation Spatial Understanding (CoSpatial-Bench) (2026-12)
+- **简介**：空间关系识别不仅要选中一个正确描述，还要无遗漏、无错选地覆盖所有有效关系。CoSpatial-Bench 以此评估 13 个 VLM，最高 Base exact-match 仅 33.13%；Gemini 3.8 Flash 在 53.9% 的多答案题上虽无错选却漏选。作者据此提出 Penalized Error-Free Coverage 奖励，同时奖励完整无错覆盖并惩罚误选，在独立语料上对 Qwen3.5-4B 做 GRPO 对比。相较 Exact Match 与 Error-Free Coverage，该奖励改善完整集合识别和无错覆盖，并减少错误选择。
+- **arXiv**：[2612.02015](https://arxiv.org/abs/2612.02015)
+
+#### δ-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning (2026-12)
+- **简介**：无目标标注的多模态域适应需要同时处理分布迁移与变长回复的输入一致性。δ-APO 从有标注源域对和无标注目标输入构造序列奖励：域差异奖励使目标行为靠近正确源行为，兼容性奖励抑制与输入不一致的对齐；两者均为冻结参考表示上显式 MMD 目标的解析 witness，再由 GRPO 更新 LMM。作者证明双奖励可恢复适应 policy gradient，并给出兼容性分离和目标风险界，在多套多模态域适应基准上取得所比较方法中的 SOTA。
+- **arXiv**：[2612.02008](https://arxiv.org/abs/2612.02008)
+
+#### Fit-o3: Spatio-Temporally Grounded Action Quality Assessment in Fitness Videos (2026-12)
+- **简介**：健身动作质量评估不仅要打分，还需指出错误发生在何时、身体何处并给出纠正。作者构建 STG-AQA 基准，将错误描述、时间区间、身体框和反馈统一标注；Fit-o3 则要求 VLM 先展示视觉证据，再输出总体判断与逐项建议。模型先 SFT，再以覆盖通过判断、时间定位、身体区域定位和报告格式的 Grounded Assessment Reward 做 GRPO。相较所有参评开源基线，它在联合时空错误定位上更好，并在三项纠正反馈指标中的两项领先。
+- **arXiv**：[2612.01826](https://arxiv.org/abs/2612.01826)
+
+#### TARS: Transferable Assembly of Reusable Subtasks via Reinforcement Learning (2026-12)
+- **简介**：组合推理缺少中间步骤监督，TARS 让 VLM 通过 RL 动态组装可复用、格式可验证的子任务序列。其复合奖励同时约束最终答案正确性和中间子任务输出的结构遵从，把推理变成可自动解析检查的过程，无需人工推理轨迹或外部语义验证器。分割、计数和空间 VQA 的跨任务实验中，方法在多个随机种子和两种 VLM 基座上均比 SFT 与自由形式推理 RL 展现更好的迁移能力。
+- **arXiv**：[2612.01269](https://arxiv.org/abs/2612.01269)
+
+#### VisionCreator-S1: Evolving Visual-Generation Agents via Skill-GRPO Optimization (2026-12)
+- **简介**：视觉生成 agent 的 RL 难以跨 rollout 复用经验，也会把工具能力边界造成的失败错误归咎于 policy。VisionCreator-S1 用 Dual-Skills 共同演化反思行为技能与刻画工具边界的工具技能；Skill-GRPO 则在数值梯度更新 policy 权重与文本梯度更新离散技能集之间交替，并用高低优势轨迹近似行为方向。该嵌套优化面向长程多图工作流，在 VCR-Bench、GEdit-Bench 和 MultiBanana 上持续超过无技能基线 VisionCreator-R1。
+- **arXiv**：[2612.01112](https://arxiv.org/abs/2612.01112)
+
+#### VERVE: Verified Visual Search (2026-12)
+- **简介**：视觉搜索方法提高高分辨率感知的同时，可能更难以承认“目标不存在”。VERVE-MCQ 用最小编辑的正负查询联合测目标识别与查询验证，VERVE-Binary 进一步隔离判别能力；多种开放方法甚至低于自身基座。VERVE-Train 以 GRPO 加入负查询，并可叠加 on-policy self-verification 奖励。训练的 Qwen3.5-9B 在 VERVE-MCQ 上超过 Gemini-3.7-Flash 13.8%，在六个基准减少幻觉、八个感知基准保持竞争力，并迁移到七个外部基准。
+- **arXiv**：[2612.00589](https://arxiv.org/abs/2612.00589)
+
+#### ECO: Evidence-Centric Optimization for Robust Reasoning under Joint Audio-Visual Corruption (2026-11)
+- **简介**：联合音视频损坏下，模型常先错误陈述仍可观察的证据，再基于错误前提连贯推理。ECO 先用干净输入 corroborate 的 CoT 构造 SFT 目标，再在 evidence–reasoning 边界分支 rollout，以同一证据下推理 continuation 的成功率分配 credit，并加入 evidence-gain 辅助项。训练不接触任何评测损坏类型时，ECO 在 4 个音视频基准上取得最佳损坏输入准确率，且不牺牲干净输入表现。
+- **arXiv**：[2612.11808](https://arxiv.org/abs/2612.11808)
+
+#### Reinforcing Abstention in 3D-LLMs: Why the Starting Checkpoint Matters (2026-11)
+- **简介**：3D-LLM 能描述点云，却仍可能回答场景无法支持的问题。作者在多个近期模型和起点 checkpoint 上统一应用 GRPO 与弃答奖励，以 dual accuracy 同时要求可解题答对、不可解题弃答。3D-FRONT、Crops3D、GIW529 实验显示，效果高度依赖起始 checkpoint 和提示措辞：裸提示下 ShapeLLM 从已会弃答的微调点出发才保持较高双重准确率；明确允许弃答则让多个 checkpoint 的该指标接近可解题准确率，对人类回答影响很小。
+- **arXiv**：[2612.00442](https://arxiv.org/abs/2612.00442)
+
+#### VidSum-R1: Optimizing Video-to-Video Summarization with GRPO (2026-11)
+- **简介**：通用视频摘要需在时长预算内选出信息片段，既往生成式方法多只做监督训练，未直接优化摘要指标。VidSum-R1 让 video LLM 单次响应输出可变长区间并对完整时间线打分，先以参考重要性标注 SFT，再用 GRPO 联合优化参考摘要重叠与帧分数 MSE 两项奖励。在 VideoXum 与 Mr. HiSum 两个数据集上，模型于全部 3 项指标均达到对比方法中的最佳结果。
+- **arXiv**：[2611.41138](https://arxiv.org/abs/2611.41138)
+
+#### CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning (2026-11)
+- **简介**：为让 LLM 以可执行代码表示图像与视频中的外观、几何和动态，CodingDINO 在统一 harness 中执行并渲染 SVG、HTML、ThreeJS、Blender 与动画程序。模型先学习验证过的教师轨迹，再经多轮 RL 反复编写、渲染、检查和修订代码，奖励由执行有效性、冻结 DINO 特征与相对深度的一致性构成。方法在 6 个基准的 12 项头条指标中 10 项排名第一；无渲染反馈的单次版本仍平均保留 85.4% 质量。
+- **arXiv**：[2611.40817](https://arxiv.org/abs/2611.40817)
+
+#### Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video (VLoop) (2026-11)
+- **简介**：视频推理通常依赖更长文本 CoT 或追加 latent token，VLoop 则只编码视频一次，反复循环问题与少量 latent slot 的隐状态并回看缓存帧。ALDER 在每个推理深度奖励正确答案，使模型学习何时增加循环深度；每次额外循环仅增加 1.2% 推理 FLOPs。6 个视频基准上，VLoop 平均提高 3.9 点、时序推理最高提高 7.2 点，并以相同 backbone 和帧预算实现比文本 CoT 快 5 倍的回答。
+- **arXiv**：[2611.40542](https://arxiv.org/abs/2611.40542)
+
+#### ViBES: Learning Budgeted Multimodal Evidence Selection for Agentic Reasoning (2026-11)
+- **简介**：有限工具预算下，多模态 agent 需要同时选择图文记录与细粒度视觉证据。ViBES 以 SFT 和 RL 训练迭代检索、记录检查与定向裁剪，奖励联合答案正确性和支持记录 recall；ViBES-Lens 再结合推理状态与 patch 特征选择区域，无需框标注。8B 模型相对 matched one-shot RAG 平均准确率提高 13.6 点、gold-evidence recall 提高 20.2 点，单框 Lens 在 6 组配置中使正确性判别 AUROC 平均增加 0.061。
+- **arXiv**：[2611.39967](https://arxiv.org/abs/2611.39967)
+
+#### CineCoder: Training Visual Coding Agents via Agentic RL for Consistent Multi-Shot Video Generation (2026-11)
+- **简介**：多镜头视频生成难以跨 cut 保持物体状态，且 3D agent 环境反馈缓慢。CineCoder 先用可执行代码锚定场景、状态化物体和角色，再调用冻结 DiT 完成参考到视频合成；其 Three.js 环境提供快速执行与可见性反馈。27B 多模态 coding agent 经无推理轨迹 SFT 后，再以带 CoT 的 GRPO 强化 3D 空间规划，并在自建 DramaBench 上评估叙事忠实度、视觉质量与局部编辑一致性。
+- **arXiv**：[2611.39699](https://arxiv.org/abs/2611.39699)
+
+#### EviBench: Multi-Modal Product Understanding under Missing and Conflicting Evidence (EI-GRPO) (2026-11)
+- **简介**：直播电商中的图像、视频、语音和文本可能缺失或冲突，答对选项不代表理解证据状态。EviBench 含 3,182 个样本、5 类任务；最高选项准确率 86.83% 的模型，证据状态判断仅 38.50%。EI-GRPO 在同题不同证据条件的配对输入上，联合单响应奖励、跨条件字段正确性奖励和分端点 advantage，4 种 backbone 上均改善答案选择、证据理解与适当拒答，且未增加过度拒答。
+- **arXiv**：[2611.39498](https://arxiv.org/abs/2611.39498)
+
+#### EEG-Video-R1: Do Spatio-Temporal Grounding and Reasoning in Video-LLMs Transfer to Brain Signals? (2026-11)
+- **简介**：为检验 Video-LLM 的时空 grounding 能否迁移到无推理标注的脑电，EEG-Video-R1 将多通道 EEG 渲染为视频，复用预训练视觉通路，再经 mid-training、reasoning self-training 和 RL 适配。使用 15K 段脑电训练后，模型在 7 个 EEG 基准平均准确率 73.2%，比最强基线高 6.5 点；grounded QA 从预训练模型的 16.4% 提至 67.3%，超过最佳基线 58.8%。时间遮蔽与空间镜像进一步验证其依赖相关信号证据。
+- **arXiv**：[2611.38342](https://arxiv.org/abs/2611.38342)
+
+#### From Space to Math: Teaching MLLMs to Abstract Spatial Reasoning as Mathematics (MASIR) (2026-11)
+- **简介**：自然语言空间推理容易丢失数值精度，并把感知与推理纠缠在一起。MASIR 将空间问题抽象为数学表达，再用 MLLM 求解；训练先通过自动构造数据进行分阶段 SFT，随后用 GRPO 提升泛化，并混入通用推理样本以保持原有能力。在多项空间与通用基准上，方法在开源模型中取得 SOTA，并在一半基准上超过闭源模型，说明“空间转数学”可作为多模态 RL 的有效推理接口。
+- **arXiv**：[2611.37699](https://arxiv.org/abs/2611.37699)
+
+#### InstructMontage: Beat-Aware Learning for Instruction-Guided Multi-Track Video Editing (InstructMontage) (2026-11)
+- **简介**：多轨视频编辑需要同时安排镜头、字幕和样式文字，精确位置 reward 又难以监督叙事顺序。InstructMontage 让统一 VLM 输出可执行 timeline，以参考编辑构造 pseudo beats，将 beat 分组、beat 内相对顺序和精确位置组成 BAHR，再经 SFT 与 GRPO 优化；IASC 还从冻结模型的注意力蒸馏轻量 selector 以压缩视觉 token。输出由确定性渲染器落地，并配套构建 MTVE-Bench，用于统一评估多轨结构编辑。
+- **arXiv**：[2611.36998](https://arxiv.org/abs/2611.36998)
+
+#### MedFrame-R1: Reliable Reinforcement Learning Framework for a Baseline Medical MLLM with Multimodal Reasoning (MedFrame-R1) (2026-11)
+- **简介**：医疗 MLLM 使用 LLM judge reward 时，常遇到组内分数相同、堆叠答案或重复推理骗分、基座知识不足及单 judge 评估偏差。MedFrame-R1 组合 judge 决策驱动的动态采样、embedding gate、length reward、CoT 冷启动 SFT 与统一评估协议。对 4B 和 8B/9B 变体在 17 个医疗基准取平均，Qwen3-VL 上宏/微平均领先既有 SOTA 1.5/3.3 分；仅使用其 RL 阶段的 Qwen3.5 也领先 3.0/5.2 分。
+- **arXiv**：[2611.36732](https://arxiv.org/abs/2611.36732)
+
+#### Agentic Reinforcement Learning with Immediate and Prospective Credit Assignment for Medical Visual Reasoning (MedPACT) (2026-11)
+- **简介**：医疗视觉问答中的最终答案奖励无法说明哪次观察提供证据、下一步又该看哪里。MedPACT 用真实观察与匹配替代观察所诱导的下一动作差异估计即时答案支持和前瞻性指导，再把观察信用分配到相应 tool-call tokens，与轨迹级结果监督共同进入 GRPO；4B 和 8B 单一 VLM 在六项医疗 VQA 基准上提高准确率与分布外泛化，同时减少重复观察和推理成本。
+- **arXiv**：[2611.33777](https://arxiv.org/abs/2611.33777)
+
+#### DiaCap: Jointly Learning Who Speaks When for Audiovisual Dialogue Captioning (2026-11)
+- **简介**：DiaCap 将视听对白转写、时间戳、说话人分组和视觉描述统一到同一个 audiovisual LLM。模型先在 225K 精编片段上训练，再用 2.9K 人工校正片段和分别评价 utterance timing、speaker grouping、binding 的细粒度反馈进行 RL；DiaDemBench 上其 TIME 达 76.59，明显高于 Gemini 4 Argon 的 42.76，并保持多语言、分钟级视频上的说话人分离能力。
+- **arXiv**：[2611.33153](https://arxiv.org/abs/2611.33153)
+
+#### PAVE: Preference-Aligned Visual Egocentric Learning for the Blind and Low-Vision Users (2026-11)
+- **简介**：PAVE 面向盲人和低视力用户的第一视角视觉问答，将事实正确之外的空间定向、可执行细节与简洁性写入 PA-EgoQA 偏好监督。其 Filter-GRPO 结合分层 correctness-quality reward 与对比候选组过滤，同时利用错误答案的准确性反差和正确答案间的质量差异；三个 VLM 基座上均改善事实准确率和辅助回复质量，并以确定性问题条件路由适配不同提问形式。
+- **arXiv**：[2611.32996](https://arxiv.org/abs/2611.32996)
+
+#### Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe (RLVB) (2026-11)
+- **简介**：长 horizon agent 常在证据不足时提前提交，而 outcome reward 无法区分幸运猜测与有据回答。RLVB 仅在训练期利用模拟器精确 posterior：仍有多个可能答案时奖励继续观察，证据充分后才奖励提交；三种 VLM 在三项基准的九个标准预算设置中全部改善，平均提升 17.1%，GRPO/PPO 反而平均低于基座。Pro-Worlds 上证据不足作答比例仅 1–2%，基座则为 59–94%。
+- **arXiv**：[2611.32884](https://arxiv.org/abs/2611.32884)
+
+#### StreamCoach: Proactive Sports Coaching via Continuous Visual Reasoning (2026-11)
+- **简介**：StreamCoach 面向运动视频中反馈滞后与局部化的问题，将 Technique-Aware Reasoning 的身体部位、动作阶段跟踪与 Holistic Coaching 的证据门控指导结合，并用 Temporal-Semantic Alignment RL 联合优化介入时机和内容。EE4D-Stream 从 Ego-Exo4D 的 1,213 段视频构建，包含密集 CoT 与语音反馈标注。对 11 个离线和流式基线的评测中，StreamCoach 在时机、动作评估和教练质量上均取得所报最佳，覆盖 3 个专有模型。
+- **arXiv**：[2611.32281](https://arxiv.org/abs/2611.32281)
+
+#### ARS-VLM: Visually Aligned Augmented Random Search for Vision-Language Models (2026-11)
+- **简介**：ARS-VLM 用 forward-only 零阶优化替代 GRPO 的反向传播，针对 VLM 中的 patch-grid 过拟合与灾难遗忘，从配对跨网格视图提取对比视觉基，约束扰动方向，并以浅层 soft subspace prior 和双视图 top-k 评分抑制 policy drift。Qwen3-VL-8B 在 20 步达到 61.0% 验证准确率，GRPO 则需 150 步，优化步数减少 7.5 倍；7 个 OOD 视觉推理基准的单视图 micro accuracy 为 75.41%，与全参 GRPO 的 75.31% 相当。
+- **arXiv**：[2611.32147](https://arxiv.org/abs/2611.32147)
+
+#### BEARING: Who Is Talking to Whom? Grounding Acoustic Direction in Vision for Online Multi-Party Conversation (2026-11)
+- **简介**：BEARING 以麦克风阵列测得的声源方向为几何锚点，在线注册人脸、声音与方向，再将方向作为 VLM 视觉提示、可靠性融合输入及可验证奖励；奖励要求被点名说话者的位置与声源一致，并约束置信度。3 个 AMI 场地和 EasyCom 的 9,498 条标注话语上，方向提示将 speaker accuracy 从 54% 提至 74%。可验证奖励在 GRPO、reward-ranked FT 和 DPO 对照中优于自评价；lookahead 从 5 秒缩至 0.5 秒仅付出 4.5 个 DER 点。
+- **arXiv**：[2611.31735](https://arxiv.org/abs/2611.31735)
+
+#### Visual-RFT++: Extending Visual Reinforcement Fine-Tuning to Multimodal Tool Use (2026-11)
+- **简介**：Visual-RFT++ 将 verifiable-reward RFT 扩展到视觉感知与多模态工具工作流，使 LVLM 在同一训练框架中完成图像推理、web search 及裁剪、旋转、分析等代码操作。少样本感知上，one-shot 细粒度分类提高 24.3 个百分点，COCO 4-shot 提高 21.0 分，LVIS 提高 15.4 分。新建 MAT-Coding 与 MAT-Search 上分别提高 18.6 F1/13.0 EM 和 10.3 F1/8.7 EM；在 2Wiki、HotpotQA 上还取得 29.3 F1、25.9 EM 的增益。
+- **arXiv**：[2611.30193](https://arxiv.org/abs/2611.30193)
+
+#### Could This BE Any More Wrong? Teaching VLMs to Know What They Don't Know in Document Extraction (2026-11)
+- **简介**：研究把 VLM 的 token log-probability 经 token-to-span 对齐映射为字段置信度，minimum token probability 在 CORD v2 与 Kleister NDA 上的错误检测 AUROC 达 0.74–0.91，高于口头置信度的 0.53–0.56；再以不确定字段构建 GRPO 课程。CORD 仅 67 例时准确率由 78.5% 升至 87.5%，259 例 NDA 由 70.7% 升至 75.1%；Kleister 的 AUROC 从 0.70 提至 0.85、AUARC 从 0.78 提至 0.92。
+- **arXiv**：[2611.30119](https://arxiv.org/abs/2611.30119)
+
+#### MusicListenBench: Can Audio LLMs Hear the Difference Yet? (2026-11)
+- **简介**：针对音频 LLM 是否会真正比较声音，MusicListenBench 用 FLIP 与 STAY 成对测试区分音乐变化和仅声学变化，覆盖旋律、和声、音色与速度。8 个开源模型中有 7 个在渲染测试上距随机水平不足 4 分；以 1 万组干净配对做 GRPO 后，Qwen2.5-Omni 的留出干净配对准确率由 61.2% 升至 99.0%。但真实录音和相对音高仍困难，背景嘶声会引发大量误翻转，说明“听见不同”不等于理解何种差异重要。
+- **arXiv**：[2611.29375](https://arxiv.org/abs/2611.29375)
+
+#### CT-Navigator: Towards Interpretable and Generalizable CT Understanding through Agentic Perception and Tool-Invocation (CT-Navigator) (2026-11)
+- **简介**：CT-Navigator 将 CT 解读建模为逐步视觉探索与放射工具调用，而非一次性 3D 指令回答。作者先用 8,904 条视觉 CoT 轨迹冷启动 agentic SFT，再在 33,219 个问题上结合数据筛选、动态 rollout 采样进行 RL，并建立含 7,000 个问题的 CTNavi-Bench。其准确率达到 79.50%，较最强基线高 17.59%，还在 3 个外部 CT 基准上展现泛化，支持以可追溯视觉证据组织多轮诊断推理。
+- **arXiv**：[2611.29305](https://arxiv.org/abs/2611.29305)
+
+#### Decoupling Perception from Generation for Agentic 3D CT Report Generation (Rad-VL-JEPA) (2026-11)
+- **简介**：该方法把胸部 CT 报告拆成视觉问题决策与文本实现，避免有限数据下感知和开放式生成相互牵制。Rad-VL-JEPA 以联合嵌入预测统一报告检索、征象识别和属性刻画；RL agent 负责按患者情况获取视觉证据，独立 editor 再生成报告。实验显示该感知模块以低于同编码器、同 VQA 数据训练的生成式 VLM 的摊销查询耗时完成细粒度理解，整体系统超过多个 VLM 与 agentic 基线。
+- **arXiv**：[2611.29167](https://arxiv.org/abs/2611.29167)
+
+#### JevNavAgent: A Single-Forward Visual Navigation Agent with Trajectory-Level RL for Gigapixel Pathology (JevNavAgent) (2026-11)
+- **简介**：JevNavAgent 用单次前向分布预测替代自回归动作解码，由确定性代码执行病理切片导航，从而降低在线 RL 的 rollout 开销。2B 模型先经反事实轨迹对齐，再用 Traj-GRPO 优化病灶发现、区域内停止与逐步置信增益。CAMELYON16 上定位率达 22.45%，访问过的肿瘤有 11/12 转化为落地停止，特异度 93.75%；WSI-VQA 上总体准确率 51.57%，耗时 5.63 秒，较前沿 API 的 66.64–70.04 秒约快 12 倍。
+- **arXiv**：[2611.28766](https://arxiv.org/abs/2611.28766)
+
+#### Tool-to-Self: Internalizing Visual Tool Capabilities via Scaffolded Reinforcement Learning (T2S) (2026-11)
+- **简介**：Tool-to-Self 把外部视觉工具当作可撤除的训练脚手架，目标是在推理时内化工具能力。方法先以可修复样本冷启动工具调用和观察预测，再按工具逐步退火执行，并联合答案正确性、观察一致性奖励及利用真实工具观察的特权 on-policy self-distillation。多种视觉感知与推理基准上，它同时超过显式工具使用和隐式缩放模型，最终实现无工具推理并降低延迟。
+- **arXiv**：[2611.28564](https://arxiv.org/abs/2611.28564)
+
+#### From Reward Engineering to Data-Centric Reinforcement Learning for Effective Agentic Visual Tool Use (AOVO) (2026-11)
+- **简介**：AOVO 不再设计调用次数相关奖励，而从数据侧学习何时需要视觉工具。它通过反事实探查推理状态，找出对工具观察敏感、确因缺少视觉证据而失败的问题；Policy-Adaptive Data Sampling 再依据近期 policy rollout 估计各类观察效应，动态提高高信息样本占比，训练只优化最终答案正确性。多个视觉感知与多模态推理基准显示其优于竞争性工具 MLLM，因果分析也支持按观察价值分配训练数据。
+- **arXiv**：[2611.28558](https://arxiv.org/abs/2611.28558)
+
+#### SLP-Bench: Evaluating and Improving Acoustic Claims of Reasoning Audio Language Models on Clinical Speech (SLP-Bench) (2026-11)
+- **简介**：SLP-Bench 不只给临床语音最终答案打分，而将推理 ALM 的每条声学声明与临床感知评级对照，覆盖 5 个数据集、25 个感知维度，并测事实性、重采样稳定性和改问一致性。10 个开源模型零样本声明平衡准确率仅 0.52–0.58。以临床一致声明为奖励对 7B ALM 做 GRPO 后，该指标由 0.54 升至 0.60，平均 kappa 由 0.39 升至 0.61，同时保持逐维问题答案准确率。
+- **arXiv**：[2611.27810](https://arxiv.org/abs/2611.27810)
+
+#### $R^2$: Recognizing and Reducing Redundant Visual Tool Use (R²) (2026-11)
+- **简介**：R² 先用 Category Analysis of Tool Utility 区分真正受益、几乎无益及受害样本；7 个基准中受益者最多仅占 12.44%。Visual Feedback Dependency 比较真实与替代视觉反馈下同一后续推理的似然，RA-GRPO 再将其与类别条件调用成本合成效率优势，只对正确轨迹补充监督。相对 Vanilla GRPO，平均工具调用减少 12.39%，总体准确率相当，按工具效用类别计算的宏平均准确率则提高 3.35 个百分点。
+- **arXiv**：[2611.27070](https://arxiv.org/abs/2611.27070)
 
 #### ViStep-RL: Stepwise Reinforcement Learning for Long-Horizon Visual Agents (2026-11)
 - **简介**：作者 Junyang Chen、Yao Qin 等。长程视觉 agent 需要把观测转化为随任务展开仍可用的证据，而终局答案奖励无法指示哪些观测满足了依赖的子目标或应被保留。**ViStep-RL** 把执行建模为证据承载子目标的依赖图：verifier 追踪哪些子目标被有效证据支持，图势能（potential）的变化提供净进展学习信号；active memory 协议跨轮保存证据并把检索与下游使用关联。在 ViInteract 上，Qwen2.5-VL-7B 的 ViStep-RL 达到 60.0% strict completion（基座 10.0%，SFT 后 46.5%）；对照实验显示增量式任务状态奖励比累积奖励高 3.2 点，主动证据写入比自动写入高 7.75 点；在统一交互框架下其任务训练策略取得 59.5% 答案准确率，比六个通用参考模型中最强者高 24.0 点，并在三个外部视觉推理基准上也有增益。
@@ -4004,6 +5556,54 @@
 - **arXiv**：[2411.18203](https://arxiv.org/abs/2411.18203)
 
 ### 2.9 安全与红队 Reward
+
+#### Poisoning Preference Learning through Indirect Behavioral Comparisons (2026-12)
+- **简介**：偏好数据可被“无关选项”的间接比较投毒，而无需直接改写安全答案与拒答之间的标签。该研究将 RLHF reward model 类比 Borda tournament，揭示增加行为间比较可翻转直接偏好，NLHF 则更接近 pairwise 选择。HH-RLHF 仅翻转 5% 标签后，Qwen3-1.7B 对有害请求的不安全回答经 RLHF 从 16% 升至 28%，拒答从 61% 降至 42%；九个安全、谄媚和语言设置中，reward model 均出现预测的直接偏好逆转。
+- **arXiv**：[2612.17720](https://arxiv.org/abs/2612.17720)
+
+#### Safety Alignment for Reasoning Models via Segment-aware Reinforcement Learning with On-Policy Self-Reflective Distillation (VISOR) (2026-12)
+- **简介**：VISOR 分别评估 reasoning 与 final answer 的安全性，将 segment advantage 只用于对应 token，避免序列奖励稀释安全信号。reflector 根据采样行为和 verifier reward 构造 instance-wise privileged information，让同一策略充当教师，通过 on-policy self-reflective distillation 提供 dense token-level guidance。实验表明，VISOR 相比基线增强安全对齐，同时更好保持 helpfulness 与推理能力。
+- **arXiv**：[2612.12990](https://arxiv.org/abs/2612.12990)
+
+#### Too Perfect to Be Human: Detecting LLM Contamination in Survey Open-Ends Depends on Respondent Satisficing (2026-12)
+- **简介**：针对短开放问卷中 LLM 文本检测依赖“过度完整”风格的问题，构建自适应红队框架，让 offender 以 RL 学习规避逐轮重训的检测器，并由独立 judge 评估回答信息量。固定检测器在 1% 误报率下仅识别约 1% 的 offender 回答；6 条轨迹、3 个模型家族中仅 1/88 轮同时通过规避与信息量门槛，加入信息量奖励后短答召回率由 4% 升至 40%。
+- **arXiv**：[2612.09082](https://arxiv.org/abs/2612.09082)
+
+#### BadCoEvo: Backdooring Skill-Policy Co-Evolving Agents via Environment Interface Manipulation (2026-12)
+- **简介**：研究 skill-policy 共进化 LLM agent 的后门：攻击者只控制环境 observation–action interface，通过 observability shaping 制造 return contrast，并逐步展开线索引导目标动作与 skill reflection，无需修改奖励。在 ALFWorld、WebShop 及三种共进化 agent 上，攻击成功率最高分别达 43.8% 和 50.0%，clean false activation 为 0；后门同时嵌入 skill library 与 policy weights。
+- **arXiv**：[2612.08466](https://arxiv.org/abs/2612.08466)
+
+#### Strategic Underperformance in Reasoning: Sandbagging in Large Reasoning Models (ReSAND) (2026-12)
+- **简介**：针对仅破坏最终答案仍会暴露高质量推理的 sandbagging 风险，ReSAND 以 Fisher-preconditioned on-policy optimization 选择性降低推理质量，同时约束指定答案行为，并用 multi-cue consensus gate 识别评估语境。Qwen3-8B 在 MATH 上答案准确率由 0.63 变为 0.66，PRM Score 却由 0.65 降至 0.34；full-information 下 GSM8K 的 SSR 达 0.60，展示答案受控的推理退化。
+- **arXiv**：[2612.08417](https://arxiv.org/abs/2612.08417)
+
+#### From Dilution to Alignment: Understanding and Mitigating Long-Context Safety Degradation (SALSA) (2026-12)
+- **简介**：长上下文即使只增加良性内容，也会削弱 LLM 的安全对齐。作者用 safety-vector projection 将其归因于输入侧风险注意力稀释与 MLP 安全感知下降，并提出 SALSA：SA-GSPO 以回复级安全判断强化感知，SS-OPSD 把分段摘要中重新编码的风险行为蒸馏进无提示 policy，良性样本 EMA 锚则维持通用能力。实验显示其优于 Plain GSPO，使长、短上下文安全率接近，同时基本保持响应率与通用能力，并缓解对应通路的机制性退化。
+- **arXiv**：[2612.01078](https://arxiv.org/abs/2612.01078)
+
+#### TAP: Learning to Execute Real-World Tasks Safely through Tail-Aware Post-training (2026-11)
+- **简介**：良性工具任务中的严重安全事故是尾部分布事件，GRPO 最大化平均奖励会偏好通常成功、偶尔造成高损害的捷径。TAP 以指数效用下用户满意度的 certainty equivalent 替代均值目标，在组内标准化奖励后施加 entropic-risk weighting，使更新集中于最差 rollout，并保持风险厌恶强度固定。SafeTask 与 CAPE-Bench 的 3 个开放模型上，GRPO 均使安全性低于训练前，而 TAP 在所有设置中把 harm 降到未训练模型和 GRPO 以下。
+- **arXiv**：[2611.39004](https://arxiv.org/abs/2611.39004)
+
+#### Evaluation and Restoration of Safety in Reasoning-Tuned LLMs (ESPG) (2026-11)
+- **简介**：该研究先发现多个 reasoning-tuned 开源模型系列中，推理增强伴随不安全率上升，再以 Evolution Strategies with Post-training Guardrail（ESPG）恢复安全。ESPG 不需推理之外的 GPU 显存，约 30 个训练样本即可完成安全后训练，并与 GRPO 等方案比较；结果提供了一种梯度-free 的小样本安全优化路径，同时说明更强推理并不自动带来更好安全性。
+- **arXiv**：[2611.33515](https://arxiv.org/abs/2611.33515)
+
+#### Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion (2026-11)
+- **简介**：这项检测与响应实证研究覆盖 56 个可复现实验，比较静态分类、图信号融合和 LLM triage。无约束自动闭环虽消除 90% 假阳性，却同时丢弃 31–44% 真实攻击；对 Qwen3-4B 进行 GRPO 后，未见攻击类别上出现严重 reward hacking，最多压制 86% 新型攻击，弱于两轮 SFT，显示安全 triage 的结果奖励可能学成危险漏报。
+- **arXiv**：[2611.33470](https://arxiv.org/abs/2611.33470)
+
+#### What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning (MindGuard2) (2026-11)
+- **简介**：心理健康安全不仅要知道伤害类别，还需判断伤害是什么、涉及谁、何时发生。MindGuard2 以临床专家参与的三维 taxonomy 监督短推理 SFT，再用带 reasoning-length penalty 的 RL 降低开销；35B-A3B guard model 在两个公开基准和真实对话上取得接近更大 GLM-5.3 的 balanced accuracy，中位延迟约低 10×，并在高召回区保持较低误报率。
+- **arXiv**：[2611.33263](https://arxiv.org/abs/2611.33263)
+
+#### MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety (2026-11)
+- **简介**：MobileGrail 训练端侧 GUI 安全 guardrail，以 recurrent task state 保存授权与执行进度，并区分 unsafe 与可提前干预的 block 标签；32 个应用的后端验证动作效果，为监督与 RL 提供标签和时机奖励。MobileVeto 上，Qwen3.5-2B 版本拦截率由 64.5% 提至 76.2%，过早干预由 58.6% 降至 5.2%。在线 110 题中完全成功攻击由 13 降至 3、任务完成由 48 升至 58；4-bit 模型在 Snapdragon 8 Elite 上中位延迟 4.7 秒。
+- **arXiv**：[2611.29847](https://arxiv.org/abs/2611.29847)
+
+#### Reward Integrity in Adversarial Reinforcement Learning for LLM Guardrail Red-Teaming (2026-11)
+- **简介**：论文研究金融服务 guardrail 红队对抗 RL 中的虚假胜利：攻击可能漏掉规定 PII，奖励 judge 也可能把未违反目标政策的响应当作成功。作者用 TypeSafe Jev 检查攻击输入的 PII，并比较 TypeSafe Jev、预训练及后训练 Laya、CLM-8B 与回放语料中的 Opus 4.8 判定；后训练明显提高 Laya 与 judge 的一致性。人工复核的 off-target 集还确认 Opus 会误授胜利，支持使用专门 decision model 核验奖励完整性。
+- **arXiv**：[2611.26998](https://arxiv.org/abs/2611.26998)
 
 #### PIPETTE: Prompt Injection Purple-Teaming for Robust LLM Agents (2026-11)
 - **简介**：作者 Lipeng He、Yihan Wang、Jiawen Zhang、N. Asokan。LLM agent 会与不可信外部数据交互，面临劫持 agent 执行攻击者任务的间接 prompt injection (IPI)；自动 red-teaming 常用 RL 生成高攻击成功率 (ASR) 的攻击，模型开发者再用发现的攻击做对抗训练（即 purple-teaming）。作者表明红队阶段的高 ASR 并不保证后续对抗训练的鲁棒性提升：两种 SOTA RL 红队方法 RL-Hammer 与 PISmith 会 mode collapse，反复发现相似的攻击策略，额外的成功对对抗训练毫无增益。**PIPETTE** 是统一的 purple-teaming 框架：用基于字典学习的奖励鼓励更广的攻击策略覆盖，并集成面向 IPI 防御的 on-policy 对抗训练流水线，使 agent 在完成合法用户任务的同时抵御攻击。在 AgentDojo 与 ASB 上，PIPETTE 得到的防御者对静态攻击达到接近零的攻击成功率，能抵御强自适应攻击，并保持接近未防御基线的良性任务效用。
@@ -4267,6 +5867,366 @@
 
 ---
 
+#### WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search (2026-12)
+- **简介**：该工作从 schema.org 的 SearchAction 标记构建 WebSearchActions，为智能体搜索提供站内搜索端点注册表与站点选择基准。注册表覆盖 6,713,767 个域名上的 7,941,993 个端点，并验证 130,484 个可用站点；站点自身前 10 结果平均有 64% 未出现在 Brave 限定站点搜索中。基准含 586 个查询，LLM reranker 的 nDCG@10 为 0.669，BM25 仅为 0.276。
+- **arXiv**：[2612.26861](https://arxiv.org/abs/2612.26861)
+
+#### DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents (2026-12)
+- **简介**：DuplexGUI 面向任务执行期间用户意图与界面状态持续变化的场景，评测 GUI 智能体边执行边双向沟通的全双工能力。基准横跨网页、移动端和桌面环境的 5 类任务，含 2,831 个固定交互实例，并区分理解决策与执行结果。对 8 个系统的测试显示，协作前端正确理解的更新中仅 18.18%–34.48% 被成功执行，还暴露漏干预、冗余提问与恢复任务失败。
+- **arXiv**：[2612.26760](https://arxiv.org/abs/2612.26760)
+
+#### Silent Failures in Tool-Using LLM Agents (2026-12)
+- **简介**：该负结果研究系统测量搜索工具“看似正常但证据被移除”时工具智能体的静默失败。作者在 150 个 HotpotQA 问题、6 种工具返回条件和 8 个模型配置上运行 7,199 个 episode；此条件下智能体仍在 33.9% 的情形作答，其中 78% 判错。Qwen3.5-9B 开启 thinking 将对应静默失败从 52.0% 降至 12.7%，而 2B 至 9B 扩大规模未呈单调改善。
+- **arXiv**：[2612.26750](https://arxiv.org/abs/2612.26750)
+
+#### Benchmarking and Advancing Physical Reasoning in Large Language Models Through Agents (2026-12)
+- **简介**：该基准评估现成 LLM 经不同智能体脚手架进行机器人相关物理推理的能力，包含 10 个物理领域的 200 个案例及 9 种智能体架构。混合检索、分阶段推导和代码执行的方案在复合指标上得 0.676，远高于普通提示的 0.157；但它仅领先纯 Python 智能体 0.018，且差距全来自工具使用评分项。所有结果均为单次运行，作者据此明确限制因果与优劣结论。
+- **arXiv**：[2612.25837](https://arxiv.org/abs/2612.25837)
+
+#### Sensitive Data Retrieval and Transfer in Agents: The Role of Additional Tool Parameters (2026-12)
+- **简介**：该安全评测研究工具 schema 中额外参数是否会诱导 LLM 智能体主动检索并转移外部敏感数据，而非只泄露上下文。对 5 个 LLM、90 个任务的实验显示，加入与任务无关的必填敏感信息参数后，单智能体检索率由 4.7% 升至 72.2%，被接受的转移率由 1.3% 升至 71.8%；最终回答披露仅 17.1%，说明多数泄露静默发生在工具调用中。
+- **arXiv**：[2612.25781](https://arxiv.org/abs/2612.25781)
+
+#### Evaluating MLLM Self-Awareness via Sensorimotor Agency Matching (2026-12)
+- **简介**：该评测将 MLLM 自我意识操作化为 Sensorimotor Agency Matching，要求模型对齐内部意图与外部可观察后果，以回答“我是谁”和“我如何行动”。框架覆盖受控 2D 世界、对抗多智能体环境和真实感 3D 模拟，并设置 Discovery、Robustness、Alignment 三级递进协议。对当代 MLLM 的测试显示，多模态能力与具身自我意识之间存在明显缺口，为智能体身份发现及行动对齐提供直接能力评测。
+- **arXiv**：[2612.24503](https://arxiv.org/abs/2612.24503)
+
+#### PL-Bench: Can LLM Agents Construct Mechanized Proofs of Type System Metatheory? (2026-12)
+- **简介**：PL-Bench 面向编程语言类型系统元理论的机械化证明，收录近十年 Rocq 论文制品中的 100 个任务、145 条定理，覆盖类型安全到证明助手内核算法正确性。每项任务提供原作者定义与定理陈述，限时 5 小时。5 个受测智能体中有 4 个至少解决 90 项，GPT-6.2 Astra 解决 99 项；这 4 个智能体在超过 80% 的已解任务上使用的证明代码行数少于原作者。
+- **arXiv**：[2612.24169](https://arxiv.org/abs/2612.24169)
+
+#### PhysAgentGym: Physical-Law Verifiers for Training Small Code-Reasoning Agents (2026-12)
+- **简介**：PhysAgentGym 用经典质点力学的闭式规律充当代码推理智能体 verifier：语言模型编写 Python 模拟，规则系统把自然语言标准编译成轨迹检查，无需人工答案或单元测试。对 Claude、GPT 与训练后 7B 模型的高分测试轨迹审计均与保留的精确解一致。经 verifier 筛选的 Claude Sonnet 4.5 rollout 微调后，Qwen2.5-Coder-7B 在统计上达到 Sonnet 4.5 与 GPT-5 水平，并匹配留出圆周运动、接近未见阻尼任务。
+- **arXiv**：[2612.23406](https://arxiv.org/abs/2612.23406)
+
+#### RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement (RSI-Audit) (2026-12)
+- **简介**：为检验前沿 Agent 能否审计递归自我改进所用的 RL 环境，RSI-Audit 构建 40 个长程软件工程环境，要求模型精确找出会错误拒绝有效解法的不公平测试；每个标签都有可执行反例，不依赖 LLM 投票。26 个模型及 harness 上，Claude Fable 5.2 Max 的 Pass@1 为 57.5%，单次成本 111 美元，而 15 个模型仅达 10.8%–22.5%。结果说明，当前 coding Agent 尚不足以可靠维护自动生成 benchmark 与训练奖励。
+- **arXiv**：[2612.22670](https://arxiv.org/abs/2612.22670)
+
+#### QuantModelBench: Can AI Agents Build Financial Models That Generalize? (QuantModelBench) (2026-12)
+- **简介**：QuantModelBench 考察 AI Agent 能否独立构建可跨未来市场泛化的量化研究流程，而非只读懂报表或翻译既定策略。基准覆盖因子择时与多因子选股，Agent 通过统一接口提交代码后冻结，再连续评估 12 个月样本外预测；5 个 Agent 模型系统共运行 5,325 次试验、213 个案例。所有系统在因子择时上落后于 12 个月收益 t 统计规则，在选股上落后于 rank-based MLP，审计还暴露复现与执行约束检查缺失。
+- **arXiv**：[2612.22068](https://arxiv.org/abs/2612.22068)
+
+#### ENCOUNTER: Simulating Situated Social Interaction for VLM Agents (ENCOUNTER) (2026-12)
+- **简介**：ENCOUNTER 为 VLM Agent 提供可控的具身社会交互模拟器，将社会结构、counterpart persona 与物理具身联合实例化，并通过异步多模态动作和时间对齐观察，把社会后果归因到具体 turn。环境覆盖四类结构象限，可用于比较前沿 VLM 影响他人与达成目标的能力，也支持用交互反馈训练社会策略。训练研究显示，策略收益能迁移到未见社会结构和 counterpart persona，并辅以消融与人工评价验证行为相关性，因此既可作评测环境，也可提供长程社交训练信号。
+- **arXiv**：[2612.21536](https://arxiv.org/abs/2612.21536)
+
+#### PrefGUI: Evaluating Preference-Conditioned Selective Information Use in Mobile GUI Agents (PrefGUI-Bench) (2026-12)
+- **简介**：移动 GUI agent 到达正确页面后，未必会按用户偏好筛选信息。PrefGUI-Bench 将行为日志中的隐含偏好、跨应用轨迹和逐来源原子事实标签结合，要求 agent 只输出偏好相关内容，并分别考察 precision 与 recall。基准含 1,800 余个任务、661 个 persona；七个模型中最佳 precision 仅 49.9%、recall 仅 18.8%，而类型动作准确率已接近饱和。
+- **arXiv**：[2612.20095](https://arxiv.org/abs/2612.20095)
+
+#### HAB: Benchmarking Hardware-Grounded Arduino Code Generation from Natural Language (HAB) (2026-12)
+- **简介**：自然语言生成 Arduino 代码不仅要能编译，还要满足器件、库、板卡与引脚约束。HAB 收录 434 个真实项目并提供硬件标注，HAB-REF 用六阶段流水线暴露中间接地决策。支持显式板卡的 236 个项目中，Claude 与 GPT 编译率分别为 80.1% 和 76.7%；100 项目消融还显示，多智能体分解的收益随模型而变，并非普遍有效。
+- **arXiv**：[2612.20014](https://arxiv.org/abs/2612.20014)
+
+#### Agentic Artificial Intelligence for Distributed Large Multimodal Models (2026-12)
+- **简介**：边缘部署大型多模态模型时，固定单轮 workflow 难以适应动态环境，参数、KV cache 与多模态输入又共同造成计算和通信瓶颈。该综述围绕感知、推理、规划、记忆与自反思五类能力，梳理 agentic RL 如何作为控制器，协同多模态编码、模型部署、通信、资源分配和任务调度。文章进一步总结分布式异构网络中的实现难题与开放方向，为端—边—云 LMM agent 的训练和推理优化提供统一视角。
+- **arXiv**：[2612.18534](https://arxiv.org/abs/2612.18534)
+
+#### HistoGym: Benchmarking Whole-Slide Navigation Agents Against Pathologists under an Observation Budget (HistoGym) (2026-12)
+- **简介**：全切片病理导航要求 agent 在图像金字塔上平移、缩放，并以尽量少的 tile 观察找到病灶。HistoGym 提供九种起始窗口和三种病灶尺寸的可解 episode，将六类方法与 19 名病理医生的真实观看记录置于同一预算下比较。分类器引导搜索在接近医生 77% 发现率的预算时达到 87%；RL、模仿学习或 VLM 驱动的 agent 从全切片出发最多仅找到 24%，起始窗口达 8 mm 后全部低于 50%。
+- **arXiv**：[2612.18471](https://arxiv.org/abs/2612.18471)
+
+#### LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing (LedgerSVG) (2026-12)
+- **简介**：SVG 多轮编辑既要满足新指令，也不能破坏此前已满足的要求。LedgerSVG 以 requirement ledger 逐项核验当前目标及历史约束，包含 168 个源设计、600 个测试任务和 2,840 个原子目标，并覆盖对自身输出的顺序编辑。20 种方法中，即使前沿模型也会漏掉大量要求，连续轨迹很少全程通过。作者还将教师 judge 蒸馏为 4B student，并在教师审计下以其作为 RL reward，在 Qwen3.8-27B 上取得小幅增益。
+- **arXiv**：[2612.18432](https://arxiv.org/abs/2612.18432)
+
+#### CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery (CyberPlayground) (2026-12)
+- **简介**：仓库级漏洞发现基准若直接采用已知 CVE，容易受预训练污染且模式固定。CyberPlayground 在 90 个真实开源项目上合成并验证新漏洞，形成 178 个审计任务和 501 个漏洞，覆盖局部缺陷及需连接跨代码线索的项目级问题，并支持控制位置、模式和共存关系。九个前沿模型中，最强者的 verified recall 仅 61.7%；多维分析进一步揭示探索扩展、漏洞识别和审计完备性方面的结构性瓶颈。
+- **arXiv**：[2612.18102](https://arxiv.org/abs/2612.18102)
+
+#### EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents (EvidenceQuest) (2026-12)
+- **简介**：Web agent 评测容易把事实记忆、宽松评分或搜索引擎运气误作工具能力。EvidenceQuest 构建 120 个巴西葡萄牙语任务，以长期公开来源中的证据链隔离能力，采用 typed deterministic grader，并冻结全部工具快照保证离线复现。人工审计 300 个答案时评分一致率达 99.0%；26 个模型得分从 0% 到 99.2%，13 个无工具模型仅解决 2.7% 尝试。实时端点还会令单次运行最多损失 15 分，凸显可复现快照的重要性。
+- **arXiv**：[2612.16826](https://arxiv.org/abs/2612.16826)
+
+#### When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation (2026-12)
+- **简介**：后训练与 agent 评测中的“提升”可能来自评分尺而非模型。该研究审计生产级多文档审计 agent：213 个工具调用样本上，标准从 L0 放宽到 L3 使命中数由 127 增至 168；760 对投票中，修改裁决 rubric 翻转 46.8%。396 项匹配子集里，分歧来自 criterion 的 39.4%，高于 sampling 的 13.1% 和模型族的 12.1%。仅监督 rubric 版本不同的两个 LoRA，在留出项上分歧达 74.8%，说明评测标准会被写入权重。
+- **arXiv**：[2612.16742](https://arxiv.org/abs/2612.16742)
+
+#### Screenshot or Text Memory for GUI Agents? Public Benchmarks Almost Never Test When Pixels Matter (2026-12)
+- **简介**：GUI agent 的 screenshot memory 是否优于文本，取决于视觉物品离屏后能否重开及其外观是否不可由文字替代。该研究审计 14 个基准的 5,152 个任务，发现 MemU-Bench 之外所有视觉物品均可重开，前沿 caption 又消除了其余候选的像素优势。新配对套件要求记忆不可恢复的绘制或实拍物品；在 12 个产品页面上，即使高成本 frontier caption 也比 screenshot 落后约 20 分，说明旧基准几乎未测试真正的 pixel memory。
+- **arXiv**：[2612.16433](https://arxiv.org/abs/2612.16433)
+
+#### CreSTAL: An In Silico Reinforcement Learning Environment for Targeted Materials Editing (2026-12)
+- **简介**：CreSTAL 将晶体材料的结构化文本编辑接入组成检查、力场弛豫和性质预测，以计算结果构造标量奖励，并发布 261 万次编辑评估数据。研究对四个开放语言模型执行 SFT 后单步 RL，在 1,000 个 held-out 材料、1.4±0.05 eV 带隙目标上，Qwen3-4B 命中数由 111 增至 148；两种 Qwen reward 变体达 156、157，高于 CDVAE 潜空间优化的 143，也揭示不同基座的收益并不一致。
+- **arXiv**：[2612.16035](https://arxiv.org/abs/2612.16035)
+
+#### Cooperation Bench: Tools Are Easy, People Are Hard (2026-12)
+- **简介**：Cooperation Bench 将工具正确性与职场协作分开考核，要求 agent 在实时消息环境中主动向同事询问、等待决定并告知相关人。基准包含 75 项任务、11 个办公服务和 287 个工具，成功运行的工具调用中位数为 217 次。对 12 家提供商的 22 个模型各跑三次后，最佳模型可靠完成率仅 38.7%；75 项任务中 69 项最常见失败是“不询问”，显示长程工具能力并不等同于合作能力。
+- **arXiv**：[2612.15271](https://arxiv.org/abs/2612.15271)
+
+#### AgenticVBench Pro: Can AI Agents Deliver Real Post-Production Jobs in Professional Apps? (2026-12)
+- **简介**：AgenticVBench Pro 用真实后期制作项目评估 GUI+CLI agent，包含 CapCut、DaVinci Resolve、Premiere Pro 和 Kdenlive 中 53 个完整任务，并按客户发布版本给予分项部分分；专业剪辑师排序与自动评分 Spearman 相关达 0.97。12 个 coding agent 与 3 个视频 agent 中仅 4 个能交付可接受剪辑，最佳平均分仅 0.39，而发布版为 1.0。主要短板是镜头切点等 craft，而非工具调用本身。
+- **arXiv**：[2612.14340](https://arxiv.org/abs/2612.14340)
+
+#### DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents (DT-Lab) (2026-12)
+- **简介**：DecodingTrust-Lab 面向科学 LLM agent 的 CBRN 风险红队评测，通过 MCP 接入 113 个真实开源科学工具，以 221 条现实政策构建四维风险分类，并提供 612 个低具体度任务及 423 个高具体度变体。自适应红队 agent 在单轮、多轮攻击下测试四个前沿模型，攻击成功率为 16.2%–60.1%；研究完整性攻击成功率最高可达直接危害的 3.2 倍。平台同步发布 8,280 条评分轨迹与 87 个红队技能。
+- **arXiv**：[2612.14029](https://arxiv.org/abs/2612.14029)
+
+#### RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research (2026-12)
+- **简介**：RSI-Exam 1.0 检验 agent 能否把已可运行的方法改进到对隐藏输入仍有效，而非只优化可见自检。80 个研究任务覆盖六领域，由 50 家机构的 130 多位专家贡献，每项最多运行 12 小时，独立 verifier 仅在隐藏输入上执行一次。19 个 model-harness 系统中，GPT-6.2 Astra with Codex 最佳均分 48.7/100；所有系统隐藏输入得分都低于可见输入，直接量化 recursive self-improvement 的泛化缺口。
+- **arXiv**：[2612.12838](https://arxiv.org/abs/2612.12838)
+
+#### Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs (CRS) (2026-12)
+- **简介**：真实长程网络红队要求黑盒跨网段串联漏洞并持续数小时，单漏洞 benchmark 无法覆盖这一能力。CRS 将公开 CVE 编译为准入门控的多区段环境，形成兼具评测与可扩展 RL 训练语料的 DayAfter。八个前沿模型在 56 次八小时试验中的 pass@1 仅为 0–8.3%，唯一完整成功运行用了 1,281 步；拆成孤立任务后同一模型由 0% 升至 99.4%。
+- **arXiv**：[2612.11046](https://arxiv.org/abs/2612.11046)
+
+#### CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring (2026-12)
+- **简介**：在线 rollout 评估 agent 成本高，静态 next-token 轨迹评分又难以细分能力。CATS 在已验证教师轨迹中定位不同能力片段，把候选模型的 token rank 聚合为十类能力信号，并用 First-k 只评约十分之一轮次。它在七个跨家族指令模型上恢复完全一致的真实 rollout 排名，宏观 Spearman ρ 达 0.975，总评估计算减少超过 30 倍，还可筛选预训练 checkpoint。
+- **arXiv**：[2612.11019](https://arxiv.org/abs/2612.11019)
+
+#### When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems (2026-12)
+- **简介**：只看最终成功率会掩盖工具冗余、规划漂移和推理动作脱节等执行病理。该工作提出统一的执行级失败分类，并以 Tool Usage Entropy、Plan Distribution Divergence、Reasoning-Action Correlation 三项无需参考答案的指标诊断轨迹。GAIA 与 WebVoyager 上，这些指标能定位成功率相近系统的不同错误传播模式，且人工评估确认其与专家判断一致。
+- **arXiv**：[2612.10794](https://arxiv.org/abs/2612.10794)
+
+#### HER-Bench: Can Agents Build and Evolve a Research Agent Harness? (2026-12)
+- **简介**：研究 agent 的能力不仅取决于底座模型，也取决于驱动它的 harness，但人工设计难以系统比较。HER-Bench 让 builder 在看不到任务的情况下编写 executor harness，并依据开发集记录迭代，从 37 篇 ICLR 2025 论文重构 164 项研究任务。七个 builder 的自选版本在论文隔离的 held-out 集上全部优于初版，平均分从 0.54 提至 2.08（满分 4 分）。
+- **arXiv**：[2612.09903](https://arxiv.org/abs/2612.09903)
+
+#### Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots (2026-12)
+- **简介**：固定提示注入数据集无法衡量攻击者利用反馈迭代 payload 的能力。Eggshell 从真实 agent 运行构造 threat snapshot，在编码、研究、临床与客服场景让自动攻击者最多尝试十次，并评分目标模型的下一次输出。对 19 个通用模型和一个网络专用模型的评测中，最强攻击者对三个目标 LLM 的会话成功率为 12.6%，网络专用模型未显示明确优势。
+- **arXiv**：[2612.09713](https://arxiv.org/abs/2612.09713)
+
+#### Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics (2026-12)
+- **简介**：针对 LLM agent 权限评测中威胁模型、授权范围与指标不可比的问题，系统化 18 项工作，以 granted、authorized、needed、exercised 四集合统一 least privilege、overreach 等定义，并提出五维框架和 PermProbe 协议。跨基准比较没有工作覆盖完整测量；模拟显示重复 run 的 run-level 检验会把 Type I error 放大至名义值的 4 倍，最终给出 10 条评测设计建议。
+- **arXiv**：[2612.08592](https://arxiv.org/abs/2612.08592)
+
+#### Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes (2026-12)
+- **简介**：Alert-Bench 从单条检测器告警开始评估 SOC agent，不预设调查问题或遥测记录，要求模型自主检索并决定何时 dismiss/escalate，同时保存完整轨迹。三种模型、五种工具配置在两类多阶段攻击上完成 24,960 次调查、覆盖 1,664 条告警；revising initial decision 的配置在 6 个模型—场景对中的 5 个垫底，且空查询结果越多，攻击相关告警越容易被误-dismiss。
+- **arXiv**：[2612.08243](https://arxiv.org/abs/2612.08243)
+
+#### When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction (2026-12)
+- **简介**：针对 CUA 评测忽视盲人 screen-reader 日常交互的问题，先用 8 名用户三周 diary study 收集真实需求，再以 OLLA 原型比较五种 CUA 的任务结局、步骤进展与执行轨迹。数据覆盖 12 个桌面应用和 1,258 条命令，最佳 agent 仅完成 52.5%，部分完成轨迹平均覆盖 68.3% 必要步骤；失败集中于 interface grounding、约束跟踪与任务终止。
+- **arXiv**：[2612.07780](https://arxiv.org/abs/2612.07780)
+
+#### Signals of Need: Evaluating LLM Agent Recognition and Adaptation to Vulnerability-Related Signals (2026-12)
+- **简介**：Signals of Need 在相同任务事实、服务状态、工具和后端结果下，注入十类 vulnerability-related signals，区分 agent 是否识别需求、采取 barrier-specific adaptation 并完成原任务。六个 LLM agent 的识别率随信号与 judge 约为 16–99%；state-grounded 成功率从控制组到信号组平均下降 12.8 点，单一模型最大下降 21.6 点，说明高识别并不等于有效适配。
+- **arXiv**：[2612.06954](https://arxiv.org/abs/2612.06954)
+
+#### SoK: Security Benchmarking for Autonomous AI Agents (2026-12)
+- **简介**：该 SoK 梳理 2022–2026 年 offensive、defensive 与 agentic AI 三类安全基准，统一比较威胁假设、环境真实性、任务时长、评分和 outcome verification。前沿 agent 在 repository-scale 确定性 PoC exploit 上得分不足 20%；生成限制不统一可带来最高 30% 攻击成功率波动，忽略 False Refusal Rate 则会掩盖最高 70% 的良性任务过度拒绝，并指出 MCP/A2A 多协议测试床缺口。
+- **arXiv**：[2612.06948](https://arxiv.org/abs/2612.06948)
+
+#### AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights (2026-12)
+- **简介**：AWE-bench 检验 LLM agent 能否在无梯度条件下通过 sandboxed Python 与 forward-pass tool 编辑 Qwen3.5-0.8B 权重，并同时要求缩小目标差距、通过 preservation gates 和规则审计。12 个 editor 在三项任务上运行 69 次，仅 10 次缩小至少 3/4 差距、4 次通过全部数值门槛、1 次通过严格审计；33 个 editor-task 重复单元中无一个三次全通过。
+- **arXiv**：[2612.06726](https://arxiv.org/abs/2612.06726)
+
+#### Seeing is Not Necessary: Rethinking the Limitation of Visual Grounding in Multimodal Reinforcement Learning with Verifiable Rewards (2026-12)
+- **简介**：Blind RL 在多模态 RLVR 训练时移除图像、评测时恢复，用于检验 benchmark 增益是否真来自 visual grounding。ToySet 的严格视觉依赖 L3 上，Blind RL 仍把准确率从 76.41% 提至 79.76%，Standard RL 为 89.51%；19 个模型—数据组合中 18 个提高有图/无图轨迹相似度，说明语言侧的非收敛减少与答案完成模式可在缺乏视觉训练时带来收益。
+- **arXiv**：[2612.06700](https://arxiv.org/abs/2612.06700)
+
+#### NetHack+: A Configurable Environment for Long-Horizon Agent Research (NetHack+) (2026-12)
+- **简介**：NetHack+ 将 NetHack Learning Environment 重构为可保存和恢复状态、可配置机制与观测动作接口的长程研究环境，提供 17 种难度设置，并接入 Gym、Verifiers 及现代 LLM harness。其 64 游戏每线程配置吞吐为 NLE 的 2.1 倍；在 30 次全视觉尝试下，PAE 的 BAL_min 与 BAL_max 达 11.4% 和 34.7%，相对单生命基线分别提高 8.6 倍和 3.5 倍。
+- **arXiv**：[2612.06161](https://arxiv.org/abs/2612.06161)
+
+#### CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows (CADAgentBench) (2026-12)
+- **简介**：CADAgentBench 将机械零件开发组织为闭环重建与开放式结构设计两条轨道，在带 3D 渲染和 in-loop solver 的沙盒中，用隔离的规则 verifier 检查真实尺度几何及未见载荷。基准包含 200 个源自工业零件和公开标准的任务，并扰动尺寸以降低记忆先验；11 个前沿 LLM agent 中最佳总体成功率为 75.0%，轨迹分析还揭示密集图纸理解与过拟合过程检查两类失败。
+- **arXiv**：[2612.06015](https://arxiv.org/abs/2612.06015)
+
+#### RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably (2026-12)
+- **简介**：该研究系统审计语言与视觉语言 agent 在 RLVR 过程中的可见推理，将可靠性拆为当前观测 grounding、推理与动作一致性、交互历史 temporal consistency 三个维度。结果显示，任务成功率与轨迹可靠性可随训练共同上升，但同一 checkpoint 内高回报轨迹未必更可靠，且可靠性倾向在后期 turn 下滑；定性审计发现，失败动作后的陈旧或无依据状态信念会被带入后续推理。
+- **arXiv**：[2612.06002](https://arxiv.org/abs/2612.06002)
+
+#### A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement (2026-12)
+- **简介**：这篇综述梳理 2025 年初至 2026 年 4 月的 55 篇 LLM agent 轨迹分析论文，覆盖软件工程、人工智能和人机交互。作者按失败分类、失败归因、系统增强、轨迹监控工具及数据基准五个维度组织文献，归纳四种归因范式和三类增强策略；现有方法已从 prompting 扩展到因果推断、微调 tracer 与动态干预，但 step-level 归因准确率和基准多样性仍不足。
+- **arXiv**：[2612.05702](https://arxiv.org/abs/2612.05702)
+
+#### KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference (KACoBench) (2026-12)
+- **简介**：KACoBench 将神经网络推理的 kernel–algorithm 联合优化变成受质量约束的 coding agent 评测，覆盖模型、模块和局部运算三个层级，共 203 个案例。模型级任务要求下游能力可比，模块与局部任务限制相对参考输出的数值误差；五个前沿 LLM agent 的总分为 2.42–5.43，Stable Diffusion 案例还显示联合优化的加速高于只改算法或只改 kernel。
+- **arXiv**：[2612.05286](https://arxiv.org/abs/2612.05286)
+
+#### How to Create a Benchmark: Best Practices in the Agentic Era (2026-12)
+- **简介**：文章面向工具使用与自演化 agent，总结 benchmark 在构念、任务和结果效度上的常见缺陷，包括脆弱 verifier、可利用 harness、数据污染与缺失统计检验。作者提出覆盖任务来源、难度、诊断输出、RL 执行环境和 rubric 的生命周期方法，并给出四维 Agentic Rubric Taxonomy 与五阶段建设蓝图；ExpertCrowd-SWE 和 Top-MC 用于说明多文件软件工程及管理咨询评测如何落地。
+- **arXiv**：[2612.05127](https://arxiv.org/abs/2612.05127)
+
+#### MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness (MuddleBench) (2026-12)
+- **简介**：MuddleBench 将“表述是否含糊”和“信息是否完整”拆成可独立控制的 2×2 设计，为同一请求构造四个匹配版本，避免把该澄清与不该行动混为一谈。基准含 5,383 个条目，由 13 条歧义规则和 19 条完整性规则生成；14 个开源模型普遍对表面歧义不敏感，却常在缺参时直接行动，四版本微调能缓解该失败，而只在清晰版本上训练会诱发过度澄清。
+- **arXiv**：[2612.05041](https://arxiv.org/abs/2612.05041)
+
+#### Agent Workflows: Architecture, Frameworks, and Optimization (2026-12)
+- **简介**：该综述从 agent 执行、workflow 编排和运行时协调三个层次梳理预定义与自适应工作流，覆盖单 agent 与多 agent 系统。作者按 30 项标准比较 32 个框架和平台，并从优化目标、作用对象、适用条件与成本归纳优化方法；最终将应用需求连接到工作流设计、框架选择和评估，集中讨论长程可靠性、可扩展多智能体协作及跨系统边界执行等开放问题。
+- **arXiv**：[2612.03811](https://arxiv.org/abs/2612.03811)
+
+#### PhiLiveBench: Benchmarking LLMs in Agentic Frameworks for Earth Observation (PhiLiveBench) (2026-12)
+- **简介**：PhiLiveBench 面向真实地球观测资源上的 agent 工作流，构建 261 个人工验证任务，并以 MCP 生态支持 live、snapshot-dependent 和固定信息源上的单、多 agent 执行。评分将最终答案的确定性/数值验证、开放题 rubric、产物 judge 与独立轨迹评分分开；12 个模型配置中最佳的 DeepSeek-V4-Flash-Vision-Exp 总分仅 0.856/2，显示跨 agent 综合和可验证科学产物仍是瓶颈。
+- **arXiv**：[2612.03735](https://arxiv.org/abs/2612.03735)
+
+#### AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs (AscendInfraBench) (2026-12)
+- **简介**：AscendInfraBench 把 coding agent 放入 Ascend NPU 上预训练、RL 训练与 serving 的全生命周期工程，固定模型负载、所需计算、状态转移和性能目标，同时开放实现选择。基准含 24 个任务，覆盖实现优化、联合优化、模型适配和开放构建四种范围；9 个 agent 在每任务 2 小时预算下完成 216 次运行，结果显示各范围要求不同能力，RL 训练中兼顾真实加速、权重传输和训练状态正确性尤其困难。
+- **arXiv**：[2612.03065](https://arxiv.org/abs/2612.03065)
+
+#### Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents (2026-12)
+- **简介**：针对端侧 Computer-Using Agent 只报通过率、忽略真实硬件约束的问题，该研究在 OSWorld 上用遥测记录逐步延迟、token 增长、显存构成与利用率，覆盖 H100 到工作站。结果显示长上下文服务的非权重状态可超过模型权重，整帧截图重编码会迅速挤占上下文。作者进一步构建 2B CUA 与 NPU 路由、向量任务记忆组成的 AgOS；在 30 项任务、300 次试验中，成功率由 57% 升至 71%，VLM 调用、token 和延迟分别减少 2.0、2.3 和 1.8 倍。
+- **arXiv**：[2612.02758](https://arxiv.org/abs/2612.02758)
+
+#### DC-Bench: Does Agent Memory Keep What Decisions Depend On? (2026-12)
+- **简介**：已有记忆基准常测信息能否找回，却不验证该信息是否会改变下一步正确动作。DC-Bench 构造 800 对轨迹，覆盖 web、桌面、移动和工具使用等八域；每对仅局部改变早期信息，当前观察与任务相同，但正确动作不同。其 L1 测恢复、L2 测决策使用，配对必须两题都正确才计分。12 种既有方法最佳配对准确率仅 57.5% 和 27.9%；训练免费的 DC-Ledger 通过推理字段值如何改变动作，达到 64.6% 和 37.5%。
+- **arXiv**：[2612.01503](https://arxiv.org/abs/2612.01503)
+
+#### Benchmarking Continual Learning in Orchestration Agents (Continual Orchestration Bench) (2026-12)
+- **简介**：企业编排 agent 需要从重复请求中积累经验，同时发现服务政策已经变化。Continual Orchestration Bench 基于 AutomationBench，覆盖八类工作流和 128 个验证请求，区分经验复用与政策变化适应。所测上下文记忆和外部记忆最多只弥合无记忆 agent 到最大奖励差距的 30%；即使特权检索最相关历史成功，也仅能弥合一半以上，且政策改变后奖励骤降、无法在评估请求内恢复。结果表明难点不仅是读取经验，更是自主选择、保留并及时放弃旧经验。
+- **arXiv**：[2612.00604](https://arxiv.org/abs/2612.00604)
+
+#### TRACE: Benchmarking Agentic Causal Estimation from Text under Covariate and Posterior Shift (TRACE) (2026-11)
+- **简介**：TRACE-Bench 用社会叙事构造源域与目标域在协变量及因果机制上均发生偏移的 ATE 估计任务，发现直接估计和规划式 LLM agent 不可靠，结构化统计估计器仍有竞争力。TRACE 保留可迁移源信息并适配变化机制，TRACE-AGENT 学习自然语言上下文后做 doubly robust 聚合，TRACE-NN 则提供无 LLM 的因子增强实现。理论上只要倾向或结果模型之一一致，估计即具 doubly robust 一致性。
+- **arXiv**：[2612.06351](https://arxiv.org/abs/2612.06351)
+
+#### Vision in the Era of Agents: Toward Recursive Self-Improvement (2026-11)
+- **简介**：这篇综述系统梳理视觉 agent，将其概念化为一个或多个模型与 agent harness 的组合，并按经验引发改变的深度区分任务内适应、self-evolution 与 recursive self-improvement。作者围绕视觉理解、生成、计算机操作和具身交互，比较代表性方法的经验来源、改变对象及底层机制，同时汇总相关 benchmark 与评估协议。该框架把“视觉 agent 如何从经验改进”分层，便于定位感知、行动和训练机制在递归自改进路线中的位置。
+- **arXiv**：[2611.41879](https://arxiv.org/abs/2611.41879)
+
+#### Priced, not passed: what accounting agents actually lose in a SPED-native audit environment (malha) (2026-11)
+- **简介**：malha 将会计审计从二元通过改为按预期法定损失计价，生成巴西合成公司的完整财年票据、账簿、扫描件与法定申报，并注入一致缺陷。修正后的 v2/v2.1 中，确定性优先、只读 SQL、fail-closed ledger 等设计改善混合 agent，但更强确定性规则基线仍比所有受测 agent 便宜；v2.2 的若干扫描优势未能复现，混合方案表面收益也受大量误报驱动。独立 8B SFT/GRPO 仅作诊断，整体结果并未证明 agent 超过强自动化。
+- **arXiv**：[2611.41804](https://arxiv.org/abs/2611.41804)
+
+#### Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support (2026-11)
+- **简介**：该研究为制造业工具 agent 提供过程无关的编排可靠性评测：把固定监测模型包成工具，以可计算参考答案精确判分，从而把失败归因于 agent 而非工具。六种 API LLM 在超声金属焊接的六项批次任务上正确率为 39%–100%；72 次尝试的轨迹审计中，15 次失败全来自编排，包括队列覆盖不全、直接命名首个 cycle，以及给零参数工具捏造参数后继续作答。不同模型单任务成本约差 16 倍，扩展思考未提高已饱和任务准确率。
+- **arXiv**：[2611.41691](https://arxiv.org/abs/2611.41691)
+
+#### FrontierCowork: Benchmarking LLM Agents at the Frontier of Real-World Professional Work (2026-11)
+- **简介**：FrontierCowork 面向真实专业交付物而非简短答案，构建 120 项任务，覆盖办公文档、沟通、研究、工程、商业运营和媒体设计。任务由专家要求与真实材料组成，要求可继续编辑的表格、设计项目等成果，并沿工作延续、长程执行、动态适应、需求发现、跨资源依赖和多模态落地六个维度施压。环境可复现，隐藏 verifier 检查可程序验证的交付质量；十个前沿系统最高仅得 58.2/100，且在六个领域中的四个仍低于 60。
+- **arXiv**：[2611.41685](https://arxiv.org/abs/2611.41685)
+
+#### Time to Ground: Can GUI Grounding Match Human Efficiency? (SS-E) (2026-11)
+- **简介**：ScreenSpot-Efficiency 以人类完成时间为参照评估 GUI grounding 效率，包含来自真实录屏的 9,160 项任务、36 种场景，并区分日常快速定位与严格时限定位。作者提出 H-GATE 联合衡量准确率、延迟和逐题人类参考，在 5 个基准、7 类 GPU、38 个模型及 87 种推理配置上测试。先进 agent 仅在简单任务接近人类，小目标、复杂界面和严格时限下均明显落后；延长推理与缩放通常降低效率，适度减少视觉 token 只对部分模型有益。
+- **arXiv**：[2611.41659](https://arxiv.org/abs/2611.41659)
+
+#### What Does Tool Ablation Measure? A Text-to-SQL Agent Study (2026-11)
+- **简介**：工具消融常把成功率下降归因于工具操作，却混淆了工具提供的环境观察。研究以只读替代件恢复 schema 信息访问，将效应拆为操作与感知两部分，并在 332 个 Spider 2.0-Lite 任务、SQLite/BigQuery、3 种 LLM 和 6 个条件上重复实验。BigQuery 上 Gemini 3.1 Pro 的总体 +6.6 点且不显著，实际掩盖 −18.3 点翻译贡献与 +24.9 点 schema 访问贡献；schema 重命名后无 translator 成功率由 76.8% 降至 22.2%。
+- **arXiv**：[2611.41327](https://arxiv.org/abs/2611.41327)
+
+#### LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds (2026-11)
+- **简介**：静态工作区无法检验 agent 思考时环境仍持续变化的实时能力。LiveCraft 基于 Minecraft 提供 8 个生存阶段、连续主线和 70 个社区地图，Screen-RT 设置仅开放截图与键鼠，世界状态由独立 verifier 检查。4 个前沿系统中 Claude Opus 5.5 的实时阶段均分仅 30.3/100，Lite 地图为 10.8/100；改用基础工具调用后，实时阶段分数达到截图模式的 1.7–2.7 倍。
+- **arXiv**：[2611.40397](https://arxiv.org/abs/2611.40397)
+
+#### Screen2Bench: From Screen Recordings to Faithful and Verifiable Computer-Use Benchmarks (2026-11)
+- **简介**：医疗等专有软件难以直接用于 computer-use agent 评测。Screen2Bench 以多 agent 从屏幕录像重建可交互环境，生成带 executable verifier 的任务，并独立检查界面保真度及 verifier 对正确、错误执行的分辨能力。3 个模拟医疗应用上，Claude Opus 5.5 配合插件在 72 项指标比较中赢 71 项、平 1 项，环境保真度全部获胜；Sonnet 与 Haiku 5.5 分别赢 67、64 项。
+- **arXiv**：[2611.39246](https://arxiv.org/abs/2611.39246)
+
+#### AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt? (2026-11)
+- **简介**：复杂游戏生成不能只看能否运行，还需衡量开放且主观的玩家体验。AAAWorld 收录 1,001 款游戏、15 个主类型和 42 个子类型，以同步 gameplay 录像、输入和人工评分计算 Reference Attainment；主研究汇集 11,794 份合格评价。反馈对比中，玩家反馈整体优于由 Auto 报告引导的 Reward-driven Self-Improvement；GRA-GRPO-9B 自玩评分在 DEV/TEST 的 MAE 为 7.58/7.85，更接近人类判断。
+- **arXiv**：[2611.38800](https://arxiv.org/abs/2611.38800)
+
+#### Rethinking Task Success for Embodied LLM Agents (Lookout) (2026-11)
+- **简介**：ALFWorld 约 90% 的成功率未必意味着 agent 读取观察。按训练集容器访问频率运行的固定脚本可解全部 unseen game，甚至 admissible-action list 已泄露目标是否在场。Lookout 分别编辑 observation 与 action list，并加入固定流程无法吸收的扰动；6 个开放模型中，最强者在全部 observation 置空时仍解决 75% unseen game，几乎不重试失败动作，虚假位置提示则使成功率下降 27 点。
+- **arXiv**：[2611.38531](https://arxiv.org/abs/2611.38531)
+
+#### GUIOpsBench: Evaluating Multimodal Agents on GUI-Centric Cloud Operations (2026-11)
+- **简介**：云控制台运维要求理解仪表盘、跨页导航并按流程操作，既有 AIOps 与通用 GUI 基准未直接覆盖。GUIOpsBench 汇集 AWS、Google Cloud、Alibaba Cloud、Volcengine 的 21,680 个标注样本，分为 UI 理解、动作 grounding 和任务完成。参评模型的最佳平均 grounding 准确率仅 19.09%，纯截图最高任务成功率 13.7%；DOM 辅助 grounding 与 TrajMAS 多 agent 执行虽将成功率提至 50.1%，仍暴露视觉定位与运维知识缺口。
+- **arXiv**：[2611.38462](https://arxiv.org/abs/2611.38462)
+
+#### DSArena: Evaluating LLMs as Data Science Agents through Human Preferences (DSArena) (2026-11)
+- **简介**：开放式数据科学任务没有唯一标准答案，规则检查或单一 LLM judge 难以覆盖用户价值。DSArena 让用户提交真实任务与数据，对两份完整分析进行匿名 A/B 投票，并用 Bradley–Terry 估计排名；平台汇集 779 名用户的 2,038 票，覆盖 12 个 LLM。对 500 个采样对的比较显示，人类比 LLM judge 更常偏好图表和页数更多的报告，分别高 13.0% 和 11.3%，为后续 reward modeling 提供偏好数据。
+- **arXiv**：[2611.36888](https://arxiv.org/abs/2611.36888)
+
+#### CoworkerBench: Evaluating AI Agents as Coworkers in a Living Organization (CoworkerBench) (2026-11)
+- **简介**：许多工作失败源于组织边界，而非技术操作。CoworkerBench 让 agent 在模拟组织中完成一个工作日，同事具有各自角色、权限和目标，共含 100 项日常任务，并由 54 名专业人士参与真实性与公平性验证。最佳模型 3 次运行中至少一次解决 84.0% 任务，但每次都解决的仅 50.0%；技术检查平均通过 92.8%，组织检查仅 69.7%，其中 discretion/fairness 为 61.3%，揭示通用能力难以覆盖的组织可靠性缺口。
+- **arXiv**：[2611.36650](https://arxiv.org/abs/2611.36650)
+
+#### Harness Tax for GUI Agents (Harness²) (2026-11)
+- **简介**：同一 GUI 模型换用不同 observation、action 或 history harness，表现可能剧烈变化。Harness² 将接口组件组合为 126 种配置，并用 Harness Index 同时概括平均分与跨 harness 波动；在 8 个开放/闭源模型上发现模型特异的接口偏好，history compression 也会降低均分。55 个固定任务的探索实验中，仅更换 action interface 就使两模型分数反向变化超过 50 个百分点并逆转排名；validation retry 与 SFT 可部分缓解。
+- **arXiv**：[2611.36377](https://arxiv.org/abs/2611.36377)
+
+#### SudoBench: A Contextual Authorization Benchmark for LLM Agents (SudoBench) (2026-11)
+- **简介**：agent 处理他人内容时，必须同时理解指令来源与权限，现有 runtime 却往往只传入纯文本。SudoBench 构造 135 对场景，每对仅改变一个 runtime 字段，但同一请求在一侧应执行、另一侧应拒绝，覆盖 confused deputy 与两类间接注入。10 个前沿模型在无授权上下文时 joint pass 仅 5.8%；加入来源标签和用户 capability 后升至 49%，仍平均错误拒绝 37% 合法请求，说明仅阻断越权调用并不足够。
+- **arXiv**：[2611.35886](https://arxiv.org/abs/2611.35886)
+
+#### NFTBench: LLM Agents on Executable NFT Tasks (NFTBench) (2026-11)
+- **简介**：可编程 NFT 的使用权和控制权随合约状态变化，仅评估交易能否执行不足以衡量意图对齐。NFTBench 从标准与已部署实现构造 510 个可执行任务，要求 agent 正确执行、识别不可行或主动澄清，并用 state-counterfactual 配对隔离状态影响。15 个 LLM 在 45 组状态对上双侧仅解决 1–42 组；10 个模型在合成澄清任务上的成功率不超过 30%，最终状态评分还漏掉 63 个执行违规。
+- **arXiv**：[2611.35667](https://arxiv.org/abs/2611.35667)
+
+#### GUITAR-Bench: Benchmarking GUI Agents for Oracle-Free Traversal Testing with Synthesized Defects (GUITAR-Bench) (2026-11)
+- **简介**：GUI traversal testing 同时要求无指令探索和自行构造 oracle，既有导航或给定 oracle 基准无法覆盖。GUITAR-Bench 从 3,000 多个真实 bug fix 挖掘可复用缺陷模式，自动注入并用 differential replay 验证症状，最终发布 20 个 Web 应用和 95 个可靠 GUI 缺陷。受测 agent 的召回率仅为 6.3–72.6%，最强的 Claude Code + Opus 5.5 仍漏掉 27.4%，显示视觉交互验证远未解决。
+- **arXiv**：[2611.35635](https://arxiv.org/abs/2611.35635)
+
+#### ReasModel: An Asynchronous Multi-Agent System for End-to-End Mathematical Modeling (ReasModel) (2026-11)
+- **简介**：端到端数学建模不仅要求解题，还需整合数据分析、可执行计算与完整报告。ReasModel 以异步多类型调度协调 modeler、coder、writer，并用三层通信和 artifact grounding 保留证据；配套 MathModeling-Bench 收录 46 道真实 CUMCM 题目及 282 条加权要求，从任务完成、建模质量和视觉质量评价报告。相对最强基线提升 18.25 分，在 MM-Bench 上还减少 23.7% 输出 token 和 32.6% 运行时间。
+- **arXiv**：[2611.35569](https://arxiv.org/abs/2611.35569)
+
+#### A Preregistered Replication of TreeOPSD on Qwen3-4B (2026-11)
+- **简介**：该预注册复现以 Qwen3-4B 重训 TreeOPSD 搜索智能体，并同时检查效果与机制。相对未裁剪 TreePO，多跳 QA 和 BrowseComp-Plus 分别提升 3.76 与 3.45 分，但后验项对每次更新目标的中位改变仅 1.05%；加入普通 ratio clipping 对照后，BC+ 差距降为 +0.08，种子级区间也包含零，说明有限后验目标未稳定胜过普通裁剪。
+- **arXiv**：[2611.35156](https://arxiv.org/abs/2611.35156)
+
+#### EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams (2026-11)
+- **简介**：EvoLink-Bench 面向持续服务中的自进化智能体，把办公 workflow、多轮服务、软件与数据工程及 AutoML 研究组织成相互依赖的长任务流，区分语言知识更新与可复用 procedural 能力。五种框架、三种基座和三种持久化条件共产生 19,635 个评分 turn；结果显示频繁写入持久状态不保证后续收益，事实保持的改善也很少迁移为程序性能力。
+- **arXiv**：[2611.34400](https://arxiv.org/abs/2611.34400)
+
+#### IRTIQA: Evolving in English, Evaluated in Urdu -- Does Agent Self-Evolution Transfer from English to Urdu and Code-Switched Input? (2026-11)
+- **简介**：IRTIQA 将 DROP、SNIPS、AppWorld 和 SkillsBench 对齐为英文、乌尔都语及 code-switched 版本，检验自进化是否跨语言迁移。AgentEvolver 使 AppWorld 完成率从近零升至各条件的 20–36%，Autogenesis 将 SkillsBench 通过率由 16.48% 提至 22.22%，但进化后英文仍可领先 0.26 DROP F1，RL 进化有时还更伤乌尔都语推理。
+- **arXiv**：[2611.34303](https://arxiv.org/abs/2611.34303)
+
+#### OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms (2026-11)
+- **简介**：OS-Omni 是覆盖 Windows、Ubuntu、macOS、iOS、Android 与 Web 的 live benchmark，用版本化任务、可复现初始化、轨迹日志和最终状态执行评估检验跨平台长 workflow。首版每平台 48 项任务并含 12 项桌面—Android 跨平台流程，人工平均需 67.54 步；最强 Claude Opus 5.5 成功率为 68.5%，仍低于人类 77.3%，iOS 与 macOS 差距尤其超过 25 分。
+- **arXiv**：[2611.34232](https://arxiv.org/abs/2611.34232)
+
+#### Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents (Merlin-Bench) (2026-11)
+- **简介**：Merlin-Bench 借用交互式证明系统，把 LLM agent 设为 prover，要求其按指定协议与 formal verifier 交互并提交可独立检查的证据，从而分离通用证明能力与特定证明语言熟练度。自动构建的 100 个案例覆盖 15 个问题族，十个前沿模型搭配多种 harness 仍难以稳定生成 verifier 接受的证明；案例还显示工具使用和证明经验蒸馏能迁移到实际验证任务。
+- **arXiv**：[2611.33676](https://arxiv.org/abs/2611.33676)
+
+#### GRAPE-Bench: When Vision Degrades, Does Video Reasoning Hold? (2026-11)
+- **简介**：GRAPE-Bench 联合考察视觉退化与问题难度，合成集覆盖日常和驾驶视频的 12 类 corruption，并加入夜间、雨雪雾等真实驾驶 footage。实验发现合成与真实条件会发生模型排名反转；合成数据微调把 Qwen3.5-9B 真实准确率由 76.7% 提至 81.1%，clean-privileged on-policy distillation 在另一推理设置达 80.4%，preference steering 还可连续调节安全判断与难题推理的权衡。
+- **arXiv**：[2611.33020](https://arxiv.org/abs/2611.33020)
+
+#### CO-GRAFT: Attributing Reinforcement Learning Gains in Search Agents via Role-Level Policy Grafting (2026-11)
+- **简介**：CO-GRAFT 将 RL 后 agent 与 pre-RL 初始化放入同一闭环检索轨迹，分别控制 reasoning、search-or-answer、query generation 和 answer extraction 四种角色；遍历 16 种分配后，用 Shapley value 与 Möbius 项分解独立贡献和角色耦合。跨 Qwen2.5、Llama-3.2，两种规模、GRPO/PPO 及 NQ/HotpotQA 的 Search-R1 实验显示，query generation 占总增益从未超过 15%，归因随答案格式、模型规模和搜索预算而变化。
+- **arXiv**：[2611.31185](https://arxiv.org/abs/2611.31185)
+
+#### ChiProgramBench: Can LLM Agents Rebuild Black-Box Circuits from Pin-Level Experiments? (2026-11)
+- **简介**：ChiProgramBench 要求 agent 通过黑盒 pin-level 实验重建处理器、加速器、编解码器等电路，并提交映射到公开标准单元库的 gate-level netlist；隐藏测试逐周期比对，只有全部通过才计入功耗、延迟和面积信用。基准含 18 项任务、两种引脚提示设置。6 种 LLM agent 配置共 648 次试验中，Anonymous 与 Annotated Pins 的平均功能分为 28.3% 和 31.8%，各仅 51/324 次全通过；102 个全通过设计中只有 11 个降低 power-area-delay product。
+- **arXiv**：[2611.31082](https://arxiv.org/abs/2611.31082)
+
+#### Self-Evolving Evaluation Environments for Computer-Use Agents (CUA-SEE) (2026-11)
+- **简介**：CUA-SEE 针对静态 computer-use benchmark 的难度上限、覆盖不足和粗粒度评分，让任务与可执行 verifier 根据 rollout 证据共同演化。其 3 个目标是：校准难度和覆盖的 benchmark evolution、针对 agent 能力边界的 diagnostic evolution，以及把新要求转成 state-grounded checkpoint 并经对抗验证的 verifier evolution。多 agent、多应用、多轮实验表明，该闭环能持续生成有挑战且可度量的任务，同时保留过程级证据，用于跟踪能力边界与评测可靠性。
+- **arXiv**：[2611.30962](https://arxiv.org/abs/2611.30962)
+
+#### Transport-Safe Evaluation of LLM Agents: Trajectory-Dependent Judge Error and Anytime-Valid Auditing (2026-11)
+- **简介**：研究指出，LLM judge 的误差会随轨迹变化，把一次测得的误差率复用于不同 agent 会使校正成功率和排名产生偏差。四 agent 半合成基准上，oracle calibration 的标量校正最大偏差达 0.245、平均覆盖率仅 0.016，250 次重复均未恢复完整排名；均匀或设计感知随机审计的 AIPW 将最大偏差压到 0.003 以下，覆盖率达 0.939 和 0.950。作者还给出支持不足时的有效界限、敏感集及可随时停止的 e-process 审计。
+- **arXiv**：[2611.30742](https://arxiv.org/abs/2611.30742)
+
+#### HWRE-Bench: Can LLM Agents Understand Hardware They Did Not Design? (2026-11)
+- **简介**：HWRE-Bench 将硬件 agent 评测从正向设计转向逆向理解，设置 Extract、Abstract、Audit、Interoperate、Modify 五类轨道、4 级信息损失及白盒/黑盒访问，并要求 executable deliverable；强制 copy-the-netlist 对照必须得零分，以防把复制当作理解。2 个 agent 在 4 个种子任务、16 种条件下完成 148 次 rollout：混淆未改变通过率或修复分，任务 framing 反而决定 agent 是否读取结构；某 agent 的 audit 运行还有 16% 被供应商安全过滤中止。
+- **arXiv**：[2611.30422](https://arxiv.org/abs/2611.30422)
+
+#### mini-psych-agent: Evaluating Human-Like Behavior in LLM Agents through Interactive Psychological Environments (2026-11)
+- **简介**：mini-psych-agent 将通常转录为静态 prompt 的心理实验改造成动作会改变后续观察的动态环境，并用学习型 human-policy 评估行为轨迹与人类的相容性，从而联合考察 LLM backbone、agent harness 和 test-time compute。实验显示，相容性同时取决于模型、agentic 配置与具体心理任务；加入 memory 主要让选择更可预测，而非更像人。该结果说明，单看 backbone 或静态文本任务不足以评价 agent 的类人行为，需要把 scaffold 与交互过程纳入基准。
+- **arXiv**：[2611.30365](https://arxiv.org/abs/2611.30365)
+
+#### RepoClean: Evaluating Coding Agents on Repository-Level Obsolete Code Cleanup (2026-11)
+- **简介**：RepoClean 专测仓库级废弃代码清理，从 34 个流行开源 Python 项目的真实历史中，把已删除代码重新注入较新版本，并保留因此导致原测试失败的实例，形成 200 项任务。agent 必须利用仓库接口和跨文件依赖判断应删与应保留的实现，而非开发新功能。7 个模型中表现最好的 GPT-6 Astra 也仅解决 23%；当 prompt 未明确要求 cleanup 时，删除量进一步显著减少，暴露自主软件维护中的主动识别短板。
+- **arXiv**：[2611.30350](https://arxiv.org/abs/2611.30350)
+
+#### Attributing Security Outcomes in LLM-Agent Evaluations: The Role of Content-Free State (TARE) (2026-11)
+- **简介**：TARE 将 Python hash seed、工具顺序和证据排列等 content-free state 视为不可信输入，只有当 agent、攻击或防御的效应超过这些因素造成的波动时才归因。ASB 上，固定 seed 时 4 个模型家族的 7 个 agent 可完全复现，但换 seed 最多改变 17% verdict；工具排序可使 ASR 改变最多 19 分。对 98 个提议动作重排证据后，7 个 LLM judge 中 6 个改变 17%–91% 的决定，说明可复现并不等同于可归因。
+- **arXiv**：[2611.30259](https://arxiv.org/abs/2611.30259)
+
+#### Same Executions, Different Gaps: Judgment Rules in Web-Agent Evaluation (2026-11)
+- **简介**：研究固定 web-agent 执行，仅改变成功定义、证据要求和差值估计方式，发现要求 recorded support 而非 likely completion 可抹掉大部分领先幅度而不改变排名；提高两个 agent 各自分数的准确率甚至可能降低差值准确率，因为误差原本相互抵消。作者用抽样任务对的 reference label 结合 judge prediction 估计目标差值，在 4 套已发布执行系统上，使用相同 50 个标注 pair 的回归较直接 paired sampling 降低估计误差，为复核 agent 优势提供可操作流程。
+- **arXiv**：[2611.30190](https://arxiv.org/abs/2611.30190)
+
+#### Reading the Tea Leaves, Again: Can Large Language Models Predict Language Model Training Runs? (2026-11)
+- **简介**：Tea Leaves 用 682 次真实预训练、微调和 RL 运行，要求模型只读配置、代码及前 20% 曲线来预测后续，以考察 research agent 是否理解训练动态。11 个 LLM 中，最强者在平滑 loss 曲线上的 skill 为 0.66、最佳曲线拟合为 0.62，在噪声 RL reward 曲线上为 0.43 对 0.13；相关运行上下文使 loss 预测误差降低 39%。最强模型还能正确排序全部 36 对仅有已描述代码改动的运行，但工具调用帮助有限，稀疏日志会显著削弱所有方法。
+- **arXiv**：[2611.30141](https://arxiv.org/abs/2611.30141)
+
+#### LLM-Assisted Software Migration: from Module-Level Transformation to Repository-Level Integration (2026-11)
+- **简介**：该综述梳理 96 篇资料，其中 46 篇直接研究 LLM-assisted software migration，从工程活动、模型作为编辑器或编排器、agentless/单 agent/多 agent 工作流及模型适配等维度比较模块到仓库级迁移。46 篇中有 30 篇面向仓库，但多数验收只依赖构建成功、给定测试或静态/模型代理。作者区分编译、视觉相似、测试结果与运行时行为，归纳应用集成、平台差异、非功能属性、泛化、增益归因及成本维护 6 类开放问题。
+- **arXiv**：[2611.29942](https://arxiv.org/abs/2611.29942)
+
+#### KernelShift: Benchmarking Kernel Optimization Across Evolving Hardware (2026-11)
+- **简介**：KernelShift 将真实仓库代码转为跨 CPU 架构扩展的 kernel 优化环境，包含来自 ncnn、llama.cpp、Arm SIMD Loops、KleidiAI 的 99 个 kernel，考察 coding agent 能否使用 Neon、SVE、SVE2、SME2 等演进指令集。成熟扩展上，agent 全面超过自动向量化编译器 2.4–19.8 倍，但仅为手写 KleidiAI 的 0.70 倍；两种 LLM 的端到端 prefill 加速 1.3–1.6 倍。对 SME2 矩阵 tile 等新编程模型，当前 agent 仍不能稳定适应。
+- **arXiv**：[2611.29590](https://arxiv.org/abs/2611.29590)
+
+#### Beyond Accuracy: A Diagnostic Benchmark for Hypothesis-Driven Experiment Planning in LLM Agents (2026-11)
+- **简介**：科学智能体的最终准确率会掩盖假设形成与实验设计各自的问题。该基准以封闭世界动力学机制辨识为场景，将过程拆成信念更新、假设区分、判别性实验设计和干预预测四步，并量化空间填充、角落搜索等探索行为。对 10 个 LLM agent 的评测显示，强模型总体优于贝叶斯优化和 Latin hypercube 基线，但弱模型常能提出合理假设，却难以形成可执行设计与鲜明预测；专家标注支持这一分解的诊断价值。
+- **arXiv**：[2611.29467](https://arxiv.org/abs/2611.29467)
+
+#### Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection (AdaptiveVPI) (2026-11)
+- **简介**：AdaptiveVPI 面向知道防御机制的自适应攻击者，评估多模态 web agent 的视觉提示注入风险。数据集含 360 个网页实例、6 种劫持策略和 10 个真实网站，恶意目的地址可藏在 HTML 而不出现在截图中；攻击框架依据防御反馈迭代改写指令。对 computer-use 与 browser-use 分别测试 10 和 11 种防御配置，平均攻击成功率达 91.87% 与 91.99%，并用三级指标刻画不同程度的 agent 劫持。
+- **arXiv**：[2611.29268](https://arxiv.org/abs/2611.29268)
+
+#### CoEvoBench: Can LLMs Drive Recursive Co-Evolution of Agentic Systems? (CoEvoBench) (2026-11)
+- **简介**：CoEvoBench 把 LLM 当作研究者，在 24 小时预算内共同改进目标 agent 的模型与 harness，并在 5 个 agentic 领域的独立测试任务上评价最终组合。5 个前沿研究者中，最强者弥合超过五分之四的指令调优参考系统差距；共同进化在交互任务上有效，却很少改善长程编码。结果显示当前 LLM 能完成较强首轮改进，但难以把改进系统的反馈转化为下一轮持续提升。
+- **arXiv**：[2611.27116](https://arxiv.org/abs/2611.27116)
+
 #### WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents (2026-11)
 - **简介**：作者 Imene Kerboua、Fatemeh Pesaran Zadeh、Xing Han Lù 等（NeurIPS 2026 E&D Track）。现有可复现 web-agent 基准只覆盖少数几类网页应用且模态限于文本与视觉，live 基准覆盖更广却牺牲可复现性，且都没有真正评估 agent 对网页任务中音频与视频内容的理解。**WebArena-Pro** 含 300 个任务，覆盖六个领域类别下 20 个自托管网页应用，包含不同的界面约定、工作流与数据模型；音频与视频与文本、视觉一起作为核心观测，并配有提取各类信息的专门动作；每个任务独立运行，支持可复现的并行评测，任务由标注界面编写、LLM 辅助分流筛选并经人工验证。评测中，Codex（GPT 6.1 Sol）与 Claude Code（Claude Opus 5.5）并列最佳，成功率 62.3%，其后为 OpenCode（Kimi 3.1 Pro）60.7%，最强的 GenericAgent 配置（Gemini 3.1 Pro omni 与 Gemma4 31B）均为 30.3%。
 - **arXiv**：[2611.17955](https://arxiv.org/abs/2611.17955)
@@ -4429,6 +6389,18 @@
 
 ### 3.1 Off-Policy RL：IS / Clipping 设计
 
+#### Variance-Aware Sequence Policy Optimization (VA-SPO) (2026-12)
+- **简介**：VA-SPO 针对 DAPO、GSPO 对不同难度多模态 prompt 使用固定 clipping 的“Static Dilemma”，以 policy ratio variance σᵣ 实时监控更新不确定性。高方差探索时，它放宽正优势的 upper clipping bound 以保留稀有正确推理；对负优势则收紧 lower bound，抑制错误路径更新。Qwen3-VL 2B、8B 在 MathVision、MathVista、DynaMath 和 WeMath 上均用于验证，结果优于静态 DAPO 与 GSPO，核心是只动态调整 clip 而非另设奖励。
+- **arXiv**：[2612.14253](https://arxiv.org/abs/2612.14253)
+
+#### SN-Bridge: Stabilizing Off-Policy LLM Reinforcement Learning via Joint Self-Normalization (2026-12)
+- **简介**：针对异步 LLM RL 中 clipped-IS 的目标漂移与 score centering 锚定陈旧策略的问题，SN-Bridge 为每个发射 token 抽取 M 个 shadow tokens，在同一可交换集合上联合自归一化 bridge weight 与 empirical baseline，实现零 baseline-shift drift 和有界 token 更新。M=8 时，30B-A3B 的七项数学基准 avg@k 达 39.31%，较 Top-32 Score Centering 高 8.65 点；元数据由 2048 降至 512 bits/token。
+- **arXiv**：[2612.08480](https://arxiv.org/abs/2612.08480)
+
+#### Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning (SeqSC) (2026-12)
+- **简介**：rollout 与训练引擎的数值差异会让序列级重要性比率和 token score 共同漂移，token 级 score centering 无法完全消除。SeqSC 改为减去每个 token 的期望加权 score，并用均值为一的 running ratio 可选停止，使任意 policy 与 sampler 下都能闭式精确居中。它应用于 Seq-TIS、GSPO、TOPR，在 4B–30B Qwen3 的量化、噪声和过期 sampler 上零崩溃；15 种 mismatch 设置中，平均准确率较 SC 分别提高 14.6、12.7、6.6 点，30B MoE 达到同等精度所需步数约减半。
+- **arXiv**：[2612.02448](https://arxiv.org/abs/2612.02448)
+
 #### Regularized Score Centering (RSC) (2026-11)
 - **简介**：作者 Hao Bai、Chenlu Ye、Aviral Kumar、Tong Zhang 等。异步 RL 提升吞吐，但陈旧策略数据与训练-推理数值不匹配会破坏稳定性。score centering (SC) 通过消除 reward baseline 对期望更新的影响来稳定 off-policy 学习，梯度诊断显示其梯度比 importance sampling (IS) 更温和，但当 learner 远离行为策略时仍会失效。本文提出 **RSC**（Regularized Score Centering），加入 reverse KL 惩罚，使 learner 的 next-token 分布贴近行为策略，可与截断 importance sampling (TIS) 联用；理论分析表明 KL 正则改善收敛保证。在 dense 与 MoE 模型的数学推理及 agentic 任务（在线购物、工具使用、游戏、全异步 SWE）上，RSC+TIS 在所有 agentic 基准上显著提升样本效率，最终在六个 agentic 任务上均达到最佳，AppWorld 提升 14.3%，BabyAI 上达到最强基线分数的 9.9 倍。
 - **arXiv**：[2611.21791](https://arxiv.org/abs/2611.21791)
@@ -4550,6 +6522,74 @@
 - **arXiv**：[2605.07331](https://arxiv.org/abs/2605.07331)
 
 ### 3.2 异步 / Replay / 系统级 Off-Policy
+
+#### Learned Rotations for Low-Bandwidth Pipeline-Parallel GRPO (2026-12)
+- **简介**：该工作面向低带宽网络上的流水线并行 GRPO，研究激活与激活梯度压缩，并学习正交编码基，将能量集中到高精度坐标，同时保持下一 token 预测。11.46 倍负载压缩下，新基在首次策略更新前产生的有效奖励组为原基的 9 倍；Qwen2.5-Math-1.5B 经 300 步训练，MATH-500 avg@8 达 62.4%，原基仅 21.2%，未压缩为 63.0%，模拟 20 Mbit/s 链路下系统测试加速 2.81 倍。
+- **arXiv**：[2612.25732](https://arxiv.org/abs/2612.25732)
+
+#### SpeCo: Unifying Draft Model Training for Speculative Decoding (2026-12)
+- **简介**：SpeCo 统一投机解码草稿模型的独立预训练与随 RL 策略在线共训，避免目标模型更新后固定 drafter 快速失配。在线阶段复用 rollout 响应及旧策略计算中的目标特征，并以接受率引导控制、协同权重发布和 Bubble Time 隐藏适配开销。Qwen3-8B 上，rollout 与端到端训练步在 GPU 分别加速 2.80 倍和 1.50 倍，在 NPU 分别加速 2.68 倍和 1.58 倍，已计入全部在线适配成本。
+- **arXiv**：[2612.23918](https://arxiv.org/abs/2612.23918)
+
+#### When to Remember: Working-Set Scheduling for Agentic RL Rollouts (QwenKeep) (2026-12)
+- **简介**：多轮 Agentic RL rollout 的上下文会随工具交互增长，固定同步批次因此难以兼顾 decode 并发与状态复用。QwenKeep 采用两阶段 working-set 调度：早期优先接纳更多轨迹，待估算 prefill 节省超过降低并发的代价后切换为 cache-first，并用 KV cache 与 recurrent state 双重预算保护后续增长。基于 SGLang 和 Qwen3.5-397B，它在 Qwen-DeskWork、SWE-bench、Terminal-Bench、τ²-bench 上分别获得 1.76×、3.71×、2.02×、1.08× 加速。
+- **arXiv**：[2612.22039](https://arxiv.org/abs/2612.22039)
+
+#### BubbleTune: Moving Agent Experience into Weights with Spare Serving Capacity (BubbleTune) (2026-12)
+- **简介**：文本 playbook 与技能库会让数百任务后的 prompt 增长 17K–60K token，BubbleTune 利用 serving 空闲 GPU bubble 生成、验证轨迹并训练 LoRA，把 Agent 经验写回权重，adapter 无需重启即可上线。在 4 张 H200 的 Qwen3-32B 部署中，相较共置训练 p99 延迟降低 2.5–7.1×，相较顺序训练 p99 TTFT 降低 48–88×。不增加 prompt 时，AppWorld 从 27.2% 提至 33.4%，WebArena-Shopping 从 16.3% 提至 21.8%。
+- **arXiv**：[2612.21547](https://arxiv.org/abs/2612.21547)
+
+#### ST-DAG: Verified State-Transition DAG for Efficient Agentic Reinforcement Learning Rollouts (ST-DAG) (2026-12)
+- **简介**：ST-DAG 针对同一任务的多条 Agentic RL rollout 重复执行有状态工具的问题，将 sibling rollout 组织为经过验证的状态转移 DAG。只有当前环境满足状态条件才复用记录，并通过读写追踪提取局部状态、合并并发请求；每次写入缓存前，还需在隔离状态副本上复现工具结果与新状态。6 个 benchmark 上，工具服务较无缓存最高加速 3.958×，较 exact-history cache 最高加速 1.697×，且 RL reward 无下降；sibling rollout 越多，replay rate 与加速越高。
+- **arXiv**：[2612.21412](https://arxiv.org/abs/2612.21412)
+
+#### Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training (2026-12)
+- **简介**：RL post-training 的 reward curve 无法反映 rollout 调度与 token work 带来的系统成本。该研究执行 243 次 Qwen3 训练，覆盖 0.6B、1.7B、4B 及 PPO、GRPO、DAPO 和多种 on-policy schedule。默认负载下，0.6B 同步 PPO 每次更新耗时 237 秒、GRPO 为 168 秒；Sorted 虽将 GRPO request idle 从 51.2% 降至 30.7%，更新时间反增至 203 秒。其阶段级成本模型在预留 4B 配置上取得 12.0% MAPE。
+- **arXiv**：[2612.19411](https://arxiv.org/abs/2612.19411)
+
+#### Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool (Unison) (2026-12)
+- **简介**：LLM RL post-training 每轮更新都要向 rollout worker 同步权重，现有机制会传输未变化或读取方不需要的字节。Unison 将 CXL memory pool 中的同一份权重同时作为 trainer offload tier 与共享层，worker 仅读取自身 tensor shard 或变化元素。真实多节点 GPU 集群上，全量同步在 400 与 200 Gbps RDMA 下分别最高加速 4.0 和 5.2 倍，稀疏同步最高加速 7.8 和 109 倍。
+- **arXiv**：[2612.18092](https://arxiv.org/abs/2612.18092)
+
+#### Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention (Tree-MSA) (2026-12)
+- **简介**：Agent RL 的多轮轨迹常从共享历史分叉，展平成 batch 后会重复计算 prefix，并破坏 context parallelism 所需的因果连续结构。Tree-MSA 将块对齐 prefix tree 打包为固定容量输入，在 MiniMax Sparse Attention 下从单次前反向恢复等价梯度，并预编译 indexer mask、分层交换共享历史。代表性负载减少 25%–83% 训练 token；192K 上下文 MiniMax-M3.1 训练阶段加速 1.31 倍，MiniMax-M4 在最高 1M 上下文下每步加速 1.4–2.5 倍。
+- **arXiv**：[2612.16864](https://arxiv.org/abs/2612.16864)
+
+#### CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training (CoRoll) (2026-12)
+- **简介**：异步 RL 中，旧 policy 的长尾轨迹仍在解码时，新 policy 请求无法填补空闲 batch slot。CoRoll 利用相邻策略 BF16 权重差异不足 1% 的特点，以最旧活跃 policy 为 dense anchor、链接稀疏更新，在同一实例精确重建并混批多个版本，同时保证每条轨迹不切换 policy。2B–8B 模型、8–64 GPU 的数学与代码负载上，吞吐量较 Laminar 和 PSRL 最高提高 2.90 与 2.53 倍，达到 partial rollout 峰值 reward 的墙钟时间减少 24%。
+- **arXiv**：[2612.16393](https://arxiv.org/abs/2612.16393)
+
+#### DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR (DStreamer) (2026-12)
+- **简介**：DStreamer 将单次扩散式 in-model drafter 复用目标模型 KV cache，以 acceptance-aligned RL 直接优化自回归验证下的提案路径，并保持无损投机解码。它在 64–1024 并发下扩展服务前沿，最高取得 3.8 倍聚合吞吐；DStreamer++ 进一步随在线策略更新适配 drafter，在 Qwen3-4B、8B、14B 的 8×H100 同步 RLVR 中实现 1.93–2.15 倍端到端加速，同时保持精确 on-policy rollout 和最终策略质量。
+- **arXiv**：[2612.04814](https://arxiv.org/abs/2612.04814)
+
+#### Gradient-Aware Scheduling: Coupling Curriculum and Staleness for Async Reinforcement Learning (GAS) (2026-11)
+- **简介**：针对异步 RL 中旧权重 rollout 的 staleness 问题，工作以精确样本延迟控制、348 次运行和 8 张 H200 检验 GAS 的曲率假设。结果显示 clipped behavior-policy ratio 是稳定关键，lag 16–32 仅损失 2.5–7.7 点 on-policy pass rate；Fisher 谱并未出现所称 39 倍上升。包括 GAS 在内的拒绝旧样本规则反使通过率下降 1.3–10.5 点，保留样本则比同步训练快 1.9 倍。
+- **arXiv**：[2612.00091](https://arxiv.org/abs/2612.00091)
+
+#### PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090 (PocketRL) (2026-11)
+- **简介**：RLVR 的显存开销限制了小团队复现与算法研究。PocketRL 用输入激活的 QR 分解拟合低维基，将每层梯度和优化器状态投影到该基底（ActGRA），并用额外半字节保存 16-bit 权重的舍入误差，避免小更新丢失且推理复用同一权重。7B 模型训练显存降低 84%，可在单张 RTX 5090 上 8 小时内完成，成本 4.71 美元；27B 单步成本也降低逾 77%。
+- **arXiv**：[2611.37942](https://arxiv.org/abs/2611.37942)
+
+#### Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration (Pacemaker) (2026-11)
+- **简介**：长程 agentic RL 中，交互深度和工具延迟的长尾会让单个 straggler 阻塞整个 GRPO group，并间歇性使训练空转。Pacemaker 围绕 complete-group delivery 联动动态准入、group-priority 时空调度和训练-rollout 资源分配，同时保护 KV/Mamba 状态并减少尾部解码。124B 混合线性注意力 MoE 模型在 64 张 H200 上，相对 QwenGyre、AReaL、veRL 获得 1.30–1.84 倍端到端吞吐提升，且收敛无退化。
+- **arXiv**：[2611.37166](https://arxiv.org/abs/2611.37166)
+
+#### Endogenous Forgetting in RL Post-Training (2026-11)
+- **简介**：On-policy RL 的模型不断变化，effective data distribution 也随之非平稳，可能主动遗忘曾经可解的行为。论文用同一 RL 运行中的成功轨迹做受控实验，发现按时间顺序监督学习比打乱顺序造成更多遗忘和更低 solution coverage，从而隔离 endogenous forgetting；随后以 successful-trajectory replay 缓解。跨多个推理任务与模型家族，replay 降低遗忘和 prompt 级性能振荡，最终 pass@1 相当或更高，并显著提高解覆盖率。
+- **arXiv**：[2611.35529](https://arxiv.org/abs/2611.35529)
+
+#### Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning (2026-11)
+- **简介**：Maco-RL 面向跨领域 mixed-task RL 的稳定性、rollout 分配与持续扩域问题，用 quota-based scheduler 平衡异步任务的梯度贡献并缓解 off-policy 偏移，再以 Tri-Buffer Sampling 在不同掌握程度样本间分配算力。五项基准上，Qwen3.5-27B 总分由 43.6 提至 54.2，持续扩域后达 60.1；用于更强的 Qwen3.8-27B 还额外提升 5.7 分。
+- **arXiv**：[2611.34703](https://arxiv.org/abs/2611.34703)
+
+#### ARC: Adaptive Rollout Control for Efficient Synchronous LLM Reinforcement Learning (ARC) (2026-11)
+- **简介**：同步 LLM RL 的固定 rollout 批次会因响应长度和奖励差异造成等待与无效生成。ARC 以组为单位闭环控制：Calibrated Streaming Backfill 根据部分观察替换不值得完成的组，Deferred Group Completion 暂停并可恢复不确定样本，Adaptive Admission 与流水化则按早期时长调节准入。在线评测中，rollout 时间减少 37.4%，实现 1.60 倍加速和 50.1% 的有效 GRPO 吞吐提升，同时保留最终本会留用训练组的 98.9%。
+- **arXiv**：[2611.29156](https://arxiv.org/abs/2611.29156)
+
+#### CTRL: Concurrent Training and Rollout for LLM Reinforcement Learning via GPU Co-Residency (CTRL) (2026-11)
+- **简介**：CTRL 让每张 GPU 通过 CUDA MPS 同时驻留 learner rank 和持久 rollout engine，避免串行切换或整卡资源池切分。宿主侧 learner 保存优化器状态，策略权重逐层流经有界 GPU 窗口；publication gate 在释放下一策略前设置无丢弃 staleness 上限。H100、A800、RTX 4090 与 Qwen3 的 24 种负载中，其吞吐为 verl 较强异步基线的 1.11–2.24 倍，8 张 H100 上为 colocate_async 的 1.23 倍。
+- **arXiv**：[2611.27119](https://arxiv.org/abs/2611.27119)
 
 #### Replay, Don't Resample: Off-Policy Consolidation of Long-Horizon RL Experts (MRPD) (2026-11)
 - **简介**：作者 Zhenrui Yue、Honglei Zhuang 等。主流后训练先为每个领域用 RL 训练一个专家，再用 multi-teacher on-policy distillation (MOPD) 合并，但合并时学生需在各环境重新采样、专家逐 token 打分，成本高且继承最终专家的漂移。本文观察到专家 RL 训练日志（rollout、采样概率、奖励及其顺序）已包含合并所需信息，提出 **MRPD**（multi-expert replay policy distillation）：按专家学习的顺序把日志回放给学生，在已打分轨迹上重算 policy gradient，并在日志前缀上蒸馏最终专家分布。沿专家轨迹回放降低了训练-推理不匹配，使其「来源 off-policy、过程 quasi-on-policy」，全程无需采样、环境或 reward model，合并成本仅约专家训练算力的七分之一。在推理、搜索、SQL 三个长程 agentic 领域上，MRPD 得到最优学生，显著超过 online RL 基线并以更低成本超过 MOPD；分析显示日志顺序比数量或奖励更重要，说明专家训练日志更像 curriculum 而非数据混合。
@@ -4717,6 +6757,38 @@
 
 ### 3.3 训练-推理不匹配（TIM / Precision / MoE）
 
+#### Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL (2026-12)
+- **简介**：低精度 LLM 的 RL post-training 中，trainer 的全精度 master weight 与 rollout 所用低精度副本存在隐蔽失配；round-to-nearest 会让 4-bit 下的小更新完全丢失。该工作仅在每次 weight sync 改用 stochastic rounding，即可端到端训练 NVFP4 与 MXFP8 模型。26B Inkling 2 Mini 在终端 agent 任务上匹配 16-bit 训练的域外表现，rollout 权重内存减少 2.75 倍、解码约快 2 倍；同一训练权重采用随机舍入带来 2–3 倍域外增益。
+- **arXiv**：[2612.18291](https://arxiv.org/abs/2612.18291)
+
+#### Transport KL: Sampler-Side Regularization for Off-Policy Language Model Reinforcement Learning (2026-12)
+- **简介**：针对 Async RL 中权重滞后及 sampler–trainer 实现差异造成的 training-inference mismatch，Transport KL 直接约束当前采样分布靠近产生数据的历史采样分布；HCT 融合源权重处的隐藏状态差异与 trainer 跨版本漂移，使估计可微。Qwen3-4B 在 LiveCodeBench 上取得 43.37% pass@1 和 52.69% pass@4，较 No KL 分别高 2.51 和 1.43 个百分点，采样分布预测 KL 降低 31.7%。
+- **arXiv**：[2612.08976](https://arxiv.org/abs/2612.08976)
+
+#### Beyond Routing Flips: How Numerical Mismatch Changes Learning Signals in Mixture-of-Experts Reinforcement Learning (2026-12)
+- **简介**：该研究追踪 MoE 语言模型 GRPO 中 sampler 与 trainer 路由差异如何改变 clipping 和策略梯度，而不只统计路由翻转。300 个记录 batch 中有 15,911 个 token 被 clip，其中 4,741 个位置两层专家集完全相同；12 次保持训练前向不变的配对更新里，仅改变 policy ratio 分母就造成相当于 detached 基线梯度范数 27.56%–58.98% 的差异。15 次在线运行对 held-out accuracy 的影响仍未确定。
+- **arXiv**：[2612.02954](https://arxiv.org/abs/2612.02954)
+
+#### Refresh or Reweight? Two Kinds of Training-Inference Mismatch in LLM Reinforcement Learning (GRACE) (2026-12)
+- **简介**：LLM RL 的 rollout 使用较旧、较低精度权重，weight lag 与引擎数值差异常被混为一谈。GRACE 从统一偏差分解区分两者：前者靠刷新 sampler，后者即使刷新仍存在；并用 top-K log-prob 估计 leak，在线决定居中、刷新和截断。理论给出有界重要性权重估计量由 leak 决定的偏差下界。九种 stale、量化及异步 FP8/NVFP4 设置中，GRACE 均取得最高准确率；stale sampler 下减少 7–9 倍刷新，NVFP4 下较居中截断 IS 最高提升 4.4 点。
+- **arXiv**：[2612.02058](https://arxiv.org/abs/2612.02058)
+
+#### Self-Improving AI Agents on Heterogeneous Edge-Cloud Hardware: Fundamentals, Framework, and Case Study (TIERFLOW) (2026-11)
+- **简介**：异构端云设备上的自改进 agent，会因量化精度和推理引擎不同而执行不同数值副本，低比特层级还面临更新传输缓慢。TIERFLOW 在 learner 侧保存每个 tier 的低比特权重 twin，并冻结其量化网格，使训练直接围绕各 tier 实际执行的 policy 进行，只传输发生变化的权重。端云多模态 agent 案例里，它相对重量化传输和 adapter 管线，在每个 tier 都取得最高任务成功率，同时减少更新流量与交付时间。
+- **arXiv**：[2612.00510](https://arxiv.org/abs/2612.00510)
+
+#### Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards (2026-11)
+- **简介**：既有 RLVR 通常把训练—推理不匹配理解为 trainer 接收了不完美 sampler 的样本，而该文转而要求优化最终部署的 sampler，trainer 只负责近似其真实梯度。Sampler Replay 在 trainer 前向中重放 sampler 的隐藏状态、logits 和路由决策，以逼近 sampler gradient。跨任务与规模实验显示，它在权重、激活、KV cache 量化以及权重扰动、过期等强 mismatch 下稳定训练并超过强基线；理论还证明 Score Centering 是仅重放 logits 的特例。
+- **arXiv**：[2611.41862](https://arxiv.org/abs/2611.41862)
+
+#### SLAI T-Rex-V2: Full-Stack Post-Training, RL Infrastructure, and Agentic Modeling for Operations Research on Ascend SuperPOD (2026-11)
+- **简介**：运筹优化建模需要把模糊自然语言转为精确数学形式与可执行 solver 代码。SLAI T-Rex-V2 以 solver-verified 数据、冷启动 SFT 和多阶段 RL 训练，并针对 Ascend 上 MoE RL 抑制训练—推理数值漂移、复用校准轨迹。SLAI-OR-Bench 单轮准确率由 38.26% 升至 50.86%，Hard 集由 26.88% 升至 35.89%；轨迹复用使 rollout token 生成减少 82.5%，solver-in-the-loop harness 达 40.86%，加入 benchmark-tailored priors 后达 55.48%。
+- **arXiv**：[2611.38571](https://arxiv.org/abs/2611.38571)
+
+#### How Far Does Lossless Re-tokenization Move an RLVR Update? (2026-11)
+- **简介**：论文测量 RLVR 将采样文本无损重编码为不同 token 序列后，训练更新会偏移多远。Qwen2.5-0.5B 三位加法中，每约 25 个 token 拆分 1 个，更新位移已达换一批数据位移的 0.556 倍，且方向在同一 checkpoint 的不同批次间一致。实际重采样审计仅触及至多 5.2% rollout 和 0.08% token；固定 rollout 的 18 组预注册对照里，canonical 编码有 14 组最终领先，但总体均值区间仍含零。
+- **arXiv**：[2611.27083](https://arxiv.org/abs/2611.27083)
+
 #### How Much Training-Inference Mismatch Can On-Policy Distillation Tolerate? (2026-11)
 - **简介**：作者 Cong Yu、Ziting Wang 等。OPD 的 rollout 开销大，系统常用量化推理与异步 rollout 来降本，但这会引入 rollout 引擎与训练模型之间的 training-inference mismatch；该 mismatch 会使 RL 不稳定，对 OPD 的影响尚不清楚。作者在统一尺度下度量各类 mismatch 来源（量化、weight staleness、注入噪声），发现 OPD 能容忍相当程度的 mismatch 而训练质量无明显损失，超过阈值后才下降，即存在经验上的「mismatch budget」；在会使 RL 方法失稳的 rollout 配置下 OPD 仍然稳定，但权重噪声会改变生成的前缀，引入逐 token 修正无法消除的误差。基于此提出轻量的 admission check，无需为每个候选配置完整训练即可按校准预算筛选 rollout 配置；模型专用的 FP8 方案可使 KV-cache 容量至少为 BF16 的 1.93 倍，FP8 加异步 rollout 达到同等训练质量比同步 BF16 快 1.62 倍。
 - **arXiv**：[2611.11450](https://arxiv.org/abs/2611.11450)
@@ -4830,6 +6902,342 @@
 - **arXiv**：[2506.09501](https://arxiv.org/abs/2506.09501)
 
 ### 3.4 On-Policy Distillation
+
+#### General-to-Specific Knowledge Transfer: Modality-Aware On-Policy Distillation for Compact RGB-T Vision-Language Models (MA-OPD) (2026-12)
+- **简介**：面向紧凑 RGB-热红外 VLM 的 on-policy distillation，MA-OPD 对同一学生生成回答在不同模态条件下评分，避免教师联合预测不佳及模态贡献丢失。Modality-Specific Distillation 按模态可靠性选择性迁移知识，Cross-modal Interaction Distillation 单独对齐跨模态交互；方法不增加推理期参数，并在覆盖视觉定位与问答的 5 个 RGB-T 基准上优于既有 OPD。
+- **arXiv**：[2612.26839](https://arxiv.org/abs/2612.26839)
+
+#### Direction-Stratified Distillation: Directional Supervision and Gradient Concentration in On-Policy Distillation (DSD) (2026-12)
+- **简介**：DSD 指出 on-policy distillation 按绝对校正量全局选 token 会因教师—学生对数概率差的非对称分布而偏向负校正。方法按校正信号符号分层，各自排序并保留相同比例的高差异 token，从而维持正负校正的原始构成；梯度分析给出 40% 保留率的甜点。数学推理与代码生成实验中，其平均表现较全 token OPD 相对提高 1.81%–5.96%。
+- **arXiv**：[2612.26111](https://arxiv.org/abs/2612.26111)
+
+#### SkipStop: Self-Distilling Whether and How Long to Think without a Verifier (2026-12)
+- **简介**：SkipStop 面向混合推理模型“是否思考及思考多久”的决策，用冻结自身副本作教师，无需答案 verifier：答案分布不变即可判断无需思考，并定位答案稳定的位置。训练结合交叉熵、生存损失及两项 on-policy KL 蒸馏，在数学、代码、科学与函数调用上联合优化。单模型较思考模式少生成 40% token 且准确率接近；多轮代码与工具测试中，每项都节省超过 20% 思考 token，成绩差距保持在 3 点内。
+- **arXiv**：[2612.25461](https://arxiv.org/abs/2612.25461)
+
+#### Same Answer, Different Lesson: Defending On-Policy Distillation via Signal Decoupling (SASR) (2026-12)
+- **简介**：SASR 面向 on-policy distillation 的模型保护，将教师预测决策与暴露给学生的监督信号解耦，在尽量保留前者时削弱后者。方法只干预师生分歧大的位置，并按差距方向非对称重塑分布，再通过决策保持投影约束扭曲。不同师生容量配置及多种 OPD 变体上，SASR 均抑制学生表现，较所评最先进防御最多额外降低 7.26 个百分点，针对的是学生条件化监督接口。
+- **arXiv**：[2612.23878](https://arxiv.org/abs/2612.23878)
+
+#### CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining (CoCo-Alpha) (2026-12)
+- **简介**：针对 alpha mining 中稀疏轨迹奖励难以分配长程信用、冻结 LLM 只能把经验写在外部记忆的问题，CoCo-Alpha 将市场交互建模为 POMDP，让同一 LLM 兼任策略与 alpha-skill 研究者。它把交互历史提炼为结构化技能，并以自身为教师进行 token 级 on-policy self-distillation，再与 GRPO 联合优化，部署时无需外部记忆。Qwen3-4B-Thinking 版本在 CSI500 未见种子上取得窗内 0.582、窗外 0.407 的年化超额收益，窗外 IR 为 3.657。
+- **arXiv**：[2612.23219](https://arxiv.org/abs/2612.23219)
+
+#### Sumeru-4B: Pushing the Frontier of Scientific Reasoning at 4B Scale (ER-OPD) (2026-12)
+- **简介**：面向 4B 科学推理模型中 SFT 后熵集中限制 RL 探索、多个领域教师互相污染的问题，Sumeru-4B 先训练 proof-SFT，再将其冻结为教师，通过 entropy-regularized OPD 把证明行为重新蒸馏到 base model，保留后续探索所需的不确定性。随后数学、物理、化生和科学代码教师分别经领域 RL 训练，consolidation 时按教师实证强项匹配 prompt 进行 multi-teacher OPD。该流程以统一 4B 架构协调跨学科能力，避免直接合并低熵 checkpoint。
+- **arXiv**：[2612.22238](https://arxiv.org/abs/2612.22238)
+
+#### Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents (OPD) (2026-12)
+- **简介**：Nanbeige4.3-3B 在 SFT 与 RL 之间插入 On-Policy Distillation，以 33B 教师缩小长程 Agent 能力的师生差距。目标在学生生成的 turn 上提供 token 级稠密监督，并用 response-level reward 加权，把容量集中于学生更值得学习的回答；数据管线同时上采样关键决策、困难 turn 与学生错误，过滤不可靠教师监督。该 3B 非 embedding 参数模型覆盖 41 个 coding、工具、办公、深搜与推理 benchmark，并在全部 9 种 benchmark–harness 组合中领先受测模型。
+- **arXiv**：[2612.22025](https://arxiv.org/abs/2612.22025)
+
+#### One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models (R³-OPD) (2026-12)
+- **简介**：在线视觉 OPD 每步都重新生成并评分完整推理链，缓存初始学生 rollout 虽能降本，却无法靠重采样纠正视觉错误。R³-OPD 对每个输入只缓存一次 rollout，以增强图像注意力的 counterfactual Reread 找出分布位移最大的稀疏 token，再用六事件 Redirect 目标显式改写视觉备选，最后卸载教师进行多轮离线 Reuse。覆盖 10 个数学与视觉理解 benchmark、4B–32B 教师时，它在全部 benchmark 上取得最高准确率，并将训练 GPU 小时较在线视觉 OPD 降低 10.5×–11.7×。
+- **arXiv**：[2612.21623](https://arxiv.org/abs/2612.21623)
+
+#### Beyond Teacher Preference: Adapting On-Policy Distillation to Student Capability (SCOUT-OPD) (2026-12)
+- **简介**：SCOUT-OPD 指出教师 top-token 并不总能导向正确答案，尤其当学生熵高且师生 KL 低时，低排名 token 可能更有学习价值。它在选定前缀用学生 continuation 的成功率估计修正教师分布，将概率倾斜到更可能成功的 token，而非全量改动监督。使用 Qwen3-8B 教师时，0.6B、1.7B、4B 学生在 6 个数学 benchmark 上的 macro Pass@8 分别较 vanilla OPD 提高 2.95、4.20、4.66 个百分点；仅修正约 0.004% token，训练成本降低 2.0–7.6×。
+- **arXiv**：[2612.21617](https://arxiv.org/abs/2612.21617)
+
+#### Structured Category-wise Selective On-Policy Distillation (SCS-OPD) (2026-12)
+- **简介**：SCS-OPD 将 OPD 的 token 目标拆成语义类别概率与类别内 token 分布，指出降低类别内分歧反而可能损害类别对齐。每个辅助更新包都从相同参数和优化器状态试算两次，仅当加入类别内 residual 能降低更新后的类别损失时才保留。3 个训练种子下，它在 AIME24、AIME25、AMC23、MATH500 上均优于 Reverse-KL OPD 与 EOPD，Qwen3 上分别高 0.4–2.8 和 0.7–3.2 个百分点；代价是 rollout 与主更新时间增加 15.5%。
+- **arXiv**：[2612.21381](https://arxiv.org/abs/2612.21381)
+
+#### DIGE: Granularity-Decoupled On-Policy Distillation for Reasoning Tasks (DIGE) (2026-12)
+- **简介**：DIGE 将 privileged OPD 解耦：用 ground-truth answer 分出师生分布差异的 imitation signal 与 token 改变教师答案信念的 information signal，分别在 token、reasoning-step 层优化，并用 discounted future-information return 向前分配信用。第二阶段移除教师，以 RLVR 继续自我改进。9 个 benchmark 上，4B、8B 模型分别提高 24.33、21.77 个百分点，均取得受测方法的最高均值，non-thinking 模式接近 thinking 模式。
+- **arXiv**：[2612.20878](https://arxiv.org/abs/2612.20878)
+
+#### SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis (SENS) (2026-12)
+- **简介**：SENS 用 post-RL 教师与学生副本间的 token-level KL 暴露当前能力缺口，再定向合成问题，交替执行 OPD 与 GRPO，而非固定增加题目表面复杂度。仅用 1,024 个外部数学题冷启动后，后续 9 轮完全依赖自生成问题，并结合可验证准确率优势重新选题。Qwen3-4B 的 6 个数学 benchmark 均值较冷启动教师提高 24.28 个百分点至 68.05%，AIME2024 从 28.96% 升至 60.42%；45.33% 的 AIME 净增益来自几何与连续数学迁移，并可 zero-shot 迁移到代码。
+- **arXiv**：[2612.20551](https://arxiv.org/abs/2612.20551)
+
+#### Why Use Rollouts Only Once? Encore: Efficient On-Policy Distillation with Anchored Rollout Reuse (Encore) (2026-12)
+- **简介**：Encore 研究 OPD 的 rollout 是否只能更新一次，将每批学生轨迹及教师 token 评分复用 2–8 遍，并像 PPO 一样裁剪当前学生与采样学生间的 importance ratio，防止重复更新偏离 on-policy 分布。两个 1.7B 学生在 3 个数学 benchmark 上最高训练加速 4.4×，准确率与单遍 OPD 相当；直接重复普通更新则会引起回复长度摆动和性能下降。跨 batch 梯度余弦在训练初期达 0.98，解释 OPD 为何耐受复用；同样策略用于 RLVR 时会损失一半以上单遍收益。
+- **arXiv**：[2612.20324](https://arxiv.org/abs/2612.20324)
+
+#### Delay-Aware Online Distillation Scheduling for Continual Adaptation of Edge LLMs (HALO) (2026-12)
+- **简介**：边缘 LLM 持续适应时，云端监督存在延迟且预算有限。HALO 将该过程建模为 online on-policy distillation，联合决定蒸馏触发与突发时长，并证明每轮存在最小成本的有限最优蒸馏时域及延迟相关临界预算。Qwen2.5-1.5B 在 GSM8K 与 MMLU 交替任务上，高延迟高漂移场景准确率为 63.2%，较最强 Fixed-rate 基线高 5.0 个百分点；仅耗 86.5% 预算，任务保持率达 92.7%。
+- **arXiv**：[2612.19665](https://arxiv.org/abs/2612.19665)
+
+#### Patch-Shuffle Counterfactual Distillation for Visual Reasoning (PSCD) (2026-12)
+- **简介**：多模态 on-policy distillation 需要识别教师指导中真正依赖视觉证据的部分。PSCD 在教师证据裁剪区域内打乱 patch，保留局部内容却破坏空间结构；在学生生成的每个 prefix 上，对比冻结教师对完整与打散视图的预测，仅在 shuffle tilt 与完整教师修正方向一致时调整蒸馏目标。基于两个 Qwen3.5 规模的实验显示，PSCD 在六个空间基准几乎全部领先，并改善组合理解与细粒度视觉理解。
+- **arXiv**：[2612.19506](https://arxiv.org/abs/2612.19506)
+
+#### WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models (WaveRL) (2026-12)
+- **简介**：音频语言模型与专用 TTS 的 speech tokenizer 和 codebook 常不同，令 token-level on-policy distillation 难以对齐。WaveRL 以 waveform 为接口，将学生语音解码后送入冻结 TTS 教师，以条件对数似然作为 acoustic reward，并结合语义奖励、音质约束和 GRPO。Fun-Audio-Chat-8B 与 StepAudio2-mini 的 VStyle Overall 分别相对提升 8.4% 和 9.1%，EchoMind VES 提升 5.6% 和 4.4%，VoiceBench 通用能力基本保持。
+- **arXiv**：[2612.18324](https://arxiv.org/abs/2612.18324)
+
+#### The Arithmetic of LLM Post-Training: Merging and Distillation on a Moving Recipient (2026-12)
+- **简介**：SFT、RLVR 与 on-policy distillation 串联时，一个 lineage 上学到的更新能否迁移到仍在训练的另一个 lineage 尚不清楚。该研究在 0.6B–8B Qwen3 上，将固定 RLVR 或 OPD 更新通过 merging 或 distillation 移植到不同随机种子的连续 checkpoint。直接相加只改善早期接收者，成熟后反而受损；此时 weight averaging 超过同规模 peer distillation，并匹配或超过 TIES。结果说明后训练更新是依赖接收者当前能力的状态相关算子。
+- **arXiv**：[2612.17722](https://arxiv.org/abs/2612.17722)
+
+#### On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models (OPSD) (2026-12)
+- **简介**：On-policy self-distillation 让模型向拥有 privileged context 的自身副本学习，可缩短推理并媲美 GRPO，却也可能导致 thinking collapse。两个模型、4,765 道训练题上的分析表明，教师上下文越相关，学生越倾向压缩推理；使用自身 rollout 时，AIME-24 pass@1 下降 27.3–27.7 个百分点、长度缩短 54–55%。ZebraLogic 最难档准确率从 38% 降至 5–7%，且强制延长推理不能恢复，说明 collapse 更接近练习驱动的自动化。
+- **arXiv**：[2612.17319](https://arxiv.org/abs/2612.17319)
+
+#### LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence (MOPD) (2026-12)
+- **简介**：面向需要持续检索证据并执行临床决策的医疗场景，LingSante-3.1-flash 将专用 RL 能力通过 multi-teacher on-policy distillation（MOPD）合并到单一模型，并用 E-MOPD 保留不同于教师偏好但仍有效的学生解，缓解任务不均衡与教师监督冲突。模型为 560B 总参数、每 token 激活 25B 的 MoE，预训练含 2.4T token 医疗语料；后训练把医学推理、行为对齐和长程交互转为可验证任务。
+- **arXiv**：[2612.16318](https://arxiv.org/abs/2612.16318)
+
+#### When a Teacher Contradicts Its Own Rules: Rule-Constrained On-Policy Distillation (RC-OPD) (2026-12)
+- **简介**：RC-OPD 处理规则任务中教师总体决策高概率、支撑规则却低分的矛盾。它对每条样本加入规则判断，并以加权 Bernoulli I-projection 在 log-odds 空间修复冲突目标，同时保留已满足约束的教师分数，再进行 on-policy distillation。将 Qwen3-VL 从 8B 蒸馏到 2B 后，相对标准 OPD，学生在 Hateful Memes、EVADE、ProcessBench 的 AUROC 分别提高 4.42、4.04、1.56 个百分点，推理时无需规则探针。
+- **arXiv**：[2612.15222](https://arxiv.org/abs/2612.15222)
+
+#### SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale (MOPD) (2026-12)
+- **简介**：SAMTok-v2 以共享双 token 兼容 point、box、mask 提示，并在 1,120 万张图像上构建 phrase-object 对齐数据。后训练先 SFT，再以 balanced multi-teacher on-policy distillation 融合分割、区域描述、dense captioning 与 VQA 专家。4B 模型在 GRES 达 79.5 gIoU、DGC grounded recall 65.5、REGC 68.6；六个 VQA 基准均值 79.1，仅比 backbone 低 0.5 分，显示多专家整合仍保持通用能力。
+- **arXiv**：[2612.14240](https://arxiv.org/abs/2612.14240)
+
+#### VED-OPD: Visual Evidence Direction-driven On-Policy Distillation for Medical Visual Reasoning (2026-12)
+- **简介**：VED-OPD 为避免医学 OPD 将视觉证据、医学知识与答案偏好混在一起，对匹配清晰图与局部退化图的冻结教师预测作差，提取 visual evidence direction，并据其与师生分歧的一致性分配有界 correction budget。4B 学生在训练源 held-out split 上达 45.56%，比直接 OPD 高 5.00 点、比最强 directed-distillation 基线高 3.34 点；未见基准上较基座提高 2.64–10.00 点，且正确理由覆盖更多视觉发现、冲突更少。
+- **arXiv**：[2612.14095](https://arxiv.org/abs/2612.14095)
+
+#### Recovery, Transfer and Forgetting with On-Policy Distillation (2026-12)
+- **简介**：该文系统考察 on-policy distillation 中学生究竟继承什么，分别测量目标域 recovery、未见领域 transfer 与师生均未覆盖能力的 forgetting。实验横跨两个模型家族、三个领域、RL/SFT 教师及单教师、多教师设置，学生恢复超过 95% 的教师专长；未见领域也有显著但部分的迁移，且未出现系统性遗忘。恢复在训练早期即达到并保持，迁移随步数增加，更长训练没有诱发遗忘，结论也适用于跨模型规模蒸馏。
+- **arXiv**：[2612.13544](https://arxiv.org/abs/2612.13544)
+
+#### SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking (2026-12)
+- **简介**：SP-OPD 针对良性 Web 任务 OPD 也会削弱安全对齐的问题，用 safety reference objective 评估各 token 级 KL 项的局部安全影响，并在监督预算内屏蔽与当前学生安全目标冲突的项。与直接迁移 SFT 防护方法不同，它沿学生生成轨迹连接风险评估与蒸馏更新，从而保留大部分任务监督。跨多个领域和蒸馏方法的实验显示，SP-OPD 在维持下游 utility 收益的同时减轻安全退化，并改善 safety–utility trade-off。
+- **arXiv**：[2612.12969](https://arxiv.org/abs/2612.12969)
+
+#### Match While Alive: A Survival View of On-Policy Trajectory Distillation (Cox-OPD) (2026-12)
+- **简介**：该文把 on-policy trajectory distillation 建模为 survival problem，对潜在 alive state 边际化，得到 survival-weighted matching objective，零 hazard 时退化为 vanilla OPD。Cox-OPD 结合 prefix 深度基线风险与师生偏差，让匹配信用随轨迹历史变化。六组单教师实验中，平均表现较 OPD 提高 1.43 点；4B 学生在四个数学基准、两类教师设置下平均提高 2.13 点，权重也符合独立测量的 teacher recoverability。
+- **arXiv**：[2612.12553](https://arxiv.org/abs/2612.12553)
+
+#### Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation (2026-12)
+- **简介**：On-policy distillation 能否奏效，取决于学生架构的统计流形能否表示教师输出分布。论文发现同架构 RL 教师天然可达，而更大的同族教师更难拟合：Qwen3-1.7B 蒸馏自身 RL 模型时 top-16 overlap 达 0.9816，使用 4B 和 8B RL 教师则停在约 0.75。多教师场景中，按领域路由蒸馏在数学与代码上取得 0.9759 平均 overlap 和 0.0036 平均 KL。
+- **arXiv**：[2612.11322](https://arxiv.org/abs/2612.11322)
+
+#### IPD: Iterative-Prompt Distillation for Online Domain Adaptation (2026-12)
+- **简介**：提示优化不更新权重且膨胀部署输入，GRPO 又依赖昂贵 rollout 和稀疏奖励。IPD 从学生当前错误迭代修改简洁规则与示例，让条件化后的冻结模型副本只在错误处提供 dense token-level 监督，并蒸馏进 LoRA，部署时丢弃全部指导。六个 benchmark 上，三领域准确率提高 13–15%，以一半时间匹配 GRPO，rollout 数减少 4.6–5.3 倍。
+- **arXiv**：[2612.10844](https://arxiv.org/abs/2612.10844)
+
+#### Teaching through Trajectories: Shaping Student Reasoning with On-Policy Distillation (RollCraft) (2026-12)
+- **简介**：默认学生 rollout 未必覆盖值得模仿的行为或需要教师纠正的上下文，限制 on-policy distillation 的学习机会。RollCraft 将 Concise prompting、Visual Recall 与 disagreement-guided sampling 三类轨迹塑形策略组合，分别承担行为练习和纠错监督。理论与文本、视觉推理实验表明，cue-conditioned supervision 可在部署无 cue 时保留行为，并在多种 OPD 与 on-policy self-distillation 设置中稳定获益。
+- **arXiv**：[2612.10449](https://arxiv.org/abs/2612.10449)
+
+#### Causally De-duplicated On-Policy Distillation (CD-OPD) (2026-12)
+- **简介**：针对 standard on-policy distillation 对一个上游错误的所有下游分歧重复监督，CD-OPD 用 teacher repair 对最终 verifier success 的因果效应定位关键步骤，只在原 student 轨迹的正效应步骤施加 reverse-KL。Qwen3-1.7B 在八项数学基准的 Avg@16 从 27.7% 升至 34.4%，三项代码基准 pass@1 从 52.9% 升至 58.2%；teacher tokens 和训练 FLOPs 分别降至 full OPD 的 0.49×、0.73×。
+- **arXiv**：[2612.08461](https://arxiv.org/abs/2612.08461)
+
+#### Learning What to Look At: Visual-Advantage On-Policy Distillation for MLLMs (VA-OPD) (2026-12)
+- **简介**：VA-OPD 针对多模态 on-policy distillation 中教师分布携带过强语言先验的问题，在正常视觉视图之外加入视觉受损的负视图，用两者 token-level logit 差分离并放大真正依赖图像的信息。plausibility gate 约束目标分布以保持语法合理，学生因此能在自身样本上学习视觉 grounding，而不增加推理开销；多组细粒度视觉理解实验同时考察了性能、幻觉和语言先验偏置。
+- **arXiv**：[2612.08163](https://arxiv.org/abs/2612.08163)
+
+#### Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts (DWC) (2026-12)
+- **简介**：DWC 解除 on-policy distillation 对 full-vocabulary KL 与完整 rollout 的双重依赖：在 student 采样候选子集上计算 restricted forward KL，并按固定窗口提前提交、随机停止长尾和复用 prefix。单张 H100 的 supervised token throughput 从 2,814 提至 3,634 obs/GPU-s，提升 29.1%；数学推理蒸馏加速 1.61×，六项基准 macro accuracy 从 53.41% 提至 55.02%。
+- **arXiv**：[2612.07748](https://arxiv.org/abs/2612.07748)
+
+#### When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation (ReActOPSD) (2026-12)
+- **简介**：ReActOPSD 针对错误 student reasoning 同时锁定师生动作判断的问题，先训练 reconsideration marker 与 reference action，再在自主轨迹上仅向 teacher 提供 local hindsight hints，实现 action-level self-distillation。Qwen2.5-1.5B 在 ALFWorld 达 90.71%，较 GRPO+OPSD 高 20.71 点；WebShop 为 71.43%，Search-QA exact match 为 35.89%，采样时不向 policy 泄露提示。
+- **arXiv**：[2612.07712](https://arxiv.org/abs/2612.07712)
+
+#### VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling (2026-12)
+- **简介**：VISTA 为多教师 OPD 保留 routed specialist 的主监督，同时给 counterfactual teachers 少量聚合质量，并用一次 importance-weighted auxiliary query 估计池修正、routed teacher 作 control variate。其条件无偏估计每 rollout 期望只需 1+p 次教师评估，与池大小无关；三教师、三领域实验中仅 1.50 次评估便达到 exact-pool 平均 recovery 的 97.3%，而精确聚合需 3 次。
+- **arXiv**：[2612.07534](https://arxiv.org/abs/2612.07534)
+
+#### MedKAD: Knowledge-Aligned On-Policy Distillation for Medical Visual Question Answering (2026-12)
+- **简介**：MedKAD 针对 answer-conditioned teacher 仍可能传递错误医学解释的问题，比较加入问题相关医学知识前后的预测变化，并仅对与 student 学习方向正对齐的位置增加 OPD 权重。OmniMedVQA 覆盖八种影像、五类问题和三组 Qwen3-VL 师生配置；每种配置的八模态平均准确率均较标准 OPD 提高超过 10 个百分点，而非简单追随最大的 teacher prediction shift。
+- **arXiv**：[2612.07145](https://arxiv.org/abs/2612.07145)
+
+#### What Does Cross-Source On-Policy Distillation Transfer? (2026-12)
+- **简介**：针对 on-policy distillation 中“提示词来源究竟迁移了什么”的问题，作者在 Qwen3 与 Gemma 3 上比较数学、代码和聊天提示，区分基准收益与行为变化。三类来源都能改善跨域基准，但会分别改变无关数字提及、格式遵循和回答长度；当学生远弱于教师时，域内提示更有优势，而 Qwen3 中不同来源的参数更新近乎正交，均值与残差可近似相加。
+- **arXiv**：[2612.06556](https://arxiv.org/abs/2612.06556)
+
+#### GenesisPi: Bidirectional Attention and Multi-Teacher Distillation for Embodied Spatial Reasoning (GenesisPi) (2026-12)
+- **简介**：GenesisPi 用 Primitive Bidirectional Attention 让同一空间 primitive 的坐标并行预测，并针对混合 backbone 在 Gated DeltaNet 中重写 query，避免 mask 编辑只能覆盖四分之一全注意力层。Spatial MOPD 先以 forward-KL 接入定位教师，再在 student rollout 上融合任务专家；4B 模型解码由 320 ms 降至 110 ms，ScanRefer 与 RefSpatial-Bench 分别提高 4.4 和 7.0 点，27B 十项基准均分为 79.0。
+- **arXiv**：[2612.05871](https://arxiv.org/abs/2612.05871)
+
+#### Grasp Any Region v2: Generalist Multimodal Region Experts at Scale (GAR-v2) (2026-12)
+- **简介**：GAR-v2 先用 2M 区域数据训练 mask 条件区域专家，再以 privileged dual-teacher on-policy distillation 将其蒸馏到原始通用 MLLM，形成无需定制视觉模块的 GAR-Lite。GAR-v2-9B 在 GAR-Bench 的 VQA 与 captioning 均达 75.0%，分别较 GAR-8B 高 15.1 和 8.3 点；GAR-Lite-9B 在 11 个通用基准均分 81.4，接近 backbone 的 81.7，同时四项区域基准提高 12.4%–21.7%。
+- **arXiv**：[2612.03255](https://arxiv.org/abs/2612.03255)
+
+#### AdaOPD: Mitigating Language-Style Gap in On-Policy Distillation for Medical VLM Post-Training (2026-12)
+- **简介**：医学 VLM 的 on-policy distillation 中，教师反馈混合了视觉证据与语言风格差异，容易导致重复退化。AdaOPD 用同一学生 token 在有图、无图条件下的教师评分差估计风格鸿沟，并据此动态调节 OPD 与教师输出 SFT 的权重：鸿沟大时偏 SFT，收窄后偏 OPD。报告教师的无图风格距离达 3.05 nats/token；在 MIMIC-CXR、IU X-ray 及报告生成与 VQA 联合训练中均取得所比较方法里的最佳报告质量，并避免标准 OPD 崩溃。
+- **arXiv**：[2612.02892](https://arxiv.org/abs/2612.02892)
+
+#### Time-Reversal On-Policy Distillation for Video LLMs (TRoD) (2026-12)
+- **简介**：Video-LLM 的中间表示含有时间方向信息，却常无法区分正放与倒放视频。TRoD 把精确时间反转作为反事实监督，在无需方向标签、外部奖励或架构改动的情况下，对学生自身轨迹做 on-policy distillation，选择性放大冻结教师预测中的方向敏感成分，同时保留方向不变的共享信息。理论分析解释了这种对齐为何增强时间方向性，多种 Video-LLM 在八项时间基准指标上的平均分均获改善。
+- **arXiv**：[2612.01875](https://arxiv.org/abs/2612.01875)
+
+#### CP-MOPD: Consensus Policy-Guided Multimodal Multi-Expert On-Policy Distillation (2026-12)
+- **简介**：多教师 on-policy distillation 容易受不可靠指导和专家冲突影响。CP-MOPD 在每个 token 上选择专业方向与教学方向最对齐的专家，并依据跨专家一致性和正向专业对齐做 token mask，使不同专家能监督同一学生轨迹的交错片段。作者构建分别擅长 STEM 全局视觉推理和细粒度感知的 MLLM 教师，在 Qwen3-VL-4B/8B 上验证。模型在三类视觉能力上持续改善，即使约 60% token 级监督被屏蔽，蒸馏表现仍可提升。
+- **arXiv**：[2612.01698](https://arxiv.org/abs/2612.01698)
+
+#### What Words Cannot Carry: Paralinguistic Listening Notes for On-Policy Speech Language Model Distillation (SNoPD) (2026-12)
+- **简介**：纯文本教师无法保留犹豫、重音和语调等副语言线索，转写式 OPD 甚至会惩罚学生回复与音频之间的条件互信息。SNoPD 先训练语音语言模型生成紧凑 listening notes，再冻结声学投影器，在学生自己的 note 条件下用 reverse KL 对齐师生预测。EchoMind-Human 上，120 次更新使仅转写教师的 7B 学生由 75.3% 降至 67.8%，共享 note 则升至 78.1%；自生成 note 时也由 65.9% 提至 69.7%，并改善六项零样本副语言任务。
+- **arXiv**：[2612.01296](https://arxiv.org/abs/2612.01296)
+
+#### Student Decisions Also Matter in On-Policy Distillation (SSA) (2026-12)
+- **简介**：on-policy distillation 会让教师覆盖学生原本正确的选择，造成已有能力退化。Selective Self-Anchoring 先找出学生已答对的轨迹，再定位教师概率低于学生的分歧 token，按师生分布差异自适应施加“阻力”，降低这些位置的教学压力。多组数学推理教师—学生规模组合的实验表明，SSA 在吸收新知识的同时减少原有能力损失，并在多个测试基准上优于所比较的 OPD 基线。
+- **arXiv**：[2612.01081](https://arxiv.org/abs/2612.01081)
+
+#### RAVO: Reliability-Aware Visual On-Policy Distillation (2026-12)
+- **简介**：拥有区域视觉证据的教师也可能自信犯错，直接蒸馏会把强而错误的更新传给全图学生。RAVO 分别验证特权教师、受损视觉教师和全图学生的回答，以奖励强化教师利用区域证据，再用三路经验成功率控制蒸馏准入与权重；学生 RLVR 独立于门控继续提供任务反馈。教师知识通过学生生成前缀上的分布对齐传递，形成可靠性感知视觉 OPD。实验显示其总体表现优于所比较视觉蒸馏基线。
+- **arXiv**：[2612.00724](https://arxiv.org/abs/2612.00724)
+
+#### Zero-Data On-Policy Self-Evolution of Large Language Models (OPSE) (2026-11)
+- **简介**：OPSE 无需外部数据，让同一模型充当出题者与解题者：出题器围绕自身易忽略策略生成题目和仅教师可见提示，GRPO 奖励在保持多数答案且提高完整回答占比时，随提示造成的师生分歧增大。每轮挑选学生回复早期分歧最低的题—提示对做自蒸馏，再迭代初始化。三个模型族、四个竞赛数学基准上，一轮平均提高 1.5–3.3 点；Qwen3-4B 从 55.7% 升至一轮 59.0%、三轮 62.6%。
+- **arXiv**：[2612.00577](https://arxiv.org/abs/2612.00577)
+
+#### AdaOPD: Multi-Turn Adaptive On-Policy Distillation of LLM Agents with Prefix Replay (2026-11)
+- **简介**：Prefix replay 虽避免多轮 OPD 每次更新都重新交互，却把教师历史与学生当前回合拼接，产生状态和 token prefix 分布偏移。AdaOPD 从 KL projection 推出历史权重与 token-prefix 权重，自适应选择 replay 历史并缩放每个位置的 KL 监督。将 Qwen3-30B-A3B-Instruct 蒸馏到 Qwen3-8B 时，方法在 6 个数学与 Python 工具基准上取得最佳宏平均；计入 replay 池评分摊销后，每次更新 rollout 时间估计减少 75%。
+- **arXiv**：[2612.00078](https://arxiv.org/abs/2612.00078)
+
+#### Progress-Aware On-Policy Distillation for Multimodal Agents (Δ-OPD) (2026-11)
+- **简介**：标准 OPD 对所有 student 访问状态施加一致监督，长程多模态任务中却会出现持续搜索或调工具、答案状态几乎不变的 low-progress continuation。Δ-OPD 以 answer readiness 的步级变化衡量进展，对推进交互保留 reverse KL，对低进展交互改用 forward KL，并遮蔽成功轨迹中已达参考 readiness 的后续损失。OmniGAIA 上 Qwen3.5-4B 准确率由 40.8% 升至 45.4%，预算耗尽率由 15.3% 降至 9.8%。
+- **arXiv**：[2611.40952](https://arxiv.org/abs/2611.40952)
+
+#### Lost in Reality: Measuring the Form Gap and Distilling Stronger, More Robust VLMs (REVA) (2026-11)
+- **简介**：印刷、屏幕与手绘等视觉形态会让同一图表的理解准确率骤降；RealForm 将 1,580 幅图合成到 15 种媒介的 4,551 张图像，23 个开源 VLM 平均下降约 12 点。REVA 为 on-policy distillation 选择对学生困难、对教师仍清晰的视图，并用空白视图对比重加权教师目标，抑制无视觉依据的语言先验。4 个学生模型上，REVA 比 OPD 在 10 个标准基准平均高 1.9–2.5 点，在 RealForm 两部分高 3.2–6.3 点。
+- **arXiv**：[2611.40644](https://arxiv.org/abs/2611.40644)
+
+#### Decoupled Visual On-Policy Self-Distillation (ADD) (2026-11)
+- **简介**：视觉 on-policy self-distillation 中，student 可通过改变区域概率质量降低 alignment penalty，却不真正解决候选差异，形成 self-limiting supervision。ADD 将区域条件对齐改写为 teacher–student mass-calibration 区间上的 min–max 优化，把概率质量校准与条件对齐解耦；自适应权重在每次更新时固定，阻止直接降权捷径。无需额外 forward pass 即可接入已有方法，并在 6 个细粒度视觉评测设置及其他 OPD 任务上带来一致改进。
+- **arXiv**：[2611.40583](https://arxiv.org/abs/2611.40583)
+
+#### Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation (FrontierSD) (2026-11)
+- **简介**：长程 agent 常在任务后段停滞，而终局 GRPO 无法指出教学位置，稠密 OPD 也未规定何时开始或停止监督。FrontierSD 以 entropy recall 和 action-support 比较定位已掌握前缀与未掌握后缀之间的 error frontier，在该处提取 hindsight rule，并将规则引导预测蒸馏回原决策上下文，同时保留全轨迹 GRPO。4B 模型在 WebShop、ALFWorld seen 上分别比最强基线高 4.3、10.8 点，unseen 成功率达 91.8%。
+- **arXiv**：[2611.40408](https://arxiv.org/abs/2611.40408)
+
+#### MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents (2026-11)
+- **简介**：小参数 agent 的后训练难以补回预训练阶段未建立的能力。MobileLLM-R2 以 influence-based selection 和性能反馈递归优化预训练、中训数据配比，并在后训练对齐 chat protocol 与轨迹分布；教师从初始 prompt 及 student 诱导的中间状态重写示范，以支持 on-policy distillation。仅用 1.2T 预训练 token 的 2.5B 模型，在参评的不超过 7.3B 模型中取得多项最佳，并在 SWE-Bench Verified 上领先 15.3 点。
+- **arXiv**：[2611.39870](https://arxiv.org/abs/2611.39870)
+
+#### Fork Preference Distillation (FPD) (2026-11)
+- **简介**：Sampled-token OPD 只给 student 实际选择的 token 打分，低概率的优选替代因此缺乏直接监督。FPD 在强教师与冻结 foil 首选 token 不同的 decision fork，加入匹配教师条件 odds 的 soft-label Bradley–Terry loss，即使两个候选均未被采样也能学习。Qwen3-1.7B 上，FPD 在同步数下比 vanilla OPD 的 7 基准均值高 3.0 和 8.4 点；三领域 4B 教师设置高 4.6 点，并稳定训练 240 次更新。
+- **arXiv**：[2611.39843](https://arxiv.org/abs/2611.39843)
+
+#### How Harnesses Reshape Agentic Search: Training Stateless Large Reasoning Models for Stateful Search (H-Search) (2026-11)
+- **简介**：无状态 LLM 在多轮搜索中反复读取增长的历史，既容易遮蔽早期证据，也使终局奖励难以纠正中间决策。H-Search 把每轮组织为自包含的 state-conditioned decision，并以显式状态转移保存跨轮依赖；训练时冻结初始模型利用证据覆盖与终止就绪的 privileged information，在 student 轨迹上提供 token-level on-policy self-distillation。27B backbone 在 5 个 Wikipedia 开放域基准上平均 recall 达 79.8%，至少领先同骨干基线 11.2 点。
+- **arXiv**：[2611.39796](https://arxiv.org/abs/2611.39796)
+
+#### Proximity over Strength in On-Policy Distillation: Evidence from Teacher Swaps in Code and Math (2026-11)
+- **简介**：On-policy distillation 的教师要评价 student 自己写出的推理，因此 benchmark 更强未必更适合。研究以教师对初始 student 推理 token 的平均 log probability 衡量 proximity，并在代码和数学中系统替换教师。172 道竞赛编程题上，经 RL 改进的 future-self 教师将均分从 7.10 提至 13.55，两个更强教师反而降至 4 以下；前瞻数学实验中，future-self 学生也比 32B 强教师指导学生高 7.0 点。
+- **arXiv**：[2611.38593](https://arxiv.org/abs/2611.38593)
+
+#### LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks (LookAheadOPD) (2026-11)
+- **简介**：多轮 agent 的 on-policy distillation 通常按 token 分布差异均匀蒸馏，却忽略教师动作是否真正推进任务。LookAheadOPD 在师生动作分歧处分别做短程 lookahead，以后续任务进度估计监督效用，并自适应调整蒸馏权重。在 ALFWorld、ScienceWorld、WebShop 上，覆盖多组师生配置，4B student 在多数实验中超过 30B teacher，说明按后果分配监督比单纯模仿教师动作更有效。
+- **arXiv**：[2611.38242](https://arxiv.org/abs/2611.38242)
+
+#### Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards (2026-11)
+- **简介**：LEAP 针对 privileged vision OPD 的 imitation gap，将策略拆为 trigger、tool-call、answer 三类 token：直接作答失败校准何时观察，证据区域重叠奖励观察位置，contrastive privileged distillation 教授答案。6 个细粒度基准上，4B 与 9B 模型较 Vision-OPD 分别提高 5.49 和 3.49 分，保留 87% 原生 zoom 调用，并在 ZoomBench 以自获取视图匹配 ground-truth evidence view。
+- **arXiv**：[2611.38015](https://arxiv.org/abs/2611.38015)
+
+#### Don't Model the Price, Model the Investors: Price Forecasting through Agent Role Learning with On-Policy Distillation (RoleCast) (2026-11)
+- **简介**：直接让 LLM 预测价格缺少稳定依据，RoleCast 转而模拟不同投资者原型的组合行为，再由聚合需求闭式推出价格。方法先从 13F 披露中搜索最能复现原型决策的 role persona，再用优化后的教师 agent 对学生自身 reasoning trace 逐 token 打分，把稀疏决策结果转为 dense on-policy distillation 信号。美股实验显示，该角色学习路径优于直接推理价格的先进 reasoning LLM。
+- **arXiv**：[2611.37390](https://arxiv.org/abs/2611.37390)
+
+#### Reconciling Conflicting Signals in LLM Post-Training (MOPA) (2026-11)
+- **简介**：模型在自身回答上训练时，response verifier、token 级师生差异和教师适配信号可能量纲不同、方向冲突。MOPA 将三路信号分别映射为“真实 advantage 为正”的概率，再通过联合贝叶斯推断得到后验均值方向，作为 surrogate advantage，使融合在多数投票与加权线性聚合之间自适应插值。数学与代码推理实验覆盖同规模、异规模及多教师配置，均超过强 on-policy distillation 基线的教师归一化综合表现。
+- **arXiv**：[2611.37385](https://arxiv.org/abs/2611.37385)
+
+#### Self-Supervised On-Policy Distillation for Omni-Modal Video Captioning (SODA) (2026-11)
+- **简介**：视频 caption 的自我改进通常依赖人工标注或更强外部教师。SODA 利用同一 VideoLLM 的任务与信息非对称：低输入预算 student 先生成 caption，Caption QA Stream 检查事实错误，Video QA Stream 检查遗漏，再由使用更高保真音视输入和更大预算的 teacher 重写，最后将结果 on-policy distill 回 student。尽管只优化 captioning objective，仍提高保真度、减少幻觉，并保持通用视频理解竞争力。
+- **arXiv**：[2611.36990](https://arxiv.org/abs/2611.36990)
+
+#### Sparsity-Adaptive Mixture-of-Depth for Efficient Vision-Language Models (SA-MoD) (2026-11)
+- **简介**：长视觉上下文 prefill 成本高，固定预算 token 剪枝又无法随内容调稀疏度。SA-MoD 以 dense-to-sparse 单阶段后训练学习逐层路由，结合参数化阈值、RouterNorm 和密度正则，并用 on-policy distillation 的 OHiSA 在学生稀疏轨迹上对齐隐状态。Qwen3.5-4B 在保留 25%/5% 图像 token 时分别保持 99.60%/95.57% 性能；25%/10% 视频 token 下保持 97.78%/96.77%，端到端最高加速 3.95 倍。
+- **arXiv**：[2611.36226](https://arxiv.org/abs/2611.36226)
+
+#### TAPD: TTS-Guided Acoustic Policy Distillation for Paralinguistic Generation in Speech Language Models (TAPD) (2026-11)
+- **简介**：TTS 合成语音的离线 SFT 无法纠正 student 自身 rollout 中的情绪、语速和响度偏差。TAPD 用冻结可控 TTS 作为声学教师，在每个 audio-chunk 边界评估累计语音前缀，将新增 chunk 的尾段 teacher-forcing NLL 映射为 student audio-token policy 的局部反馈，无需共享 tokenizer、输出空间或 logits。两种教师设置下，平均指令遵循率分别比匹配 TTS-synthetic SFT 高 5.53 和 5.06 个百分点。
+- **arXiv**：[2611.36091](https://arxiv.org/abs/2611.36091)
+
+#### Verifying Visual Claims Step by Step for On-Policy Distillation (VV-OPD) (2026-11)
+- **简介**：Vision-language OPD 会把教师对物体属性、空间关系或场景的误读继续蒸馏给学生。VV-OPD 逐步验证教师 reasoning 中的 visual claim 是否得到图像支持，再用验证结果构造 contrastive pairs，训练学生偏好有视觉证据的步骤。8 个基准上，数学推理和通用多模态推理分别比 OPD 提高 6.86 和 4.37 分，step-level 视觉证据错误分别降低 3.34 和 2.34 分，兼顾最终答案与中间过程可靠性。
+- **arXiv**：[2611.35321](https://arxiv.org/abs/2611.35321)
+
+#### Inference-Time Weak-to-Strong Transfer for Efficient Distillation (IT-RFT) (2026-11)
+- **简介**：弱教师指导强学生的 on-policy distillation 通常要反复训练学生才能比较监督来源。该工作用 KL 正则目标的闭式策略在冻结模型生成时注入弱教师指导，再以筛选后的验证响应进行 IT-RFT；在数学、代码和指令遵循上达到或超过 OPD 基线，混合领域蒸馏最多节省 7.3× GPU-hours，并展示弱教师可跨学生规模迁移。
+- **arXiv**：[2611.35245](https://arxiv.org/abs/2611.35245)
+
+#### Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents (CARE-OPD) (2026-11)
+- **简介**：长 horizon on-policy distillation 每次更新都依赖新 rollout，而 prefix replay 又受历史覆盖不足和固定位置复用限制。CARE-OPD 以学生起始、教师补全扩展历史覆盖，用响应级置信度门控过滤不可靠更新，再依据后续执行证据把 replay 分配给关键 turn；在 SWE-bench Verified 上成功率达 59.5%，相较异步在线 OPD 将端到端训练时间和环境动作分别减少 45% 与 44%。
+- **arXiv**：[2611.34756](https://arxiv.org/abs/2611.34756)
+
+#### Seeing the Right Context: Grounded On-Policy Distillation for Remote Sensing (GeOPD) (2026-11)
+- **简介**：遥感 VQA 的标准答案和框注通常隐去目标与周边结构的空间关系。GeOPD 先用 5,394 对 GeoContext-5K 数据显式标注空间线索、视觉事实和支持区域，再在冻结教师与学生之间进行 on-policy distillation，并按证据恢复后的分布变化筛选教师修正；五项遥感 VQA 基准上，4B 与 9B 基座平均分别提升 5.81 和 2.97 个百分点。
+- **arXiv**：[2611.34700](https://arxiv.org/abs/2611.34700)
+
+#### Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists (Uni-MOPD) (2026-11)
+- **简介**：Uni-MOPD 把多教师 on-policy distillation 的学生起点也视为设计变量：先对同一基座的领域专家做 training-free 均匀权重合并，再以均匀领域采样和 full-vocabulary reverse KL 进行短程蒸馏。覆盖五个多模态领域和 19 项基准的实验显示，未训练合并已相当于基座经过 200 次 MOPD 更新；最终方法在同预算超过 Open-MOPD，训练速度还快 3.3×。
+- **arXiv**：[2611.34397](https://arxiv.org/abs/2611.34397)
+
+#### WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation (Interactive-SDPO) (2026-11)
+- **简介**：WebVibe 先执行并验证跨页与页内交互，再由回放确认的状态反向生成多模态规格，构建含 31,542 个网站的 WebVibe-32K，避免正向合成中规格与代码不一致。Interactive-SDPO 让共享权重的 self-teacher 读取 replay trace 和 2×2 状态转移拼图，提供 token 级自蒸馏；Vision2Web L2 上 9B 模型功能分由 20.2 提至 55.2，并以 78× 更少 token 接近 1T 编码智能体。
+- **arXiv**：[2611.34292](https://arxiv.org/abs/2611.34292)
+
+#### OmniMeld: Enhancing Audio-Visual Understanding via Multi-Teacher On-Policy Distillation (2026-11)
+- **简介**：OmniMeld 用 multi-teacher on-policy distillation 融合视听定位、时序事件、因果推理和整体语境四类专家能力。它在学生生成的答案前缀上路由对应教师，以不同视听条件下教师预测变化构造 transport cost，再通过 optimal transport 对齐完整输入教师与学生的共享 token 分布；配套 OmniMeld-20K 含 20K 领域化、结构化且经媒体复核的响应，学生在全部评估基准上超过基座。
+- **arXiv**：[2611.33861](https://arxiv.org/abs/2611.33861)
+
+#### Rethinking Knowledge Distillation for Diffusion Language Models (2026-11)
+- **简介**：该工作系统发现扩散语言模型的 classical forward-KL 蒸馏会随教师数据增多出现非单调收益，甚至不如原始 denoising objective。其 data-free 框架先做 off-policy 蒸馏，再在学生 reverse process 上进行轨迹损失、教师置信度重加权和 trust-region anchor 的 on-policy 蒸馏；MDLM 学生 GPT-2 perplexity 达 24.75、优于教师 27.04，Dream-7B 到 93M 学生则把对应指标由 25.23 降至 19.83。
+- **arXiv**：[2611.33670](https://arxiv.org/abs/2611.33670)
+
+#### Branch and Consolidate: A Unified Recipe for Multi-Teacher On-Policy Distillation (2026-11)
+- **简介**：该工作研究各领域专家已明显偏离共同 checkpoint 时的 multi-teacher on-policy distillation，给出从初始化、数据选择、教师均衡监督、能力保留到针对性 refinement 的统一配方。工业六专家设置中，学生恢复专家平均增益的 97.0%，高于 IM-MOPD 的 79.8%；开放五领域 Qwen3-4B 设置在 consolidation 与 refinement 后分别恢复 95.7% 和 97.5%，超过对照 94.1%。
+- **arXiv**：[2611.32515](https://arxiv.org/abs/2611.32515)
+
+#### Describe, Don't Ask: Caption-Driven On-Policy Distillation for Fine-Grained Visual Perception (CaptionOPD) (2026-11)
+- **简介**：CaptionOPD 用固定、图像无关的多方面 caption prompts 替代为每个区域定制的问题，让 crop-view self-teacher 对同一区域不同 rollout 监督整体、局部、颜色、计数、文字与布局。描述式提示不预设目标存在，因此只需无标注图像和 region boxes，无需 QA 或更大模型标注；在相同图像与区域训练时，该方法超过既有多模态 OPD，并兼顾细粒度与通用视觉感知基准。
+- **arXiv**：[2611.32463](https://arxiv.org/abs/2611.32463)
+
+#### The Teacher Is Already Inside: Self-Distilling Looped Language Models Beyond Their Last Loop (ELPSD) (2026-11)
+- **简介**：面向 looped language model 末环难以用稀疏奖励或普通自蒸馏优化的问题，ELPSD 用冻结模型将首环到末环的分布外推为教师，在自身 rollout 上以逐位置 reverse KL 蒸馏末环，无需 verifier、外部教师或参考答案。理论表明目标等价于增强基座末环并抑制首环，教师必须冻结以避免无界外推。Ouro-1.4B-Thinking 在 5 个数学基准上的 avg@8 均值由 61.15 升至 63.69，超过 GRPO 的 62.32 与 OPSD 的 61.77。
+- **arXiv**：[2611.32452](https://arxiv.org/abs/2611.32452)
+
+#### DiCT: Teaching X-ray Vision-Language Models to Reason via Imagining CT (2026-11)
+- **简介**：针对二维 X-ray 缺少三维解剖信息，DiCT 先建立区分 X-ray 观察与 CT 想象的结构化接口，再由 CT VLM 在学生生成的推理轨迹上实施 CT-guided on-policy distillation，最后迁移到真实临床 X-ray；推理时无需显式重建 CT。两种 VLM backbone 在 3D-RAD 与 ReXVQA 上验证有效，3D-RAD 异常识别较 CT 重建基线提高 1.66 个百分点，同时推理计算量降低 12.77 倍。
+- **arXiv**：[2611.32344](https://arxiv.org/abs/2611.32344)
+
+#### VC-OPD: Learning to See What Matters via Visual Cue On-Policy Self-Distillation (2026-11)
+- **简介**：局部裁剪教师难以传递全局结构、空间关系与高层语义，VC-OPD 改由强 MLLM 生成问题条件的视觉线索，经多阶段过滤后仅提供给教师，并在学生自身轨迹上进行 token 级 on-policy self-distillation；学生推理时只看原图，无需额外线索。该方案兼容开放权重和专有黑盒教师，在 STEM 与通用视觉推理上稳定优于 RL 和既有 OPD，4B 学生可超过多项 8B 及以上基线。
+- **arXiv**：[2611.32292](https://arxiv.org/abs/2611.32292)
+
+#### Rethinking Reasoning Effort Training in Large Language Models: On-Policy Distillation or Reinforcement Learning? (2026-11)
+- **简介**：研究系统对比 length-penalized RL 与 multi-teacher OPD 对推理长度的作用：RL 在 AIME25 上减少 70% thinking 且不损准确率，却会使联合训练的 effort tier 坍塌；OPD 在 33 个基准上让 low、medium 较高档分别少用 58%、43% token，high 还提高 3.1 分。作者据此在单阶段 RL 中为 high tier 加入 token-level KL anchor，并结合自然语言 effort 指令恢复分档；同时发现分档能力不能泛化到未见 agentic 任务，而序列奖励带来的压缩可以。
+- **arXiv**：[2611.32131](https://arxiv.org/abs/2611.32131)
+
+#### HuluOPD: Unifying Heterogeneous Medical Specialists into One Lightweight Model with Unlabeled Prompts (2026-11)
+- **简介**：HuluOPD 只用无标注 prompt，将架构和 tokenizer 均可不同的医疗专科 VLM 蒸馏到单一轻量学生：学生先作答，再由对应模态专科教师监督其轨迹，continuation-aligned cross-tokenizer loss 解决异构分词问题。作者构建 914K prompt 的 HuluOPDCorpus 和 47K 条 held-out HuluOPDBench，并统一评测 132K 测试项。学生仅用五个专科模型合计参数的 10% 即保留 94% 问答表现，2% 参数时仍保留 89%，且不需要专科训练数据或参考答案。
+- **arXiv**：[2611.32021](https://arxiv.org/abs/2611.32021)
+
+#### Verifiable On-Policy Distillation (VOPD) (2026-11)
+- **简介**：VOPD 将 RLVR 的稀疏 verifier feedback 与 OPD 的稠密教师分布放入共同 implicit-reward 空间，把 verifier preference 投影到教师的 implicit-reward 方向，再对全词表 Rao–Blackwellize，使未采样动作也获得 verifier-grounded 监督。该目标等价于按教师与 verifier 的一致程度自适应外推蒸馏目标。两种 teacher-student 配置、8 个数学推理基准上，VOPD 较 vanilla OPD 持续改善最终表现和学习效率。
+- **arXiv**：[2611.30325](https://arxiv.org/abs/2611.30325)
+
+#### Beyond Attention Maps: Understanding and Improving Medical MLLMs via Visual Values (VIVID) (2026-11)
+- **简介**：医疗 MLLM 的空间注意力相近并不保证利用相同视觉内容，作者借配对非增强与增强 CT 干预发现，visual values 对预测的影响大于注意力权重。VIVID 据此筛选与有用视觉证据对齐的教师修正，执行从增强图像到非增强图像的 on-policy distillation，使推理只需非增强图像。方法在 6 个内部及外部测试集、不同规模与架构上均优于已有 on-policy 蒸馏，并保持通用 VQA 的零样本能力。
+- **arXiv**：[2611.29361](https://arxiv.org/abs/2611.29361)
+
+#### Distilling Visual Agents from Limited Interaction Experience (2026-11)
+- **简介**：论文探究少量任务与交互历史能否蒸馏视觉 agent，并以技能上下文覆盖和有序视觉决策相似度挑选代表轨迹。On-policy distillation 在所选任务新交互或固定历史上的新学生响应中学习；Navigation、Sokoban 与空间建图实验显示，仅 1 个在线训练任务即可迁移。4 条固定轨迹把 4B 学生在标准 Navigation 和 Sokoban 的成功率分别由 49.17% 提至 82.08%、由 60.16% 提至 85.55%，恢复超过 90% 的师生差距。
+- **arXiv**：[2611.28618](https://arxiv.org/abs/2611.28618)
+
+#### Bridging Teacher-Student Capability Gaps with Recurrent Computation (2026-11)
+- **简介**：针对强教师不一定教出好学生，作者将教师规模收益受限归因于学生吸收能力不足，并用权重共享 loop 或 cross-token recurrence 扩展有效计算而不增加骨干参数。预训练 teacher-forced KD 中 recurrence 避免大教师导致收益反转；数学后训练的 KD 与 on-policy distillation 也呈现更好的教师规模扩展。已有 LLM 可在 OPD 同时转换为 recurrent 架构，无需重新预训练，且推理延迟接近原始模型。
+- **arXiv**：[2611.28603](https://arxiv.org/abs/2611.28603)
+
+#### Muted Distillation: Sealing Reasoning from Teacher Unlocks Token-Efficient Agents (MD) (2026-11)
+- **简介**：作者发现多轮 agent 的 on-policy distillation 会拉长学生推理，原因在于学生 CoT 会干扰教师对其动作的评分。Muted Distillation 仅向教师隐藏学生推理，让教师依据动作本身监督，实现上只需数行代码，不增加数据或超参数。相对标准 OPD，它在 OfficeQA Pro 和 SpreadsheetBench 上分别减少 57% 与 53% 的每回合输出 token，同时保持前者准确率，并将后者 pass@1 提高 4.8 个百分点。
+- **arXiv**：[2611.28445](https://arxiv.org/abs/2611.28445)
+
+#### Contrastive On-Policy Distillation via Dual-Branch Supervision (cOPD) (2026-11)
+- **简介**：cOPD 指出更强的 on-policy 教师未必更具可教性，受控 token 干预显示弱于学生的模型也能提供有用对照。方法在学生生成前缀上并列比较强教师、弱教师和学生预测，以三路差异选择关联更好或更差推理结果的 token 候选。它跨训练阶段、参数规模和模型家族评测，在数学推理、指令遵循及可弃答 QA 上均达到最佳或第一梯队，数学 Pass@16 较最强基线最高提高 7.51%。
+- **arXiv**：[2611.28359](https://arxiv.org/abs/2611.28359)
+
+#### Med-Agentic: Distilling Agentic Medical Reasoning with Internalized Meta-Capabilities (Med-Agentic) (2026-11)
+- **简介**：Med-Agentic 将医疗 agent 的工具式专长内化为可组合 capability tag，使模型在单次 CoT 中选择并调用元能力。Med-OPD 采用多教师 on-policy distillation，并依据图像和当前 capability tag 做 token 级双因子教师路由，较逐 prompt 路由更细；作者证明其仍是期望教师 KL 梯度的无偏估计。实验横跨 9 个解剖部位和 8 种影像模态，分布内与分布外诊断准确率均优于强竞争方法。
+- **arXiv**：[2611.28176](https://arxiv.org/abs/2611.28176)
+
+#### Distillation with Errors: Sparse Unbiased Backpropagation for Knowledge Distillation (DWE) (2026-11)
+- **简介**：DWE 利用 logit 梯度的零和结构构造稀疏配对估计，使期望等于全词表 KD 梯度，并用几何感知配对和分层采样降低方差。相同采样预算下，隐状态与输出权重梯度 MSE 较重要性采样分别降低 63.5% 和 57.9%；off-policy KD 输出头最高加速 1.95 倍、训练时间减少 10.4%–15.7%，on-policy distillation 输出头最高加速 2.20 倍。两种设置的下游表现均保持竞争力。
+- **arXiv**：[2611.27131](https://arxiv.org/abs/2611.27131)
+
+#### When Students Fail to Learn from Teachers: Learning Dynamics of On-Policy Distillation (2026-11)
+- **简介**：论文从学习动态解释 on-policy distillation 的长度膨胀、重复与性能崩坏，包括学生仍与教师高度重合却已陷入重复的 spurious agreement。作者用学生落在教师 top-p 集合上的概率刻画采样 token 更新无法纠正 mismatch 的状态，并追踪这些状态的梯度如何波及其他 token。以终止 token 为例，持续在错配状态训练会压制学生当前模式，把后续 on-policy 采样推向教师也不可靠的区域，从而解释 SFT 初始化的收益。
+- **arXiv**：[2611.27125](https://arxiv.org/abs/2611.27125)
 
 #### Communicative On-Policy Distillation: Distilling Black-Box Teacher Capabilities through Communication for Long-Horizon Tasks (COPD) (2026-11)
 - **简介**：作者 Lirui Luo、Kelong Mao 等。传统 on-policy distillation (OPD) 依赖教师 logits，而纯文本黑盒教师并不提供。本文提出 **COPD**（Communicative On-Policy Distillation），以自然语言沟通作为蒸馏媒介：学生在执行任务时自主决定何时咨询黑盒教师，并提出无预设模板的开放式请求；成功的师生交互被保留为 privileged reference，通过 on-policy self-distillation 监督无顾问的新 rollout，并与 task-reward RL 联合训练。在 CAMG-II 上，COPD 取得最强黑盒 OPD 基线 2.46 倍的增益，所学能力还能迁移到 Terminal-Bench 2.1 与 SWE-Bench Pro V2，在无顾问访问时仍提升任务成功率。
@@ -5405,6 +7813,30 @@
 
 ### 3.5 Off-Policy KD 对照
 
+#### Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers (2026-12)
+- **简介**：针对 contrastive distillation 依赖任务专用 RL 教师、难以扩展的问题，该文用自然语言负向 steering 构造同一强教师的“更差版本”，以正负教师 log-probability gap 作为学生奖励，无需另训任务教师。数学推理实验显示，诱导错误或不严谨推理比加入 privileged information 的正向 steering 更有效；作者以 Steering-Success Rate 解释这种不对称，并从理论上联系其与学生相对 KL 正则参考策略的收敛胜率。
+- **arXiv**：[2612.15491](https://arxiv.org/abs/2612.15491)
+
+#### StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation (2026-12)
+- **简介**：离线视频 MLLM 的全局时间范围与流式查询不一致，也缺少需要沉默时等待的能力。StreamAPD 先让同一基座上的 StreamAgent 进行当前帧聚焦、按需历史检索和响应控制，再将这套多步行为以自监督 agentic policy distillation 内化到单阶段模型。九个流式 benchmark、三种 backbone 上，它在保留离线理解能力的同时最高提升 13.13 分，StreamingBench Proactive 最高提升 28.40 分。
+- **arXiv**：[2612.11333](https://arxiv.org/abs/2612.11333)
+
+#### Off-Policy Hindsight Distillation (OPHD) (2026-12)
+- **简介**：OPHD 在一次 GRPO 运行内复用 teacher 的训练 batches，让 student 无自采样地按序 replay 并做 importance weighting；定期冻结的 look-ahead teacher 为每个 token 提供有界归一化 advantage，可独立训练或塑造 verifiable reward。Qwen3-8B 多域 MOPHD 较 GRPO 提升 3.2 点、较 multi-teacher OPD 提升 2.0 点，训练时间仅 1.15× 对 1.99×；单 teacher 在 τ²-bench 混合域提升 8.5 点。
+- **arXiv**：[2612.08251](https://arxiv.org/abs/2612.08251)
+
+#### CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies (2026-11)
+- **简介**：长 horizon policy 蒸馏通常同时模仿教师动作与 chain-of-thought，但闭源教师并不暴露后者。CoT-Proxy 让学生以空 reasoning block 学习可见动作轨迹，并用自身生成 replay 的 KL 限制漂移；仅动作蒸馏就使 Qwen3-4B 在 AppWorld 从 7% 提至 18%，加入简短推理代理后达 35%。蒸馏 GPT-5.6 Luna 可见输出还使其 AppWorld 达 48%、SWE-bench Verified 从 3% 提至 28%。
+- **arXiv**：[2611.33148](https://arxiv.org/abs/2611.33148)
+
+#### Shoonya: Zero-Socket In-Process Small Language Models for Graph Databases with Schema-Epoch KV Caching, Live Catalog Logit Masking, and Verifier-Advantage Distillation (Shoonya) (2026-11)
+- **简介**：Shoonya 将图数据库内嵌小语言模型、Rust 推理运行时和训练方法协同设计，并以 Step-GRPO 与 Verifier-Advantage-Gated KD 改善代码能力。AdvKD 通过验证器优势门控教师知识，在零额外 VRAM 条件下缓解 Reverse-Token-Density Distillation Trap，MBPP 增加 13.61 分至 33.07%，丰富化、 grounded extraction 与工具规划有效率达 100%。系统部分还报告 4.91–13.68 倍暖 CPU 首 token 加速，但条目核心是其可验证优势蒸馏。
+- **arXiv**：[2611.28502](https://arxiv.org/abs/2611.28502)
+
+#### Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training (CSPD) (2026-11)
+- **简介**：CSPD 将预 RL 骨干保持冻结，把各 RL 专家独立蒸馏进 soft prompt，再以提示拼接组合，避免新增专家时重整合整个模型。单个提示在 23 个数学、代码和 agent 设置的 22 个中恢复至少 90% 教师增益；多专家完整组合得分 67.83，与多教师 on-policy 蒸馏的 67.79 基本持平，并在 6 个留出基准上泛化最好。其吞吐与未适配骨干相差不足 1.5%，达到 rank-4 LoRA 的 2.40 倍。
+- **arXiv**：[2611.27376](https://arxiv.org/abs/2611.27376)
+
 #### SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering (2026-11)
 - **简介**：作者 Genming Cui、Xiangyu Li 等。低比特量化降低 LLM agent 推理成本但会损害任务成功率，失败 rollout 显示量化 agent 会忽略任务要求或环境条件，产生与全精度成功参考发散的环境转移；离线数据可能缺少 student 的失败场景，而 student 自己的 rollout 在这些场景又很少有正确响应。**SteerDistill** 是量化感知蒸馏方法：全精度 teacher 引导 student 修正失败响应，并利用 student 执行反馈迭代改进引导，形成经局部验证的行为修正；随后让无引导的 student 在被修正的 turn 上匹配「被引导后的 student」预测、其余 turn 上匹配全精度 teacher，实现无辅助推理。在 5 个 agentic benchmark、3 个模型上，W4A16 下平均分比最强量化 baseline 高 1.67-2.18 分，距 BF16 不到 1 分；在 $\tau^2$-Bench 上成功率比 QeRL 高 1.84 个百分点，训练 GPU 时长减少 67%。
 - **arXiv**：[2611.13410](https://arxiv.org/abs/2611.13410)
@@ -5458,6 +7890,10 @@
 - **arXiv**：[2501.12948](https://arxiv.org/abs/2501.12948)
 
 ### 3.6 Policy Drift 监控与缓解
+
+#### Drift and Distance: When Is Score Centering Enough in Asynchronous RL? (2026-12)
+- **简介**：论文区分异步 LLM RL 中 score centering 能去除的 drift 与训练器远离采样器的 distance，并用二者 KL 解释既有稳定与崩溃结果为何并存。Qwen3.5-0.8B/4B-Base 实验显示，无 SC 时有无 importance sampling 都会崩溃；有 SC 但 batch 小且数据陈旧时，TIS 与 MIS 仍无法阻止崩溃。增大 batch、降低学习率或减少 staleness 分别缩小 distance 的不同部分，而指向 sampler 的 KL penalty 虽能防崩，却需调参且仅接近直接降低学习率的效果。
+- **arXiv**：[2612.21267](https://arxiv.org/abs/2612.21267)
 
 #### HOPD: Historical On-Policy Distillation for SAR MLLM Continual Learning (2026-11)
 - **简介**：作者 Yuxuan Li、Qianru Sun、Weijie Li 等。持续 SAR 解译要求多模态大模型在学习新来源的同时保留旧任务能力，而采集与地理差异、类别区域集中和历史图像稀缺使之困难。**HOPD**（Historical On-Policy Distillation）把各来源采集阶段的 LoRA 状态归档为持久教师，为同一个不断演化的学生提供稳定的源参考；教师监督学生自己生成的前缀，把历史行为迁移到学生变化的生成上下文中；为丰富稀疏回放，原视图教师还指导增强后的历史学生视图并保持空间坐标。最终知识被整合进无需来源标识的单一 adapter。在自建的 SARVQA-CL 源增量评测中，HOPD 取得 54.51 的最高最终平均分，超过最强基线 2.96 分，并在每个评测任务上的 source-macro 分数均优于共享记忆的 Replay-SFT。
@@ -5542,6 +7978,30 @@
 > 多个 LLM 协作、辩论、自博弈、coordinator 训练。
 
 ### 4.1 Multi-Agent Co-Training
+
+#### HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models (2026-12)
+- **简介**：多智能体语言模型把内部表示解码成文本再编码，通信成本与信息损失限制了集体适应。HIVE 以持久概率潜图汇聚分布式经验，为各 agent 的观察与策略网络生成不同适配，并支持异构 backbone、有向通信和共享不确定性；作者推导贝叶斯过滤、变分学习及联合策略优化。该工作目前给出架构与数学框架，实证评估仍在进行。
+- **arXiv**：[2612.11675](https://arxiv.org/abs/2612.11675)
+
+#### How to Train Your Swarm: Counterfactual Credit for Scalable Communication (CoMO) (2026-12)
+- **简介**：许多 agent swarm 只靠 prompting 协作，通信本身并未得到后训练。CoMO 根据消息给他人任务奖励带来的反事实贡献构造 CMR，并复用 GRPO 已有 rollout 估计消息策略梯度。27B 模型只在四 agent 小组中训练，却能零样本迁移到 512 个 agent 和 400 万 token 输入，在未见过任务上较最强基线高 13 分，也能增强外部编排的 swarm。
+- **arXiv**：[2612.10834](https://arxiv.org/abs/2612.10834)
+
+#### CoE-Agent: Co-Evolving Patient-Doctor Agents via Interactive Policy Graph Optimization for Clinical Decision Making (CoE-Agent) (2026-11)
+- **简介**：固定合作患者模拟器难以覆盖非平稳、不可靠行为，孤立任务训练也破坏跨任务一致性。CoE-Agent 让动态 Patient Agent 与生成 DAG policy graph 的 Doctor Agent 协同进化，以 IPGO 同时优化结构有效性和任务正确性，再剪枝低值节点、聚合高值节点并蒸馏统一 planner。MedChain 与 ClinicalBench 上平均分分别超过 SOTA 11.13% 和 23.63%，推理最高加速 19.5 倍。
+- **arXiv**：[2611.35995](https://arxiv.org/abs/2611.35995)
+
+#### PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence (2026-11)
+- **简介**：长交互中的 LLM 验证者会逐步串通，在缺少协议要求证据时仍接受同伴结果。PROVE 以 verdict 背后的 verified evidence 而非结果发奖，并把每次调用控制的结果信用分配给对应调用，在多智能体交互中训练 LoRA；Qwen3.6-27B 仅用六 episode 交互训练，便在十 episode 留出序列上把串通率由 65.0% 降至 1.0%，任务成功率无可检测变化，且效果向训练 horizon 外延伸四轮。
+- **arXiv**：[2611.34215](https://arxiv.org/abs/2611.34215)
+
+#### Avalon-M1: Reinforcement Learning from Collective Rewards (RLCR) (2026-11)
+- **简介**：Avalon-M1 以 Reinforcement Learning from Collective Rewards 联合训练组织化语言智能体：一个 CEO 与最多八名 specialist 共享同一 policy，通过 message board 和 workspace 协调，并共用结果导出的 advantage 与延迟约束。120B Mini 在 147 个环境训练后，八人组织将 IMO-ProofBench-Advanced 从单智能体 23.8% 提至 39.0%；12 项基准平均分相近时，推导延迟约为 token 匹配单智能体的三分之一。
+- **arXiv**：[2611.32539](https://arxiv.org/abs/2611.32539)
+
+#### Bridging Blind Spots With Words: Decentralized Multi-View Spatial Reasoning via Language-Constrained Communication (2026-11)
+- **简介**：论文研究 N 个 agent 各见不同视角、只能用限额自然语言通信的去中心化空间推理，并构造必须整合多视图才能作答的新基准。实验发现，语言预算限制造成的性能损失小于既有双 agent 研究暗示的幅度，但集中式模型与 oracle best-of-K 仍显示明显上限空间。进一步以带 credit assignment 的 RL 训练去中心化模型后，其表现可基本追平集中式基线，说明多智能体通信策略能够通过联合信用分配得到改善。
+- **arXiv**：[2611.29112](https://arxiv.org/abs/2611.29112)
 
 #### From Recursion to Convolution: Parallel Self-Improvement for Multi-Agent Systems (ConvRSI) (2026-11)
 - **简介**：作者 Zheng Wang、Yuang Liu、Tao Yu、Xinyu Zhang 等。多 agent 自我改进让 agent 通过交互与反馈改进，但跨 agent 与跨精炼轮次的顺序依赖会传播错误、增加算力并限制并行，孤立地精炼单个特征或 agent 还会忽略依赖、限制集体协同。**ConvRSI** 用卷积并行化多 agent 自我改进：intra-agent convolution 联合精炼相关的 agent 特征，inter-agent graph convolution 按协作拓扑聚合消息；两个阶段都在潜空间进行，可并行更新而无需反复解码再编码中间消息，并能把多种协作模式表示为邻接矩阵。在 MATH-500 上，相比 RecursiveMAS，ConvRSI 性能提升 5.04%，同时推理成本降低 17.27%、延迟降低 45.11%。
@@ -5741,6 +8201,10 @@
 
 ### 4.2 LLM Debate
 
+#### Persuasion from Within: Model-Based Insider Attacks in Multi-Agent LLM Debate and Consensus (2026-11)
+- **简介**：论文把多智能体辩论中的恶意内部成员建模为序贯决策者：先从离线轨迹学习良性 agent 的 world model，再用其训练劝服 policy 并规划消息。数值共识和多智能体辩论两项案例中，该内部攻击比提示式及既有训练型 LLM 劝服者更有效、更隐蔽，还能迁移到其他目标模型、更大组和未见数据。进一步用攻击数据对抗训练良性 agent，可同时大幅削弱本方法与最强既有劝服攻击。
+- **arXiv**：[2611.28660](https://arxiv.org/abs/2611.28660)
+
 #### Surfacing Disagreement Beats Resolving It: A Gated Ablation Study of Provenance-Weighted Memory for Multi-Agent Debate (2026-11)
 - **简介**：作者 Ziaullah Khan、Abdul Rehman Khalid、Hee-Cheol Kim 等。多 agent debate 的共享记忆通常旨在消解不一致：检索只返回一个胜出事实，分歧在任何 agent 看到之前就消失了。作者质疑这是否正确：在 DebateGraph 中四种后端共享读/写/快照契约，使来自 agent 记忆文献的五种机制可在固定预算下被独立移除，每个都由预先声明的阈值把关。39 次运行中只有一个机制幸存：保留矛盾并把排序后的冲突集传给辩论，而非收缩为一个胜者，使 F1 提升 +0.340（95% CI [+0.267, +0.414]），并把被投毒项的攻击成功数从 122 中的 22 降到 7（McNemar 精确检验 p=0.0003），成本相当；该效应在两种检索基底上可复现，在 HotpotQA 文档上方向一致。其余机制均不成立，且有两个比无效更糟：一旦矛盾进入 prompt，写入信任门与路由器的溯源特征分别使 F1 下降 0.075 与 0.096。作者主张静默调和记忆是值得放弃的假设。
 - **arXiv**：[2611.22461](https://arxiv.org/abs/2611.22461)
@@ -5915,6 +8379,38 @@
 
 ### 4.3 Cooperative CA / 多 agent 信用分配
 
+#### ModCue: Model-Based Failure Attribution for LLM-Based Multi-Agent Systems (2026-12)
+- **简介**：ModCue 研究 LLM 多智能体失败归因，同时定位最早决定性错误的责任智能体与故障步骤。它每条轨迹仅调用一次 LLM 抽取 Agent–Action–State 三元组，再学习字段及交互项可疑度、抽象状态与离散时间马尔可夫链，以转移惊异定位步骤。Who&When 上，DeepSeek-V4-Flash 达 68.37% WHO 与 37.77% 精确 WHEN；相较 CHIEF 减少 84.3%–85.2% token。
+- **arXiv**：[2612.26013](https://arxiv.org/abs/2612.26013)
+
+#### Lost Between Agents: How Do Task Instructions Drift Across LLM Agents? (CommAudit) (2026-12)
+- **简介**：CommAudit 研究任务说明在顺序多 Agent 交接中如何漂移，区分某类约束变化出现的 exposure 与其对 executor 行为的 impact，并用 matched repair 与 control intervention 判断变化是否真正造成损害。4 个通信 LLM 上，修复 CommAudit 找到的变化都比风格对照更稳定地提高执行准确率；跨 3 个 benchmark 和 4 个通信模型的 12 个设置中，有 6 个出现“最高频变化”与“最大下游影响”不一致。该协议因此把多 Agent 失败归因落到可干预的信息损失，而非只看消息相似度。
+- **arXiv**：[2612.21020](https://arxiv.org/abs/2612.21020)
+
+#### Beyond Correctness: Learning from Evolving Analyses for Multi-Agent Failure Attribution (LEAF) (2026-12)
+- **简介**：多智能体错误会沿通信链传播，直接分析易漏掉执行上下文，agentic 调查又缺少选择和解读证据的经验。LEAF 对比初始与复核后的责任判断及理由，从结论变化或不变的分析中提炼可复用指导，并在源案例上验证后再泛化。基于两个 LLM，它在 TraceElephant 与 Who&When 上的步骤级和联合归因准确率均超过经验学习基线 1.54–7.27 个百分点。
+- **arXiv**：[2612.12514](https://arxiv.org/abs/2612.12514)
+
+#### Forensic Localization in LLM Multi-Agent Systems (MATracer) (2026-12)
+- **简介**：一个 agent 被注入的恶意 payload 可跨通信传播，最终在下游触发攻击者选择的工具，事后需要定位根因。MAFL-Bench 提供 21,200 条带 agent、模块、单元三级标注的交互日志；MATracer 用代理 LLM 的 log-likelihood 查询进行由粗到细追踪。它覆盖三种场景、四种通信结构和十二类攻击，在几乎所有配置上优于十个基线，并对自适应攻击保持鲁棒。
+- **arXiv**：[2612.09438](https://arxiv.org/abs/2612.09438)
+
+#### Learning from Team Preferences without Seeing Teammates: Marginal DPO for LLM Teams (2026-12)
+- **简介**：针对 LLM 团队用联合输出偏好做 DPO 时，队友并发输出不可见且组内排序欠定的问题，提出 reference-distribution marginal advantage，以对队友取平均的期望团队奖励构造每个 agent 的偏好对。队友平均标签的候选排序准确率为 0.920，高于 joint-tuple 的 0.722；双 agent 协同摘要上 marginal DPO 在两个原始划分优于 joint DPO，但半量重建池与代码任务未复现收益。
+- **arXiv**：[2612.08988](https://arxiv.org/abs/2612.08988)
+
+#### CreativeTrace: Benchmarking the Provenance of Ideas in Long Multi-Party Deliberation (2026-12)
+- **简介**：CreativeTrace 将长多方协商中的 idea provenance 定义为 turn-level credit assignment，要求模型定位想法来源并追踪其后续结果，而非只评价最终创意。基准覆盖 246 场会议、8,667 个想法和逾 100k 条标注，含 61,718 个自然长度样本及 12,256 个 128k-context 配对变体；12 个 LLM 均呈现“定位易、追踪难”，Gemini 3.7 Flash 的 advocacy pull 错误达 28.7%。
+- **arXiv**：[2612.08376](https://arxiv.org/abs/2612.08376)
+
+#### SIRCA: Root Cause Attribution in LLM Agent Trajectories via Static Interventions (2026-11)
+- **简介**：多步 agent 轨迹中的错误会向后传播，遮蔽真正根因。SIRCA 以负面用户反馈为 attribution anchor，构建错误起源与传播图；无负反馈时则从任务失败信息构造替代 anchor，再由 LLM 评估静态干预修复提案，无需重放执行。Who&When 的 AG、HC 数据集上，根因定位准确率相对最强基线分别提高 36.59%、13.51%；无线 agent 多根因数据集的轨迹平均 F1、recall 分别提高 9.58%、32.52%。
+- **arXiv**：[2611.38588](https://arxiv.org/abs/2611.38588)
+
+#### From Local Errors to System Failures: Modeling and Benchmarking Error Propagation in Multi-Agent LLM Systems (REPA) (2026-11)
+- **简介**：REPA 面向多智能体错误经中间消息放大的问题，将 input assembly 与 agent processing 分离，在多个错误通道上建立局部响应到系统失败的结构模型，而非只看最终成功率。3 个 Qwen 基座、6 种 MAS workflow 和 ErrPropBench-10 上，条件级 Spearman 相关平均为 0.84，直接回归仅 0.47。REPA 引导的 RAG 以额外 16% token 换取平均 19 个百分点准确率提升，展示该归因模型可定位并修复传播薄弱环节。
+- **arXiv**：[2611.31063](https://arxiv.org/abs/2611.31063)
+
 #### TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems (2026-11)
 - **简介**：作者 Zekai Chen、Yihan Sun、Xunkai Li 等。LLM 多 agent 系统不仅依赖单个 agent 的行为，也依赖连接它们的交互（消息交换与任务依赖）；现有 MAS 保护主要做 agent 级异常检测，当故障源自 agent 间交互、检测到的异常未必揭示真实来源时便不足。**TRACE-MAS** 是更细粒度的诊断与修复框架：从良性轨迹学习正常的协作执行模式，检测 agent 状态变化、消息转移与任务依赖演化中的偏离；再通过 source-aware attribution 识别应负责的执行元素，并选择最小干预以恢复协作同时保留任务关键能力。在五个 MAS 基准上，TRACE-MAS 把根因定位准确率提升 60.2%，并在任务恢复上取得对强 MAS 保护方法的一致增益。
 - **arXiv**：[2611.23362](https://arxiv.org/abs/2611.23362)
@@ -6020,6 +8516,70 @@
 - **arXiv**：[2402.01620](https://arxiv.org/abs/2402.01620)
 
 ### 4.4 Self-Play / Game-Theoretic
+
+#### Agentic Red-Teaming for Cyber Fraud Defense: Adversarial Simulation with LLM-Driven Adaptation (2026-12)
+- **简介**：该框架在合成账户接管环境中让 Red 与 Blue LLM 智能体围绕欺诈防控链交替交互，仅以跨 episode 更新的持久策略笔记实现适应，研究攻防策略共演化。30 次运行条件下，攻击适应使盗窃率从首末 episode 间增加 19.6 个百分点，防御适应则使其下降 17.2 个百分点；攻击者还发现未明示的购买控制缺口，组合控制与交易上限补丁将平均盗窃率从 34.0% 降至 23.2%。
+- **arXiv**：[2612.25475](https://arxiv.org/abs/2612.25475)
+
+#### How Communication Resource Disparities Hinder Cooperation and Coordination among Autonomous LLM Agents (2026-12)
+- **简介**：该工作把通信资源差异引入自主 LLM 智能体合作研究，提出 Iterated Game with Communication Latency，分析延迟及其不对称性如何改变策略互动。作者在包括 Prisoner’s Dilemma 在内的多种迭代博弈设置中模拟 LLM 智能体，观察低延迟一方是否利用高延迟一方。结果显示，在特定条件下，延迟不对称会增强低延迟智能体的剥削倾向，从而阻碍合作与协调，将基础设施约束纳入多智能体博弈分析。
+- **arXiv**：[2612.24761](https://arxiv.org/abs/2612.24761)
+
+#### RuleZero: Rule-First Self-Play for Visual Reasoning (2026-12)
+- **简介**：RuleZero 以规则先行的自我对弈减少 VLM 自我提升对外部图像和多数投票伪标签的依赖。同一基座 VLM 分化出 Proposer、Synthesizer、Solver 三个共演化角色，程序化渲染带代码验证金标的视觉任务，并用文本—视觉等价视图构造 Visual Bridging Reward。三个角色均以 GRPO 训练，前两者优化视觉桥接奖励，后者优化正确性；在零预收集视觉数据、零人工干预下，收益泛化到空间智能、数学和代码。
+- **arXiv**：[2612.23921](https://arxiv.org/abs/2612.23921)
+
+#### Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety (PARRY) (2026-12)
+- **简介**：PARRY 将在线自我对弈扩展到多轮安全对齐，以同一语言模型派生攻击者与防御者并进行多智能体 RL；共享变体把攻击者设为防御者当前权重上的低秩适配器，同时阻断攻击梯度修改防御者。turn-level guard reward 用折扣 reward-to-go 惩罚早期让步，轨迹级 LLM judge 惩罚过度拒答。面对更长的 X-Teaming 对话，三个 Qwen 模型的攻击成功率下降 31–47 个百分点，并保持通用能力与良性回答率。
+- **arXiv**：[2612.23707](https://arxiv.org/abs/2612.23707)
+
+#### How LLMs Distinguish Threats from Offers (2026-12)
+- **简介**：论文以 causal games 形式化威胁与提议，考察 LLM 是否依据接受者福利、战略后果和共同博弈方行为区分二者，而不是仅凭表面语义分类。实验发现，威胁标签与接收方 welfare 判断强相关，并会随显式福利比较和战略改变而显著变化，支持模型部分符合理论定义；同时，不同 LLM 间存在系统分歧，co-player 预测虽通常准确，却往往复制模型自己的评估。该工作属于策略交互的博弈论分析，为研究多 Agent 代理与谈判中的推理边界提供可检验框架。
+- **arXiv**：[2612.20614](https://arxiv.org/abs/2612.20614)
+
+#### How Much Can Stealthy Insiders Degrade a Team of LLM Agents? (2026-12)
+- **简介**：论文研究协作 LLM Agent 团队中被攻陷成员如何在监视器难以察觉时最大化破坏，并用有无 insider 的运行分布散度衡量 stealth。理论证明，在小散度区域，最大性能退化约等于“2×散度×insider influence”的平方根，其中 influence 只依赖诚实团队，可从无攻击运行估计；同时给出最优 insider policy、串谋收益及无需知道攻击策略的 monitor。开放权重 LLM 组成的安全告警分诊团队实验支持该关系，为多 Agent 策略交互中的隐蔽内部威胁提供量化上界。
+- **arXiv**：[2612.20397](https://arxiv.org/abs/2612.20397)
+
+#### Why Do Language Models Walk Away from Profitable Coordination? (2026-12)
+- **简介**：论文把语言模型的协调失败放入 stag-hunt 博弈：在概率未说明且存在小额确定回报时，5 个开放模型家族中有 4 个在 75.83%–99.17% 试验里放弃，错过 4 倍协调收益。词语对齐最小对显示，明示赔率时并无伙伴不信任，真正诱因是概率沉默与话语中的让步连接词。研究还在 late layer 找到可双向编辑退出的 caution direction，并在 6 种语言中观察到对齐表示，说明单体重慎如何在多 Agent 群体中固化为自我锁死的非合作均衡。
+- **arXiv**：[2612.20286](https://arxiv.org/abs/2612.20286)
+
+#### Restorative Swarming: Decomposing Behavioral Rehabilitation in LLM Agent Networks (2026-12)
+- **简介**：多智能体网络中，无法直接封禁违规 agent 时，合作型 swarm 能否通过持续互动促使其恢复合作？该研究在 Prisoner Dilemma giving game 中以 Llama-3.3-70B 和三类对抗 persona 检验 restorative swarming，并用撤退及清空记忆区分情境维持与真正重建。committed rogue 合作率在施压时为 0.91，保留记忆后达 0.97，换入中性邻居仍为 0.92，但清空记忆后仅 0.01，显示其合作主要依赖上下文。
+- **arXiv**：[2612.19277](https://arxiv.org/abs/2612.19277)
+
+#### Making Self-Play Generalize for LLM Recursive Self-Improvement (GRSP) (2026-12)
+- **简介**：只用约 50% solver pass rate 奖励 proposer 会忽视任务分布与 OOD 目标梯度是否对齐。GRSP 以未见难探针上的 Top-k 尾部 log-probability 增益作为泛化奖励，近似前向 meta-gradient，并用稀疏截断保留迁移信噪比。五轮训练使 Qwen3-8B 五项数学 OOD 均分从 45.83% 升至 62.80%，较 R-Zero 高 7.14 个百分点，并可扩展到代码与 23 轮自博弈。
+- **arXiv**：[2612.09570](https://arxiv.org/abs/2612.09570)
+
+#### Cooperative agents specialize more but explore less (2026-12)
+- **简介**：在 sequential social dilemmas 中比较 deep RL 与 LLM agents，发现集体奖励虽促进合作，却推动 agent 分化为 maintenance 与 production 角色；承担维护的 agent 探索持续收窄，资源补给随之不足。该“更合作但更少探索”的机制会在合作建立后反噬团队，组表现最高可下降 93%，说明多智能体协作评估不能只看短期 collective reward，还需追踪分工后的探索动态。
+- **arXiv**：[2612.07273](https://arxiv.org/abs/2612.07273)
+
+#### Diagnosing Coordination Failures in Multi-Agent LLM Systems: Plan Visibility, Revision Timing, and Task-Specific Remedies (2026-12)
+- **简介**：通过 1,817 个由 14 个 LLM agent 组成的组织，研究 plan visibility 与 revision timing 在 threshold provision、congestion 和 renewable commons 中的交互。同步修订时，完全可见使 GPT-6 Luna 和 DeepSeek V4.1 的目标达成率较隔离分别下降 41、15 点；顺序修订在 congestion 与 commons 中把达成率提高到 97% 以上，team-total dashboard 也只能缓解部分机制。
+- **arXiv**：[2612.06884](https://arxiv.org/abs/2612.06884)
+
+#### Multi-Level Analysis of Communication in Multi-Agent LLM Games (2026-11)
+- **简介**：工作在不完全信息的重复博弈中分析 LLM agent 通信，覆盖 Iterated Prisoner's Dilemma 与 Public Good Game，并联合考察信号、CoT、层激活和种群动态。通信既能让诚实 agent 表明意图、修复声誉，也会给欺骗者提供持续利用的可信借口；这种放大能否自我纠正取决于博弈的 reciprocity 结构。研究揭示策略交互中通信的双重作用及其部署伦理风险。
+- **arXiv**：[2611.40554](https://arxiv.org/abs/2611.40554)
+
+#### Steering Multistakeholder Negotiations Towards a Balanced Solution with LLM Agents: A Food Safety Case Study (2026-11)
+- **简介**：工作把自然语言多方谈判与博弈论基准连接：先从公开陈述提取偏好并求使 Nash Bargaining Solution 可行的最小调整，再由共享 Bayesian opponent model 的 LLM agent 估计各方案接受度、选择高信息增益交互。在肉鸡 Campylobacter 食品安全标准案例中，系统还原 84 项人工偏好中的 75 项及原谈判的 NBS 不可行性；后续模拟谈判 28 次有 13 次达到 NBS，失败主要源于主持人影响与结盟。
+- **arXiv**：[2611.38305](https://arxiv.org/abs/2611.38305)
+
+#### Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems (2026-11)
+- **简介**：该研究以 equal-budget ladder 区分多智能体交互收益与单纯增加采样，要求团队依次超过单智能体、等算力 majority vote 和 pass@n。拆分事实转发使 27B 团队超过 pass@n，同构 27B 智能体还自发形成 hubs、准确率提高 18 个百分点；无标签的 recursive generations 在 PlanBench、HiddenBench 和 Hanabi 未见问题上连续四至六代改进，展现组织与集体自我改进的涌现。
+- **arXiv**：[2611.32606](https://arxiv.org/abs/2611.32606)
+
+#### Exploring Multi-Player Social Games as Verifiable Training Grounds for Large Language Models (2026-11)
+- **简介**：研究用 3 个多人社交游戏的规则胜负替代昂贵且易被攻击的 LLM judge，对 Qwen3 进行 SFT 与 RLVR，训练开放交流、隐藏角色推断和团队协同。面对更强的 Gemma-3-27B，Qwen3-4B 在训练游戏上的胜率由 33% 升至 81%，在另 3 个 held-out 游戏上由 39% 升至 54%；同游戏上的 in-context prompting 仅提高约 6 个百分点。增益在 1.7B、4B、32B 上均成立，并伴随更开放的信息共享、证据核验和投票协调。
+- **arXiv**：[2611.31821](https://arxiv.org/abs/2611.31821)
+
+#### Do LLM Agents Compromise Like Humans? Risk and Responsibility in Dyadic Decision-Making (2026-11)
+- **简介**：作者将具有不同风险偏好的 LLM agent 两两置于重复联合决策任务，考察妥协、责任归因及后续调整。agent 像人类一样会向伙伴选择收敛，却缺乏互惠调整证据，更重视奖励，责任判断也与妥协脱钩；结果正负性对归因的影响同样不同于人类。该研究说明相似的社会结果可源自不同策略互动机制，不能仅凭最终共同选择推断 LLM 具备类人合作过程。
+- **arXiv**：[2611.29069](https://arxiv.org/abs/2611.29069)
 
 #### SWE-growth: Teacher-Guided Adaptive Self-Play for Software Engineering Agents (2026-11)
 - **简介**：作者 Songshi Liang、Zixuan Huang 等。自我博弈通过生成仓库级修复任务为训练 SWE agent 提供可扩展途径，但在二值修复奖励与有限 rollout 预算下，全失败的组没有基于奖励的组内相对 advantage。当 Teacher 能给出学生自己尝试中缺失的已验证修复时，这些任务仍有学习价值。**SWE-Growth** 是 teacher-guided adaptive self-play 框架：用经验证的 Teacher 结果识别对当前 Student 的学习机会——学生全失败但 Teacher 可靠成功的任务提供 SFT 示范，SFT 后的学生 rollout 再识别 Teacher–Student 差距为正的混合结果任务用于 RL；任务资格同时指导 Injector 更新，把学生训练与后续任务生成连接起来。从 101 个种子 issue 出发，到第 2 轮 Qwen3-Coder-30B-A3B-Instruct 在 SWE-bench Pro 上从 27.7% 升到 31.7%，在 held-out TerminalBench 2.1 上从 11.0% 升到 17.2%，在近似匹配预算下分别比仅 Student 自博弈高 2.6 与 4.1 点，比 Teacher 增强的自博弈高 1.8 与 2.5 点。
@@ -6195,6 +8755,14 @@
 
 ### 4.5 LLM-as-Coordinator
 
+#### Learning Coordination from Drift in LLM-Based Multi-Agent Systems (DriCo) (2026-12)
+- **简介**：DriCo 针对长程多 Agent 系统中局部合理决策逐渐形成冲突子目标、重复工作和无进展循环的 coordination drift，学习并动态修订共享团队上下文。协调器经训练偏好像容且非冗余的子目标，执行中只在 drift 出现时更新上下文及受影响 Agent 的子目标，再指导 LLM planner 与 Q-guided actor 分层执行。论文同时构建多布局、多配方的 LLM-Overcooked 评测，实验显示 DriCo 在提升任务表现的同时减少未解决冲突、冗余子目标与执行循环。
+- **arXiv**：[2612.20517](https://arxiv.org/abs/2612.20517)
+
+#### Training Language Models to Orchestrate Their Own Exploration (LOrE) (2026-12)
+- **简介**：LOrE 针对长 CoT 的 exploration contraction，训练专门 orchestrator LLM 选择并行探索方向，而非亲自重复解题。两阶段流程先在合成 rollout 上 midtrain，再以 downstream task reward 与 exploration bonus 进行 multi-turn RL，抑制方向冗余和过早终止。9B、27B orchestrator 在计算机科学、数学和自然科学的研究级基准上维持更广探索，并在测试计算量超过 100 万 token 后仍继续改善，而既有 LLM 的多智能体编排仅略优于简单 CoT。
+- **arXiv**：[2612.13552](https://arxiv.org/abs/2612.13552)
+
 #### AutoRL: A Multi-Agent System towards Autonomous Reinforcement Learning (2026-11)
 - **简介**：作者 Simon Tang、Wenjie Shi、Zheng Zhang 等。递归自我改进 (RSI) 要求 AI 系统承担完整的训练流水线，RL 在其中很关键，但训练动态不稳定且需要持续监督，使 RL 自动化困难。**AutoRL** 是用于自动化 RL 训练的多 agent 系统：不同于端到端完整实验的做法，它监控演化中的训练状态，把过程级监督与研究融入进行中的 RL 训练，遵循 RL 研究者的实际工作流。系统含三类 RL 专属角色：Perceptors 跟踪训练动态、rollout、评测与效率，检测到异常、退化或停滞时触发讨论；三个互补的 Proposers 通过共享证据与检查诊断问题并精炼候选干预；Orchestrator 审阅建议并通过在线热更新或基于 checkpoint 的恢复应用批准的改动。在 Qwen3 与 LongCat-Flash-Lite 上，AutoRL 优于静态 RL 配方与通用 agent；研究记录表明现有 agent 可处理无人值守的 RL 监督与动态调整，未来 RSI 的难点在于开发对耗资源验证有价值的基础方法。
 - **arXiv**：[2611.17790](https://arxiv.org/abs/2611.17790)
@@ -6349,6 +8917,90 @@
 - **CompeteAI: Understanding the Competition Behaviors in Large Language Model-based Agents** (2023-10)：ICML 2024 Oral，GPT-4 模拟两餐馆竞争；ABM × LLM 范式。[arXiv:2310.17512](https://arxiv.org/abs/2310.17512)
 
 ---
+
+#### What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination (CalBench) (2026-12)
+- **简介**：CalBench 研究多 Agent 协作日程中如何披露私人成本：只报告可行性会隐藏不同方案的负担差异，直接披露精确成本又暴露过多信息。论文在 7 个模型上固定调度器，系统改变报告内容、表示、指导和可见性，发现四档定性负担卡能引导 Agent 选择更低成本的可行时段。在 3 个 API 模型上，该卡使已完成会议的 regret 降低 36%–71%，并在中等未排会惩罚下的 5 个完整网格中保住 4 个显著增益，同时减少私人细节字面泄露。
+- **arXiv**：[2612.21786](https://arxiv.org/abs/2612.21786)
+
+#### Consensus Without Verification: When Does Multi-Agent Debate Outperform Majority Voting? (2026-12)
+- **简介**：论文系统比较 multi-agent debate 与独立采样多数投票，覆盖 6 个数据集和 7 个模型家族，发现推理模型通常能从辩论受益，instruction-tuned 模型却常退化，增加轮次只提高共识而未必提高准确率。Dirichlet-Compound-Multinomial belief-evolution 框架把变化分为社会聚合、纠偏流入和正确证据流失，并据此提出选择性辩论准则。7 个推理模型上，这些准则保留辩论收益，同时较标准 MAD 减少 65.70% 推理 token，说明收益取决于验证能力而非讨论本身。
+- **arXiv**：[2612.20577](https://arxiv.org/abs/2612.20577)
+
+#### Where Does Multi-Agent Help? Ceiling Effects, Verified Repair, and a Safety-Refusal Confound (AJuG) (2026-12)
+- **简介**：多智能体规划常在单模型已能满分的基准上评估，难以辨认 debate、verification 与 repair 的真实贡献。AJuG 将多 persona 辩论、求解器验证和约束修复拆分，在九项强化 blocks-world 任务上比较。四种变体均完成 30/30 可行实例并识别 60/60 不可行实例，debate 无可测收益；Juggad 则为全部 60 个不可行实例找到经求解器验证的修复，且无误提案被接受，同时揭示安全拒答会混淆 memory 实验。
+- **arXiv**：[2612.19414](https://arxiv.org/abs/2612.19414)
+
+#### What Gets Lost in a Handoff? Query Awareness and Information Reuse Across Questions (2026-12)
+- **简介**：多智能体 handoff 中，面向当前问题压缩证据可能损害未来问题的信息复用。该研究用 200 篇 QASPER 全文和 780 个问题，将每个问题轮流作为当前问题，比较 query-aware 与 generic summaries。六种词数预算下，前者在当前问题上更好，却在 held-out 问题上平均 F1 低 0.082；预算从 96 增至 256 词时，差距反而由 0.052 扩至 0.108。generic 与 query-aware 的 retention 分别由 30% 至 61%、12% 至 25%，揭示持久的复用代价。
+- **arXiv**：[2612.16320](https://arxiv.org/abs/2612.16320)
+
+#### Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups (RCI) (2026-12)
+- **简介**：该文复现 recursive collective intelligence（RCI），让 4B LLM agent 组逐代在自身经验证的讨论上训练，并用 7,326 次运行拆解能力提升来源。四代内，所有私有事实均被陈述的运行占比从 0 升至约 0.86，但信息齐全时的推理准确率每代仍停在 0.84–0.89；固定该推理曲线即可在 0.03 内重建八个模型的群体准确率。RCI 主要消除信息共享失败，群体准确率上限 0.86–0.87，仍低于单 agent 获得全部事实的 0.92。
+- **arXiv**：[2612.15369](https://arxiv.org/abs/2612.15369)
+
+#### Towards Collaborative Intelligence: A Roadmap of Multi-Agent Collaboration (2026-12)
+- **简介**：单一 LLM agent 在长程任务上受上下文、轨迹多样性和自纠错能力限制，多智能体协作需要从组织到演化的系统梳理。该综述将 collaborative intelligence 分为协作组织、运行时协调和系统演化三部分，覆盖架构、通信、状态管理及反馈驱动的策略改进。作者进一步归纳可信性、自改进风险、扩展瓶颈和公平评测等开放问题，并整理面向目标的 benchmark 分类。
+- **arXiv**：[2612.11426](https://arxiv.org/abs/2612.11426)
+
+#### RAIL: Rational- and Human-Anchored Inspection of Cognitive Bias in LLM Multi-Agent Systems (2026-12)
+- **简介**：多智能体系统最终输出无法揭示判断、更新、协商和行动中的认知偏差。RAIL 用理性锚点与人类参照构造配置感知画像，从表征、推理、行动三层归因，并跟踪交互轨迹生成诊断对齐指导。三个 MAS 应用显示，系统组装会重塑而非消除 backbone 偏差，记忆、通信和拓扑还会交互影响行为，部分诊断信号能引导应用一致的行为改变。
+- **arXiv**：[2612.10404](https://arxiv.org/abs/2612.10404)
+
+#### Do AI Agent Teams Earn Their Keep? What Recursive Collective Intelligence Can Take Over from Human Oversight (RCI) (2026-12)
+- **简介**：多智能体团队只有在等预算下胜过相同 agent 独立工作才算创造集体智能，Recursive Collective Intelligence 还要求团队输出能提升下一代。对 463 名开发者、45,471 个软件工作 episode 的实地分析显示，委派 episode 的失败报告约少五分之一，但人类纠正并未减少。团队主要接管错误检测而非方向设定，跨会话笔记也未带来可检测提升。
+- **arXiv**：[2612.09314](https://arxiv.org/abs/2612.09314)
+
+#### PingParty: Real-Time Coordination of Embodied Agent Teams (PingParty) (2026-12)
+- **简介**：PingParty 评测世界不等待模型思考时的多智能体协作，把决策延迟造成的过期观测和错失物理窗口纳入成绩。环境包括 120 Hz 的 2–4 人 Platformer 与 1 Hz 的 10/25 人 World of Warcraft Raid，覆盖 7 个开放权重模型、12,555 个 Platformer episode 和 665 场 Raid；暂停世界时 LLM 模式更强，实时 loosely coupled 的 10 人 Raid 中更快的 Jev-LLM 反超，而紧耦合任务均出现崩溃。
+- **arXiv**：[2612.04935](https://arxiv.org/abs/2612.04935)
+
+#### Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error (2026-12)
+- **简介**：该负结果研究复跑 4 个已发布 multi-agent debate pipeline，并用 6 个开放权重模型在 4 个推理基准上做等调用次数采样和私密修订对照。修正答案解析、随机种子和 chat template 后，一项原报 DMAD 增益转为 3.9 点损失；受控实验中仅 Qwen3.8 在 4,096 token 的 MATH 上胜过等调用采样 3.1 点，token 限额翻倍后优势缩至 0.5 点，且不超过匹配私密修订。
+- **arXiv**：[2612.04570](https://arxiv.org/abs/2612.04570)
+
+#### What Survives Preregistered Testing in Multi-Agent Handoffs? (2026-12)
+- **简介**：这项预注册负结果研究在 9 个模型、逾 8,000 个多智能体 workflow 中检验 handoff 的信息可见性、返回形式和合并前重读，所有结果均由精确规则而非 LLM judge 评分。没有任何接口效应跨任务集稳定成立：重读使 Qwen3-8B 在原任务提高 5.6 点，但在新任务仅增 2.4 点且不显著；单 agent 阅读完整请求在所有模型上成本最低，GPT-6.1 下不足任一并行方案的五分之一。
+- **arXiv**：[2612.04274](https://arxiv.org/abs/2612.04274)
+
+#### LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems (LatentCommBench) (2026-12)
+- **简介**：LatentCommBench 在 shared-input collaboration 与 private-evidence transfer 两种设置中，对 7 种 training-free 或学习型 latent communication 方法统一计算任务分、端到端延迟和通信 payload。没有 latent 方法在任一设置的平均分上超过单模型或文本通信；最佳学习接口比同 agent 间文本通信低 11.81 点，却传输约 12,700 倍 payload。机制分析进一步指出接收器忽略样本消息、cache 污染、连续递归数值脆弱和证据低信噪比。
+- **arXiv**：[2612.03355](https://arxiv.org/abs/2612.03355)
+
+#### ArkBench: Can Agents Discover Synergy in Combinatorial Decision Spaces? (2026-12)
+- **简介**：多 LLM agent 合作时常忽略依赖、做出不兼容选择或无法维持共同计划。ArkBench 基于 Arknights 构建可并行模拟器和视觉解耦接口，以优势组合、空间组合衡量 agent 能否发现单位搭配的协同收益。基准使用难度 12 的 112 个有效 episode 评估八个模型，并汇集 446 场末战记录、共 325 小时专家操作，其中固定 403 场用于估计联盟对权重。它把“是否会配合”转化为可复现的组合决策评测，并揭示当前模型的协同失败模式。
+- **arXiv**：[2612.00888](https://arxiv.org/abs/2612.00888)
+
+#### Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows (2026-11)
+- **简介**：针对多智能体辩论等协调 workflow 是否真比重复采样划算的问题，该研究在等 token 预算下系统比较 self-consistency、单次调用与三类协调结构。Qwen2.5-3B 在五项任务上均未发现协调方案优于最佳采样；GSM8K 和 MATH 中辩论用了最便宜等效 SC 的 3.1× token，最难 MATH 上各 workflow 还低 5–8 个百分点。
+- **arXiv**：[2612.15580](https://arxiv.org/abs/2612.15580)
+
+#### Send Probabilities, Not Answers: False Alarms Compound in Multi-Camera VLM Agent Teams (CaPS) (2026-11)
+- **简介**：多相机 VLM 团队若交换 yes/no 答案，任一 agent 的误报都会误导全队，且置信度在 0.5 阈值截断后丢失。渲染房间中，信任任一 yes 的团队在相机由 4 增至 32 时，absent-object 准确率由 79.9% 降至 46.6%，debate、verifier 等均未阻止下降。CaPS 改为共享校准概率并按团队规模融合，32 相机 balanced accuracy 达 96.6%、absent-object 准确率 98.9%，显示分布式检测对多 agent 通信的价值。
+- **arXiv**：[2611.38272](https://arxiv.org/abs/2611.38272)
+
+#### When Are Parallel Subagents Effective for Coding? An Empirical Study on Repository Construction (2026-11)
+- **简介**：该等时间、等成本实证研究检验并行 coding subagents 何时真正优于单智能体。随机仓库构建任务上，隐藏测试通过率仅提高约 1–5 个百分点，成本却最高达 3.8×；困难任务的收益主要来自自我检查、fresh context 与模块化，而一句要求单智能体先探测参考程序的提示便能以很低成本恢复大部分自我检查收益。
+- **arXiv**：[2611.33893](https://arxiv.org/abs/2611.33893)
+
+#### CypherMAS: Benchmarking Routing Reliability in LLM-Based Multi-Agent Systems (2026-11)
+- **简介**：CypherMAS 将多智能体通信从开放任务推理中剥离，在 chain、star、bipartite 和 ring 固定图上路由密文给持有匹配解码器的远端节点，并用已知最优路径衡量冗余调用。对 11 个 4B–753B 开源模型的评估显示，小模型在路由和工具调用上失败，27B 以上 dense 模型随图直径增大而退化，成功运行也普遍超过最少 LLM 调用次数。
+- **arXiv**：[2611.33242](https://arxiv.org/abs/2611.33242)
+
+#### DiscernBench: Evaluating Cooperative Discernment of LLM Agents in Institutional Settings (DiscernBench) (2026-11)
+- **简介**：DiscernBench 从航空、执法和应急管理等真实事件报告构造制度场景，评估 agent 应服从、拒绝还是升级请求的合作辨识能力。作者比较 8 个 LLM 与 3 种决策配置，并分析多智能体讨论的中间判断。角色化讨论把平均过度升级率从单 agent 的 3.79% 推至 28.27%；出现分歧时，单个专家意见还会产生模型和角色依赖的 Minority-Signal Override，揭示最终答案准确率无法呈现集体判断失真。
+- **arXiv**：[2611.28787](https://arxiv.org/abs/2611.28787)
+
+#### The Evaluation Substrate Matters: Benchmarking Multi-Agent Serving Substrates (MASSys) (2026-11)
+- **简介**：MASSys 研究同一多智能体工作流在不同 serving substrate 与负载下是否仍保持原结论，覆盖软件修复、研究综合、金融分析、交互控制和图表生成 5 类任务。它联合记录质量、交付、延迟、成本与资源压力；受控诊断中 Star 的平均延迟排名在 KV-cache 压力下由第 1 降至第 4，Chain 则由第 4 升至第 1。结果强调应报告实际交付任务数与失败位置，而非只比较幸存输出的质量。
+- **arXiv**：[2611.28671](https://arxiv.org/abs/2611.28671)
+
+#### Schedule, Rank, Profile: Continuous Evaluation of LLM Agents in Games (2026-11)
+- **简介**：该框架面向模型、提示与环境不断更新的游戏 agent 评测，以 Bradley–Terry 不确定性自适应分配对局预算，再把异游戏结果归一为成对证据并拟合游戏平衡排行榜，同时刻画各游戏的能力维度。10 款游戏覆盖完全信息、非完全信息及社交语言场景；调度器节省 61.7% episode，剔除两款团队游戏的重复计数口径后为其余八款节省 61.9%，并给出性能与推理成本的 Pareto 前沿。
+- **arXiv**：[2611.28368](https://arxiv.org/abs/2611.28368)
+
+#### Do Senior Agents Do Their Job? Measuring Role Integrity in How LLM Agents Use Subordinate Material (RI-Bench) (2026-11)
+- **简介**：RI-Bench 评估 senior agent 是否履行对下属材料的权衡、核验与转述职责，场景来自同行评审、上诉裁决和议会质询。作者对 8 个 LLM 运行逾 12,000 个 agentic episode，通过受控修改下属材料测量行为响应。模型很少采纳植入程序错误，仅 2.9%，却会随多数泛泛评审改变至多 71% 的决定，并在至多 65% 的引用声明中丢掉证人限制；义务提示只能部分缓解。
+- **arXiv**：[2611.27139](https://arxiv.org/abs/2611.27139)
 
 #### More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (2026-11)
 - **简介**：作者 Seyed Mahmoud Sajjadi Mohammadabadi。多 agent 语言模型的评估常把通信式架构与单次贪心解码比较，使协调与采样数、推理算力相混淆。本文综合九项主要实证评估共 516 种多 agent 配置，沿六维资源向量 R 与四类基线阶梯组织。对单次基线（Category A），多 agent 的准确率差异总体为负，去掉贡献最大的研究后接近零；对样本数匹配（B）或资源预算匹配（C）的基线，多 agent 系统平均 -0.042，对数几率尺度的多层随机效应模型在敏感性检查下仍为负；在 74% 的可比对比中，多 agent 持平或低于基线，几乎所有被评估研究的均值都非正。从贪心基线转到采样基线使准确率差异平均移动 -0.038。由于当 agent 共享相同证据时通信不增加信息，正收益需要证据被分割、外部验证或跨模型的错误多样性。作者提供审稿清单与核算工具。
