@@ -4831,6 +4831,10 @@
 
 ### 3.4 On-Policy Distillation
 
+#### Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation (MOPD-Bench) (2026-12)
+- **简介**：在 Qwen3.5 三种规模与 14 个基准（450 次评测）上受控对比合并 6 个 GRPO 专家的 10 种 MOPD 方法：基础 OPD 已逼近教师组合，单轮极差仅 0.26pp，但多轮 Agent 极差达 16.10pp。
+- **arXiv**：[2612.36522](https://arxiv.org/abs/2612.36522)
+
 #### Communicative On-Policy Distillation: Distilling Black-Box Teacher Capabilities through Communication for Long-Horizon Tasks (COPD) (2026-11)
 - **简介**：作者 Lirui Luo、Kelong Mao 等。传统 on-policy distillation (OPD) 依赖教师 logits，而纯文本黑盒教师并不提供。本文提出 **COPD**（Communicative On-Policy Distillation），以自然语言沟通作为蒸馏媒介：学生在执行任务时自主决定何时咨询黑盒教师，并提出无预设模板的开放式请求；成功的师生交互被保留为 privileged reference，通过 on-policy self-distillation 监督无顾问的新 rollout，并与 task-reward RL 联合训练。在 CAMG-II 上，COPD 取得最强黑盒 OPD 基线 2.46 倍的增益，所学能力还能迁移到 Terminal-Bench 2.1 与 SWE-Bench Pro V2，在无顾问访问时仍提升任务成功率。
 - **arXiv**：[2611.23673](https://arxiv.org/abs/2611.23673)
