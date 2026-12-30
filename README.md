@@ -557,6 +557,10 @@
 - **简介**：来自 Jiamian Wang、Samyadeep Basu、Koustava Goswami、Tong Yu、Zhiqiang Tao。指出 GRPO 的 advantage estimator 仅凭组内 reward 统计给每条 rollout 赋 magnitude，于是靠猜中答案的 rollout 与靠推理得到答案的 rollout 表面一致、同样拿到高 magnitude，作者称之为 spurious advantage；它出现在三类场景：候选集很小的 bounded-answer 任务、open-answer 集合中嵌套的 bounded 子情形，以及预算充足使多条路径都能落到同一答案的 search agent，三者都会把策略引向 guess-like 行为。提出 **SIGNBALANCE**，其 magnitude 是 composition-free 的：保留 verifier 给出的符号、改用全局 scale，并通过 stop-gradient 的 per-class rescaling 恢复零均值平衡。在不同规模的数学与 search agent 基准上，SIGNBALANCE 在 open-answer 数学上与 GRPO 持平，在 bounded-answer 数学与 search agent 上有提升（abstract 未给出具体数值）。兼具 GRPO advantage 机制的失效诊断与算法修正。
 - **arXiv**：[2609.04063](https://arxiv.org/abs/2609.04063)
 
+#### Tail-Likelihood Reinforcement Learning (TailRL) (2026-09)
+- **简介**：作者 Shrinivas Ramasubramanian、Daman Arora、Fahim Tajwar 等 14 人指出，RL 通常优化平均奖励，但两个策略可以平均奖励相同、产生罕见高奖励 rollout 的概率却相差很大，而训练与推理时增加采样的收益正取决于此。**TailRL** 把连续奖励按阈值拆成一族二元成功事件，最大化超过随机奖励阈值的对数概率 E_τ[log P(r>τ)]；其梯度是 Best-of-k 梯度按 1/k 加权的混合，给罕见高奖励 rollout 更大权重。实现上只需替换 GRPO / RLOO 的 advantage，无 critic、无新超参，在二元奖励下恰好退化为 MaxRL。在 ImageNet 目标定位、迷宫导航、GUI grounding 与 gem5 计时的 C++ 代码优化上，TailRL 避开次优解且推理时更能从多采样中获益：ScreenSpot-Pro 上（Qwen2.5-VL-3B / 7B）以少 128×–256× 的推理采样追平 RLOO 的 pass@1024，代码优化（PIE，Qwen3-1.7B）中避免了直接复制输入程序的捷径。
+- **arXiv**：[2609.02987](https://arxiv.org/abs/2609.02987)
+
 #### Group Adaptive Clipping Policy Optimization (GAPO) (2026-08)
 - **简介**：来自 Sheng Jia、Xiao Wang、Shiva Prasad Kasiviswanathan、Rein Houthooft。指出 group relative 类 RLVR 方法对所有 rollout 使用固定的 importance-sampling ratio clip 边界，导致难题上稀有的正确 rollout 与易题上大量的正确 rollout 被以相近比率 clip，尽管两者提供的学习信号完全不同：组内成功率低的 rollout 具有更大的 IS ratio、对探索与攻克新问题携带更强梯度信号，却被固定 clip 不成比例地压制。提出 **GAPO**，一个可插入现有 GRPO 类方法的改动，把 clipping 边界按 rollout advantage 自适应调整；其动机来自 reverse-KL trust-region 视角——学习信号更大的 rollout 应获得成比例更大的更新余量。GAPO 不需要 reward shaping，保持标准 PPO/GSPO surrogate 不变，仅调整 clip 阈值。在 Qwen 与 Llama 系列上，于 base model 通过率较低的数学推理与代码基准上，Pass@1 与 Pass@k 均一致优于固定 clip 与 advantage-shaping baseline（abstract 未给出具体数值）。
 - **arXiv**：[2609.00444](https://arxiv.org/abs/2609.00444)
